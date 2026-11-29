@@ -5,6 +5,12 @@ module.exports = async function login() {
   const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 } });
   const p = await ctx.newPage();
   await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // Imunify360 sometimes shows a JS challenge ("One moment, please...") to a runner IP: wait for it to pass.
+  for (let i = 0; i < 18 && !(await p.$('#user_login')); i++) {
+    await p.waitForTimeout(5000);
+    if (i === 8) await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  }
+  if (!(await p.$('#user_login'))) throw new Error('Imunify challenge did not pass for this runner IP: ' + (await p.title()));
   await p.fill('#user_login', process.env.WP_ADMIN_USER);
   await p.fill('#user_pass', process.env.WP_ADMIN_PASSWORD);
   await Promise.all([p.waitForNavigation({ timeout: 60000 }).catch(()=>{}), p.click('#wp-submit')]);
