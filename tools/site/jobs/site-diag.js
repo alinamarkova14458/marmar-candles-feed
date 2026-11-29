@@ -1,9 +1,8 @@
-// Diagnose: can the runner open the site and the login page?
+// Diagnose: does the Imunify JS challenge pass if we wait?
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const p = await b.newPage();
-  for (const u of ['https://marmarcandles.com/lv/', 'https://marmarcandles.com/wp-login.php', 'https://marmarcandles.com/lv/checkout/']) {
-    try { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      console.log(u, r && r.status(), JSON.stringify(await p.title()), (await p.evaluate(() => document.body.innerText.slice(0, 300))).replace(/\s+/g, ' '));
-    } catch (e) { console.log(u, 'ERR', e.message.split('\n')[0]); } }
-  const ip = await (await fetch('https://api.ipify.org')).text(); console.log('runner ip', ip);
+  await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  for (let i = 0; i < 12; i++) { await p.waitForTimeout(5000); const t = await p.title(); console.log(i, JSON.stringify(t), p.url(), !!(await p.$('#user_login'))); if (await p.$('#user_login')) break; }
+  console.log('cookies', (await p.context().cookies()).map(c => c.name).join(','));
+  await p.goto('https://marmarcandles.com/lv/', { waitUntil: 'domcontentloaded', timeout: 60000 }); console.log('home after', JSON.stringify(await p.title()));
   await b.close(); })();
