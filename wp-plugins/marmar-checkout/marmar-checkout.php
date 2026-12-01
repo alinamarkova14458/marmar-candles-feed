@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Checkout
  * Description:       Аккуратная корзина и оформление: условия карточками вместо стены текста, срочный заказ над кнопкой «Tālāk», полоска до бесплатной доставки, ориентировочная дата получения, строка доверия у кнопки заказа, латышские переводы недостающих фраз WooCommerce.
- * Version:           1.4.9
+ * Version:           1.4.10
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  * WC requires at least: 8.0
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class MarMar_Checkout {
 
-	const VERSION = '1.4.9';
+	const VERSION = '1.4.10';
 
 	/** Настройки (позже можно вынести в админку). */
 	public static function cfg() {
@@ -418,6 +418,7 @@ final class MarMar_Checkout {
 					'eta'       => 'Saņemsiet ~%s',
 					'etaNote'   => 'pēc apmaksas saņemšanas',
 					'etaPersonal' => 'Makets 3 darba dienās, izgatavošana līdz 2 ned. pēc apstiprināšanas',
+					'pickTerminal' => 'Lūdzu, izvēlieties pakomātu no saraksta — uz to nosūtīsim jūsu pasūtījumu.',
 					'handmade'  => 'Roku darbs Latvijā',
 					'total'     => 'Kopā apmaksai:',
 					'invoice'   => 'Apmaksa ar rēķinu',

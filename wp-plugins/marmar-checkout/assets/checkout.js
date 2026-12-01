@@ -190,10 +190,45 @@
 		}
 	}
 
+
+	/* ---------- Unisend: pakomāts nav izvēlēts (1.4.10) ----------
+	 * Bez pakomāta Unisend spraudnis atgriež angļu kļūdu par ielu/pilsētu/indeksu (adreses laukus mēs slēpjam) —
+	 * pircējs nesaprot, ko darīt. Pirms «Pasūtīt» pārbaudām izvēli, un spraudņa kļūdu aizstājam ar saprotamu tekstu. */
+	function uniChecked() { var r = document.querySelector('input[type=radio][id*="lithuaniapost_lpexpress_terminal"]'); return !!(r && r.checked); }
+	function uniSelect() { return document.querySelector('select[class*="lithuaniapost_lpexpress_terminal"]'); }
+	function uniEmpty() { var s = uniSelect(); if (!s) return false; var o = s.options[s.selectedIndex]; return !s.value || /Izvēlieties|Select|Pasirinkite/i.test(s.value) || (o && /Izvēlieties|Select/i.test(o.text) && s.selectedIndex === 0); }
+	function uniWarn() {
+		var s = uniSelect(); if (!s) return;
+		var box = s.closest('p, div') || s.parentNode, w = document.querySelector('.mmco-pick-terminal');
+		if (!w) { w = el('div', 'mmco-pick-terminal wc-block-components-validation-error', '<p></p>'); w.setAttribute('role', 'alert'); box.parentNode.insertBefore(w, box.nextSibling); }
+		w.querySelector('p').textContent = C.i18n.pickTerminal;
+		w.style.cssText = 'color:#cc1818;font-size:14px;margin:6px 0 10px';
+		(box.scrollIntoView ? box : s).scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+	document.addEventListener('click', function (e) {
+		safe(function () {
+			if (!e.target.closest || !e.target.closest('.wc-block-components-checkout-place-order-button')) return;
+			if (uniChecked() && uniEmpty()) { e.preventDefault(); e.stopImmediatePropagation(); uniWarn(); }
+		});
+	}, true);
+	document.addEventListener('change', function (e) {
+		safe(function () { if (e.target.matches && e.target.matches('select[class*="lithuaniapost_lpexpress_terminal"]') && !uniEmpty()) { var w = document.querySelector('.mmco-pick-terminal'); if (w) w.remove(); } });
+	}, true);
+	// jQuery select2 nesūta parasto «change» uz dokumentu visos gadījumos — tīrām brīdinājumu arī pēc select2 izvēles.
+	if (window.jQuery) jQuery(document).on('select2:select change', 'select', function () { safe(function () { if (!uniEmpty()) { var w = document.querySelector('.mmco-pick-terminal'); if (w) w.remove(); } }); });
+	function fixUniError() {
+		[].forEach.call(document.querySelectorAll('.wc-block-components-notice-banner__content, .wc-block-components-notice-banner'), function (n) {
+			if (n.dataset.mmcoUni || !/Please fill correct shipping data/i.test(n.textContent)) return;
+			n.dataset.mmcoUni = '1';
+			var walker = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+			while ((t = walker.nextNode())) { if (/Please fill correct shipping data/i.test(t.nodeValue)) t.nodeValue = C.i18n.pickTerminal; }
+		});
+	}
+
 	var scheduled = false;
 	new MutationObserver(function () {
 		if (scheduled) return; scheduled = true;
-		requestAnimationFrame(function () { scheduled = false; safe(place); refresh(); });
+		requestAnimationFrame(function () { scheduled = false; safe(place); safe(fixUniError); refresh(); });
 	}).observe(document.body, { childList: true, subtree: true });
 
 	// Наш код никогда не должен ронять корзину WooCommerce: любые ошибки гасим здесь.
