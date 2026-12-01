@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const login = require('../login');
   const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   const go = async u => { await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }); for (let i = 0; i < 12 && /One moment/.test(await p.title().catch(() => '')); i++) await p.waitForTimeout(5000); };
   await go('https://marmarcandles.com/lv/?add-to-cart=24565&variation_id=24572&attribute_pa_krasa=bordo&quantity=2');
-  await go('https://marmarcandles.com/lv/checkout/'); await p.waitForTimeout(8000);
+  await go('https://marmarcandles.com/lv/checkout/'); await p.waitForTimeout(8000); await p.waitForSelector('#email', { timeout: 90000 }).catch(() => {}); console.log('title', await p.title(), p.url());
   await p.fill('#email', 'claude-test@marmarcandles.lv').catch(e => console.log('email', e.message.split('\n')[0]));
   for (const s of ['#shipping-first_name', '#billing-first_name']) await p.fill(s, 'Tests Claude').catch(() => {});
   for (const s of ['#shipping-phone', '#billing-phone']) await p.fill(s, '20000000').catch(() => {});
