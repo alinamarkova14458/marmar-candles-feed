@@ -10,7 +10,6 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
-| вт 01.12 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-cal-dec-st2.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | пт 04.12 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-fokuss-0412.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | вс 06.12 13:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-3.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | пн 07.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-airdrop-badge2.jpg" width="90"> | сторис |  | ⏳ запланирован |
@@ -42,6 +41,7 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
+| вт 01.12 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-cal-dec-st2.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4042387861197912836) |
 | пн 30.11 18:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-dayplan-3011b.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4041934884880486607) |
 | вс 29.11 12:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-2.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4041013807299765906) |
 | чт 26.11 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-vac-story.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4038763984371281469) |
