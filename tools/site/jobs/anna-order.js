@@ -10,9 +10,9 @@ const { chromium } = require('playwright'); const login = require('../login');
   const opts = await p.evaluate(() => [...document.querySelector('select[class*="lithuaniapost_lpexpress_terminal"]').options].map(o => [o.value, o.text]).filter(o => /Matīsa/i.test(o[1])));
   console.log('Matīsa terminals', JSON.stringify(opts));
   await g.close();
-  const hit = opts.filter(o => /Matīsa iela 25\b|Matīsa 25\b/i.test(o[1]) && /Rīga/i.test(o[1]));
+  const hit = opts.filter(o => /Matīsa iela 25$/i.test(o[1]));
   if (hit.length !== 1) { console.log('NOT unique — stop'); return; }
-  const [tid, tname] = hit[0];
+  const tid = hit[0][0], tname = hit[0][1] + ', Rīga';
   // 2) order
   const { b, api } = await login();
   const o = (await api('wc/v3/orders/28399')).data;
