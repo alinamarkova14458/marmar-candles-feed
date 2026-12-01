@@ -220,8 +220,9 @@
 		[].forEach.call(document.querySelectorAll('.wc-block-components-notice-banner__content, .wc-block-components-notice-banner'), function (n) {
 			if (n.dataset.mmcoUni || !/Please fill correct shipping data/i.test(n.textContent)) return;
 			n.dataset.mmcoUni = '1';
-			var walker = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
-			while ((t = walker.nextNode())) { if (/Please fill correct shipping data/i.test(t.nodeValue)) t.nodeValue = C.i18n.pickTerminal; }
+			// Visu angļu tekstu (iela/pilsēta/indekss) aizstājam ar vienu saprotamu teikumu.
+			var c = n.querySelector('.wc-block-components-notice-banner__content') || n;
+			c.textContent = C.i18n.pickTerminal;
 		});
 	}
 
