@@ -10,6 +10,7 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
+| пт 04.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atpakal-0412.jpg" width="90"> | фото | Esmu atpakaļ darbnīcā — un sāku izgatavot visus pasūtījumus, kas atnāca atvaļinājuma laikā. Paldies par pacie… | ⏳ запланирован |
 | вс 06.12 13:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-3.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | пн 07.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-airdrop-badge2.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | вт 08.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-santa-reel.mp4" width="90"> | рилс | Šogad arī es uzrakstīju vēstuli Ziemassvētku vecītim 🎅 Piecas vēlēšanās no svecīšu meistares — noskaties līdz… | ⏳ запланирован |
