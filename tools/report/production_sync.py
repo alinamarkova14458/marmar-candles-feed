@@ -56,7 +56,9 @@ for o in orders:
     if oid in old:
         if old[oid]['data'].get('sent'): continue
         # deadline is not overwritten: it may have been adjusted by hand
-        writes.append({'op': 'update', 'collection': 'orders', 'doc_id': oid, 'data': {k: data[k] for k in ('items', 'note', 'name')}, 'if_version': old[oid]['version']})
+        upd = {k: data[k] for k in ('items', 'note', 'name') if old[oid]['data'].get(k) != data[k]}
+        if upd:
+            writes.append({'op': 'update', 'collection': 'orders', 'doc_id': oid, 'data': upd, 'if_version': old[oid]['version']})
     else:
         writes.append({'op': 'set', 'collection': 'orders', 'doc_id': oid, 'data': data})
 for k, v in new_stock.items():
