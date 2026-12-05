@@ -4,7 +4,7 @@ const login = require('../login');
   const out = [];
   for (const st of ['processing', 'on-hold']) {
     const r = await api(`wc/v3/orders?per_page=100&status=${st}&orderby=date&order=asc`);
-    for (const o of r.data || []) out.push({ id: o.id, status: st, created: o.date_created, paid: o.date_paid, total: o.total,
+    for (const o of r.data || []) if (!(o.meta_data || []).some(m => m.key === '_marmar_no_production')) out.push({ id: o.id, status: st, created: o.date_created, paid: o.date_paid, total: o.total,
       first: o.billing.first_name, last: o.billing.last_name, ship: (o.shipping_lines[0] || {}).method_title || '',
       fees: (o.fee_lines || []).map(f => f.name), note: (o.customer_note || '').replace(/\s+/g, ' ').slice(0, 160),
       items: o.line_items.map(i => ({ qty: i.quantity, name: i.name, pid: i.product_id, vid: i.variation_id,
