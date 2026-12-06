@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Atcelt pierakstu</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="small.css"></head>
+<body><div class="card" id="c"><p class="m">Ielādē…</p></div>
+<script>
+{
+const t=new URLSearchParams(location.search).get('t')||'';const c=document.getElementById('c');
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const done=(h,p)=>c.innerHTML=`<h1>${h}</h1><p class="m">${p}</p><a class="btn" href="/">Uz sākumu</a>`;
+(async()=>{
+  const r=await fetch('/api/booking?t='+encodeURIComponent(t));if(!r.ok)return done('Nav atrasts','Pieraksts nav atrasts.');
+  const b=await r.json();if(b.status!=='confirmed')return done('Pieraksts nav aktīvs','Šis pieraksts jau ir atcelts vai nav apstiprināts.');
+  const when=new Intl.DateTimeFormat('lv-LV',{timeZone:b.tz,dateStyle:'long',timeStyle:'short'}).format(b.start);
+  const dep=!b.deposit?'':b.refundable?`Depozīts ${b.deposit} € tiks atgriezts.`:`Līdz vizītei palicis mazāk nekā ${b.cancelHours} h, tāpēc depozīts ${b.deposit} € netiks atgriezts.`;
+  c.innerHTML=`<h1>Atcelt pierakstu?</h1><p><b>${esc(b.service)}</b></p><p>${esc(when)}</p><p class="m">${dep} Lai pārceltu, atceliet un pierakstieties uz citu laiku.</p>
+  <button class="btn" id="x">Jā, atcelt</button> <a class="btn g" href="/">Nē, atstāt</a>`;
+  document.getElementById('x').addEventListener('click',async e=>{e.target.disabled=true;
+    const r=await fetch('/api/cancel',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t})});const j=await r.json();
+    if(!r.ok)return done('Neizdevās',esc(j.error||'Kļūda'));
+    done('Pieraksts atcelts',j.refunded?'Depozīts tiks atgriezts 5–10 dienu laikā.':'Apstiprinājums nosūtīts uz e-pastu.');});
+})().catch(()=>done('Kļūda','Pārlādējiet lapu.'));
+}
+</script></body></html>
