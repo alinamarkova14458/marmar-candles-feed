@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       MarMar Jaunumi
  * Description:       Pierakstīšanās MarMar Candles jaunumiem: forma virs kājenes, paldies lapā un šorkods [marmar_jaunumi]; abonenti WooCommerce → Jaunumi (CSV eksports MailerLite); atrakstīšanās saite e-pastā. GDPR: piekrišanas atzīme, laiks, avots.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            MarMar Candles
  * Requires PHP:      7.4
  */
 defined( 'ABSPATH' ) || exit;
 
 final class MarMar_Jaunumi {
-	const VERSION = '1.0.0';
+	const VERSION = '1.0.1';
 	const TABLE   = 'marmar_jaunumi';
 
 	public static function init() {
@@ -60,7 +60,7 @@ final class MarMar_Jaunumi {
 		$policy = esc_url( home_url( '/lv/privatuma-politika/' ) );
 		$h  = '<div class="mmj" id="' . $id . '"><div class="mmj-txt"><span class="mmj-ic" aria-hidden="true">✉</span>';
 		$h .= '<p class="mmj-h">Jaunumi no darbnīcas</p>';
-		$h .= '<p class="mmj-p">Jaunas sveces, sezonas kolekcijas un idejas svētkiem — ne biežāk kā reizi mēnesī. Bez surogātpasta.</p></div>';
+		$h .= '<p class="mmj-p">Jaunas sveces, sezonas kolekcijas un idejas svētkiem — uzziniet pirmie!</p></div>';
 		$h .= '<form class="mmj-f" method="post" action="' . esc_url( rest_url( 'marmar/v1/jaunumi' ) ) . '" novalidate>';
 		$h .= '<div class="mmj-row"><label class="mmj-sr" for="' . $id . '-e">E-pasts</label><input id="' . $id . '-e" type="email" name="email" required autocomplete="email" placeholder="jūsu@e-pasts.lv">';
 		$h .= '<button type="submit">Pierakstīties</button></div>';
@@ -138,7 +138,7 @@ final class MarMar_Jaunumi {
 
 	private static function welcome( $email, $token ) {
 		$subj = 'Paldies, ka pierakstījāties MarMar Candles jaunumiem';
-		$body = '<p>Sveiki!</p><p>Paldies, ka pierakstījāties mūsu jaunumiem. Ne biežāk kā reizi mēnesī atsūtīsim ziņas par jaunām svecēm, sezonas kolekcijām un idejām svētkiem.</p>'
+		$body = '<p>Sveiki!</p><p>Paldies, ka pierakstījāties mūsu jaunumiem. Jūs pirmie uzzināsiet par jaunām svecēm, sezonas kolekcijām un idejām svētkiem.</p>'
 			. '<p>Līdz tam — ielūkojieties mūsu veikalā: <a href="' . esc_url( home_url( '/lv/' ) ) . '">marmarcandles.com</a></p>'
 			. '<p>Ar siltiem sveicieniem,<br>MarMar Candles</p>'
 			. '<p style="font-size:12px;color:#8C807C">Ja vairs nevēlaties saņemt jaunumus, <a href="' . esc_url( self::unsub_url( $token ) ) . '">atrakstieties šeit</a>.</p>';
