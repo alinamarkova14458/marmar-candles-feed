@@ -6,11 +6,11 @@
 const t=new URLSearchParams(location.search).get('t')||'';const c=document.getElementById('c');let n=0;
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 async function check(){
-  const r=await fetch('/api/booking?t='+encodeURIComponent(t));if(!r.ok){c.innerHTML='<h1>Nav atrasts</h1><p class="m">Pieraksts nav atrasts.</p><a class="btn" href="/">Uz sākumu</a>';return}
+  const r=await fetch('/api/booking?t='+encodeURIComponent(t));if(!r.ok){c.innerHTML='<h1>Nav atrasts</h1><p class="m">Pieraksts nav atrasts.</p><a class="btn" href="/demo/">Uz sākumu</a>';return}
   const b=await r.json();const when=new Intl.DateTimeFormat('lv-LV',{timeZone:b.tz,dateStyle:'long',timeStyle:'short'}).format(b.start);
-  if(b.status==='confirmed'){c.innerHTML=`<h1>Pieraksts apstiprināts</h1><p><b>${esc(b.service)}</b></p><p>${esc(when)}</p><p class="m">Apstiprinājums un saite atcelšanai ir nosūtīti uz e-pastu.${b.deposit?` Depozīts ${b.deposit} € saņemts.`:''}</p><a class="btn" href="/">Uz sākumu</a>`;return}
+  if(b.status==='confirmed'){c.innerHTML=`<h1>Pieraksts apstiprināts</h1><p><b>${esc(b.service)}</b></p><p>${esc(when)}</p><p class="m">Apstiprinājums un saite atcelšanai ir nosūtīti uz e-pastu.${b.deposit?` Depozīts ${b.deposit} € saņemts.`:''}</p><a class="btn" href="/demo/">Uz sākumu</a>`;return}
   if(b.status==='hold'&&n++<10){setTimeout(check,2000);return}
-  c.innerHTML='<h1>Maksājums vēl nav saņemts</h1><p class="m">Ja jūs samaksājāt, apstiprinājums pienāks e-pastā dažu minūšu laikā.</p><a class="btn" href="/">Uz sākumu</a>';
+  c.innerHTML='<h1>Maksājums vēl nav saņemts</h1><p class="m">Ja jūs samaksājāt, apstiprinājums pienāks e-pastā dažu minūšu laikā.</p><a class="btn" href="/demo/">Uz sākumu</a>';
 }
 check().catch(()=>c.innerHTML='<h1>Kļūda</h1><p class="m">Pārlādējiet lapu.</p>');
 }

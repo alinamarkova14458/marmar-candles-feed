@@ -10,6 +10,7 @@ export interface Tenant {
   email: string;                 // master's address for notifications
   calendarId: string;            // Google Calendar shared with the service account
   deposit: number;               // EUR, 0 = no online payment
+  depositNewOnly?: boolean;      // returning clients (same phone or e-mail, past confirmed visit) book without deposit
   stripeAccount?: string;        // Stripe Connect account (acct_...), money goes straight to the master
   cancelHours: number;           // free cancellation window
   leadMinutes: number;           // earliest booking from now
@@ -29,6 +30,7 @@ export const TENANTS: Tenant[] = [
     email: "demo@example.com",
     calendarId: "primary",
     deposit: 10,
+    depositNewOnly: true,
     cancelHours: 24,
     leadMinutes: 120,
     horizonDays: 30,

@@ -57,7 +57,7 @@ async function init() {
   $("demoBar").hidden = !C.demo;
   $("sumDep").textContent = C.deposit ? `Depozīts ${C.deposit} €` : "Bez priekšapmaksas";
   $("pay").textContent = C.deposit ? `Apmaksāt depozītu ${C.deposit} €` : "Pierakstīties";
-  $("depNote").textContent = C.deposit ? `Depozītu ieskaita pakalpojuma cenā. Atcelt bez maksas var līdz ${C.cancelHours} h iepriekš.` : `Atcelt var līdz ${C.cancelHours} h iepriekš, saite būs e-pastā.`;
+  $("depNote").textContent = C.deposit ? `Depozītu ieskaita pakalpojuma cenā.${C.depositNewOnly ? " Pastāvīgām klientēm depozīts nav jāmaksā." : ""} Atcelt bez maksas var līdz ${C.cancelHours} h iepriekš.` : `Atcelt var līdz ${C.cancelHours} h iepriekš, saite būs e-pastā.`;
   $("svcChips").innerHTML = C.services.map(s => `<button type="button" class="chip" data-s="${esc(s.id)}" aria-pressed="false">${esc(s.name)}<small>${dur(s.minutes)} · ${s.price} €</small></button>`).join("");
   $("priceRows").innerHTML = C.services.map(s => `<tr><td><a href="#${esc(s.id)}">${esc(s.name)}</a></td><td class="n">${dur(s.minutes)}</td><td class="n">${s.price} €</td></tr>`).join("");
   const now = new Date();

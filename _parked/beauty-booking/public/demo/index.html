@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagu studija Līnija</title>
+<meta name="description" content="Manikīrs, pedikīrs un gēla laka Imantā, Rīgā. Pieraksts tiešsaistē 1 minūtē, depozīts 10 €.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Nagu studija Līnija","address":{"@type":"PostalAddress","addressLocality":"Rīga","addressRegion":"Imanta","addressCountry":"LV"},"priceRange":"25–45 €","openingHours":"Tu-Sa 10:00-19:00"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, calm, salon-quiet; a real small studio, not an agency template
+   IDEA: a nail-polish swatch card — the booking card is the shelf of colours
+   PICTURE: the live booking widget itself, beside a row of polish-drop swatches
+   COLOUR and TYPE: deep plum ground, blush support, coral accent; Lora + Figtree
+   LAYOUT: plum hero with booking card, blush price list, white rules, plum footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f4,#1c1217);--ink:light-dark(#2a1a22,#f4e6e9);--mute:light-dark(#6e5862,#c4abb4);
+--plum:light-dark(#3d2230,#2a1620);--blush:light-dark(#f2d9d2,#3a2530);--coral:#e0705c;--coralD:#c85846;
+--card:light-dark(#fff,#2a1b22);--line:light-dark(#ead9d4,#45303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.demo{background:var(--coral);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{background:var(--plum);color:#f7e8ea;padding:14px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:Lora,serif;font-size:22px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;opacity:.85;font-size:15px}nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--coralD)}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6b7a8;outline-offset:2px}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.hero{background:var(--plum);color:#f7e8ea;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero p{color:#e3c9cf;max-width:46ch}.book p,.book .note{color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 22px;font-size:15px}
+.facts span{white-space:nowrap}
+.drops{display:flex;gap:10px;margin-top:28px}
+.drops svg{width:42px;height:62px}
+.book{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.book h2{font-size:26px}
+.step{font-size:13px;color:var(--mute);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;font:500 15px Figtree,sans-serif;cursor:pointer;text-align:left}
+.chip small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.chip[aria-pressed=true]{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.err{color:var(--coralD);font-weight:600}.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.days .chip{flex:none;scroll-snap-align:start;text-align:center;min-width:62px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Figtree,sans-serif;background:transparent;color:inherit}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sum b{white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ok{text-align:center;padding:24px 4px}
+.ok .big{font-family:Lora,serif;font-size:30px;margin:8px 0}
+.prices{background:var(--blush)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:14px 6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+td a{font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.tile{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:13px;text-align:center;padding:10px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rules p{margin:0;color:var(--mute)}
+.svc{display:none}.svc.on{display:block}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.ins{background:var(--card);border:1.5px dashed var(--coral);border-radius:18px;padding:20px}
+.ins li{margin:4px 0}
+footer{background:var(--plum);color:#e3c9cf}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#f7e8ea}
+.sticky{display:none}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.form{grid-template-columns:minmax(0,1fr)}
+.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:no-preference){.book{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>Testa režīms: izdomāta meistare, maksājums netiek iekasēts.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Līnija</a>
+  <a class="l" href="#cenas">Cenas</a><a class="l" href="#darbi">Darbi</a><a class="l" href="#noteikumi">Noteikumi</a><a class="l" href="#kontakti">Kontakti</a>
+  <a class="btn" href="#pieraksts">Pierakstīties</a>
+</div></nav>
+
+<main id="top">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Manikīrs un pedikīrs Imantā</h1>
+    <p>Kopts, tīrs un ilgnoturīgs manikīrs mierīgā mājīgā studijā. Pierakstieties 1 minūtē, arī vakarā no telefona. Laiku apstiprina uzreiz.</p>
+    <div class="facts"><span>Imanta, Rīga</span><span>O.–S. 10–19</span><span>Google atsauksmes</span></div>
+    <a class="btn ghost" href="#cenas">Skatīt cenas</a>
+    <div class="drops" aria-hidden="true" id="drops"></div>
+  </div>
+
+  <div class="book" id="pieraksts" aria-live="polite">
+    <div id="bookBody">
+      <h2>Pieraksts</h2>
+      <div class="step">1. Pakalpojums</div>
+      <div class="chips" id="svcChips"></div>
+      <div class="step">2. Diena</div>
+      <div class="days" id="days"></div>
+      <div class="step">3. Laiks</div>
+      <div class="chips" id="times"></div>
+      <div class="step">4. Jūsu dati</div>
+      <form class="form" id="f">
+        <input id="nm" placeholder="Vārds" autocomplete="name" required>
+        <input id="ph" placeholder="Tālrunis" type="tel" autocomplete="tel" required>
+        <input id="em" placeholder="E-pasts (apstiprinājumam)" type="email" autocomplete="email" required style="grid-column:1/-1">
+      </form>
+      <div class="sum">
+        <div><div id="sumTxt">Izvēlieties pakalpojumu un laiku</div><b id="sumDep">Depozīts 10 €</b></div>
+        <button class="btn" id="pay" type="button">Apmaksāt depozītu</button>
+      </div>
+      <p class="note" id="depNote">Depozītu ieskaita pakalpojuma cenā. Atcelt bez maksas var līdz 24 h iepriekš.</p>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="prices band" id="cenas"><div class="wrap grid2">
+  <div><h2>Cenas</h2><p>Visās cenās ir iekļauta nagu kopšana un materiāli. Katram pakalpojumam ir sava lapa: tā Google atrod konkrētu meklējumu, piemēram, «pedikīrs Imantā».</p></div>
+  <table><thead><tr><th>Pakalpojums</th><th class="n">Laiks</th><th class="n">Cena</th></tr></thead><tbody id="priceRows"></tbody></table>
+</div></section>
+
+<section class="band" id="svcPage" hidden><div class="wrap" id="svcInner"></div></section>
+
+<section class="band" id="darbi"><div class="wrap">
+  <h2>Darbi</h2><p>Šeit būs meistares īstās darbu fotogrāfijas, kvadrātā, ar aprakstu par pakalpojumu un rajonu.</p>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="band" id="noteikumi" style="padding-top:0"><div class="wrap">
+  <h2>Kā tas notiek</h2>
+  <div class="rules">
+    <div><h3>Pieraksts</h3><p>Izvēlaties pakalpojumu, dienu un laiku. Uz e-pastu un SMS atnāk apstiprinājums un atgādinājums dienu iepriekš.</p></div>
+    <div><h3>Depozīts 10 €</h3><p>Apmaksa internetbankā. Depozīts sargā laiku no neierašanās un tiek ieskaitīts cenā.</p></div>
+    <div><h3>Atcelšana</h3><p>Līdz 24 h: depozītu atgriežam vai pārceļam. Vēlāk: depozīts netiek atgriezts.</p></div>
+  </div>
+  <h2 style="margin-top:40px">Atsauksmes</h2>
+  <p class="note" style="font-size:15px">Šeit automātiski parādās īstās Google atsauksmes un vērtējums. Demo versijā atsauksmes netiek rādītas.</p>
+</div></section>
+
+</main>
+
+<footer class="band" id="kontakti"><div class="wrap">
+  <div><h3>Nagu studija Līnija</h3><p>Imanta, Rīga (adrese piemērs)<br>Pēc pieraksta</p></div>
+  <div><h3>Darba laiks</h3><p>O.–S. 10:00–19:00<br>Sv., P. brīvs</p></div>
+  <div><h3>Saziņa</h3><p>Tālrunis: +371 2000 0000 (piemērs)<br>Instagram: @piemers</p></div>
+</div></footer>
+<a class="btn sticky" href="#pieraksts">Pierakstīties</a>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -3,163 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nagu studija Līnija</title>
-<meta name="description" content="Manikīrs, pedikīrs un gēla laka Imantā, Rīgā. Pieraksts tiešsaistē 1 minūtē, depozīts 10 €.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Nagu studija Līnija","address":{"@type":"PostalAddress","addressLocality":"Rīga","addressRegion":"Imanta","addressCountry":"LV"},"priceRange":"25–45 €","openingHours":"Tu-Sa 10:00-19:00"}</script>
+<title>Pierakstam — pieraksts meistarēm</title>
+<meta name="description" content="Mājaslapa ar tiešsaistes pierakstu un depozītu manikīra, skropstu, uzacu un masāžas meistarēm Rīgā. Pieraksti jūsu Google kalendārā, klientes jūs atrod Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, calm, salon-quiet; a real small studio, not an agency template
-   IDEA: a nail-polish swatch card — the booking card is the shelf of colours
-   PICTURE: the live booking widget itself, beside a row of polish-drop swatches
-   COLOUR and TYPE: deep plum ground, blush support, coral accent; Lora + Figtree
-   LAYOUT: plum hero with booking card, blush price list, white rules, plum footer */
+/* VOICE: warm, direct, one person talking to another master; numbers over adjectives
+   IDEA: the master's phone at night — a booking arrives by itself while the DM chaos is crossed out
+   PICTURE: phone with live slot chips, a calendar card "Jauns pieraksts" and a crossed-out 23:47 message
+   COLOUR and TYPE: porcelain white, lilac bands, ink #1b1426, tomato accent; Manrope 800/500
+   LAYOUT: hero split, pains as three numbered-by-money cards, calculator band, demo, price, FAQ, form */
 :root{color-scheme:light dark;
---bg:light-dark(#fbf6f4,#1c1217);--ink:light-dark(#2a1a22,#f4e6e9);--mute:light-dark(#6e5862,#c4abb4);
---plum:light-dark(#3d2230,#2a1620);--blush:light-dark(#f2d9d2,#3a2530);--coral:#e0705c;--coralD:#c85846;
---card:light-dark(#fff,#2a1b22);--line:light-dark(#ead9d4,#45303a)}
+--bg:light-dark(#fffbf8,#151019);--ink:light-dark(#1b1426,#f3eef9);--mute:light-dark(#5f566c,#b7abc6);
+--lil:light-dark(#ece4fb,#241b33);--card:light-dark(#fff,#1f1729);--line:light-dark(#e4dcef,#3a2f49);
+--tom:#ff5b3a;--tomD:#e0441f;--ok:#1f9d63}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.demo{background:var(--coral);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
-nav{background:var(--plum);color:#f7e8ea;padding:14px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{font-family:Lora,serif;font-size:22px;text-decoration:none;margin-right:auto}
-nav a.l{text-decoration:none;opacity:.85;font-size:15px}nav a.l:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--coralD)}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6b7a8;outline-offset:2px}
-.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
-.hero{background:var(--plum);color:#f7e8ea;padding-top:clamp(24px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
-.hero p{color:#e3c9cf;max-width:46ch}.book p,.book .note{color:var(--mute)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 22px;font-size:15px}
-.facts span{white-space:nowrap}
-.drops{display:flex;gap:10px;margin-top:28px}
-.drops svg{width:42px;height:62px}
-.book{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.book h2{font-size:26px}
-.step{font-size:13px;color:var(--mute);margin:16px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;font:500 15px Figtree,sans-serif;cursor:pointer;text-align:left}
-.chip small{display:block;color:var(--mute);font-size:13px;font-weight:400}
-.chip[aria-pressed=true]{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent)}
-.err{color:var(--coralD);font-weight:600}.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.days .chip{flex:none;scroll-snap-align:start;text-align:center;min-width:62px}
-.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.form input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Figtree,sans-serif;background:transparent;color:inherit}
-.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.sum b{white-space:nowrap}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.ok{text-align:center;padding:24px 4px}
-.ok .big{font-family:Lora,serif;font-size:30px;margin:8px 0}
-.prices{background:var(--blush)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
-table{width:100%;border-collapse:collapse}
-td,th{padding:14px 6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:500}
-td.n,th.n{text-align:right;white-space:nowrap}
-td a{font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-.tile{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:13px;text-align:center;padding:10px}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.rules p{margin:0;color:var(--mute)}
-.svc{display:none}.svc.on{display:block}
-.crumbs{font-size:14px;color:var(--mute);margin-bottom:14px}
-details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
-.ins{background:var(--card);border:1.5px dashed var(--coral);border-radius:18px;padding:20px}
-.ins li{margin:4px 0}
-footer{background:var(--plum);color:#e3c9cf}
-footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-footer h3{color:#f7e8ea}
-.sticky{display:none}
-@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a.l{display:none}.form{grid-template-columns:minmax(0,1fr)}
-.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.25)}}
-@media(prefers-reduced-motion:no-preference){.book{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
-html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.06;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em}a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lil{background:var(--lil)}.ink{background:#1b1426;color:#f3eef9}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--tom);color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--tomD)}.btn.g{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid #b9a2ff;outline-offset:2px}
+nav{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--tom);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;left:6px;top:4px;width:6px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--mute);font:700 14px Manrope,sans-serif;min-width:44px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.who{margin-top:18px;font-size:15px;color:var(--mute)}
+/* picture */
+.stage{position:relative;min-height:520px}
+.phone{position:absolute;left:8%;top:0;width:min(290px,70%);aspect-ratio:9/18.5;background:#1b1426;border-radius:42px;padding:12px;box-shadow:0 40px 80px rgba(27,20,38,.28)}
+.scr{background:#fff;color:#1b1426;border-radius:32px;height:100%;padding:28px 16px 16px;overflow:hidden}
+.scr b{display:block;font-size:19px;margin-bottom:10px}
+.scr small{display:block;font-size:12px;color:#7a7088;margin:10px 0 6px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch span{border:1.5px solid #e4dcef;border-radius:10px;padding:6px 9px;font-size:13px;font-weight:600}
+.ch span.on{border-color:var(--tom);background:#fff0ec}.ch span.x{opacity:.35;text-decoration:line-through}
+.pbtn{margin-top:14px;background:var(--tom);color:#fff;border-radius:999px;text-align:center;padding:10px;font-weight:700;font-size:14px}
+.cal{position:absolute;right:0;top:54%;width:min(270px,62%);background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px rgba(27,20,38,.22);border-left:6px solid #4285f4}
+.cal .t{font-size:12px;color:var(--mute)}.cal .h{font-weight:800;font-size:16px;margin:2px 0}
+.cal .ok{color:var(--ok);font-weight:700;font-size:13px}
+.dm{position:absolute;right:6%;top:6%;background:var(--card);border-radius:18px 18px 18px 4px;padding:10px 14px;box-shadow:0 14px 30px rgba(27,20,38,.16);font-size:14px;max-width:210px}
+.dm s{color:var(--mute)}.dm .tm{font-size:11px;color:var(--mute)}
+/* pains */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--line)}
+.card .big{font-size:34px;font-weight:800;color:var(--tom);line-height:1;margin-bottom:10px;white-space:nowrap}
+.card p{color:var(--mute);margin:0}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.inp{display:grid;gap:18px}
+label.r{display:grid;gap:6px;font-weight:700}
+label.r output{font-weight:800}
+input[type=range]{width:100%;accent-color:var(--tom);height:32px}
+.res{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.res .loss{font-size:clamp(44px,7vw,72px);font-weight:800;color:var(--tom);line-height:1;white-space:nowrap}
+.res .vs{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-weight:700;flex-wrap:wrap}
+.ink .lead{color:#c9bfd6}
+/* steps, demo, price */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps div::before{counter-increment:s;content:counter(s);font-weight:800;font-size:28px;color:var(--tom);display:block}
+.steps p{color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{padding:9px 0 9px 32px;border-bottom:1px solid var(--line);position:relative}
+ul.ck li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:12px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.price{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px}
+.price.hot{border-color:var(--tom)}
+.price .p{font-size:36px;font-weight:800;white-space:nowrap}.price .p small{font-size:16px;color:var(--mute);font-weight:600}
+.price p{color:var(--mute)}
+.pilot{margin-top:18px;background:#1b1426;color:#f3eef9;border-radius:22px;padding:22px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pilot p{margin:0;color:#d5cbe2;max-width:60ch}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:28px}
+details p{color:var(--mute);margin:10px 0 0}
+/* form */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input,form select,form textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:16px Manrope,sans-serif;background:var(--card);color:var(--ink)}
+form textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+#fmsg{font-weight:700}#fmsg.err{color:var(--tomD)}#fmsg.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap,.calc,.two{grid-template-columns:minmax(0,1fr)}.cards,.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage{min-height:480px}}
+@media(max-width:600px){nav a.l,nav .btn{display:none}.cards,.steps,.prices,form{grid-template-columns:minmax(0,1fr)}.stage{min-height:440px}.phone{left:0}.dm{right:0}}
+@media(prefers-reduced-motion:no-preference){.cal{animation:pop .7s .6s cubic-bezier(.2,.9,.3,1.3) both}@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 </style>
 </head>
 <body>
-<div class="demo" id="demoBar" hidden>Testa režīms: izdomāta meistare, maksājums netiek iekasēts.</div>
 <nav><div class="wrap">
-  <a class="logo" href="#top">Līnija</a>
-  <a class="l" href="#cenas">Cenas</a><a class="l" href="#darbi">Darbi</a><a class="l" href="#noteikumi">Noteikumi</a><a class="l" href="#kontakti">Kontakti</a>
-  <a class="btn" href="#pieraksts">Pierakstīties</a>
+  <a class="logo" href="#top"><i></i>Pierakstam</a>
+  <a class="l" href="#demo" data-i="n1">Demo</a><a class="l" href="#cenas" data-i="n2">Cenas</a><a class="l" href="#jautajumi" data-i="n3">Jautājumi</a>
+  <div class="lang" role="group" aria-label="Valoda"><button type="button" data-l="lv" aria-pressed="true">LV</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+  <a class="btn" href="#pieteikums" data-i="cta">Pieteikties</a>
 </div></nav>
 
 <main id="top">
-<section class="hero band"><div class="wrap">
+<section class="band hero"><div class="wrap">
   <div>
-    <h1>Manikīrs un pedikīrs Imantā</h1>
-    <p>Kopts, tīrs un ilgnoturīgs manikīrs mierīgā mājīgā studijā. Pierakstieties 1 minūtē, arī vakarā no telefona. Laiku apstiprina uzreiz.</p>
-    <div class="facts"><span>Imanta, Rīga</span><span>O.–S. 10–19</span><span>Google atsauksmes</span></div>
-    <a class="btn ghost" href="#cenas">Skatīt cenas</a>
-    <div class="drops" aria-hidden="true" id="drops"></div>
+    <h1 data-i="h1">Klientes pierakstās pašas. Un ierodas.</h1>
+    <p class="lead" data-i="sub">Mājaslapa ar tiešsaistes pierakstu un depozītu manikīra, skropstu, uzacu un masāžas meistarēm. Pieraksti nonāk jūsu Google kalendārā, un jaunas klientes jūs atrod Google.</p>
+    <div class="ctas"><a class="btn" href="#pieteikums" data-i="cta2">Pieteikties pilotam</a><a class="btn g" href="/demo/" data-i="cta3">Izmēģināt demo</a></div>
+    <p class="who" data-i="who">Rīga un apkārtne · latviski un krieviski · bez tehniskām zināšanām</p>
   </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone"><div class="scr">
+      <b>Pieraksts</b>
+      <small>Pakalpojums</small><div class="ch"><span class="on">Manikīrs · 30 €</span><span>Pedikīrs</span><span>Skropstas</span></div>
+      <small>Diena</small><div class="ch"><span>O 8.</span><span class="on">T 9.</span><span>C 10.</span><span>Pk 11.</span></div>
+      <small>Laiks</small><div class="ch"><span class="on">10:00</span><span class="x">11:30</span><span>13:00</span><span>14:30</span><span>16:00</span><span class="x">17:30</span></div>
+      <div class="pbtn">Apmaksāt depozītu 10 €</div>
+    </div></div>
+    <div class="dm"><s>Labvakar! Vai rīt ir brīvs lodziņš? 🙏</s><div class="tm">23:47</div></div>
+    <div class="cal"><div class="t">Google kalendārs · T 9.12.</div><div class="h">10:00 Manikīrs — Anna</div><div class="ok" data-i="calok">Depozīts 10 € samaksāts</div></div>
+  </div>
+</div></section>
 
-  <div class="book" id="pieraksts" aria-live="polite">
-    <div id="bookBody">
-      <h2>Pieraksts</h2>
-      <div class="step">1. Pakalpojums</div>
-      <div class="chips" id="svcChips"></div>
-      <div class="step">2. Diena</div>
-      <div class="days" id="days"></div>
-      <div class="step">3. Laiks</div>
-      <div class="chips" id="times"></div>
-      <div class="step">4. Jūsu dati</div>
-      <form class="form" id="f">
-        <input id="nm" placeholder="Vārds" autocomplete="name" required>
-        <input id="ph" placeholder="Tālrunis" type="tel" autocomplete="tel" required>
-        <input id="em" placeholder="E-pasts (apstiprinājumam)" type="email" autocomplete="email" required style="grid-column:1/-1">
-      </form>
-      <div class="sum">
-        <div><div id="sumTxt">Izvēlieties pakalpojumu un laiku</div><b id="sumDep">Depozīts 10 €</b></div>
-        <button class="btn" id="pay" type="button">Apmaksāt depozītu</button>
-      </div>
-      <p class="note" id="depNote">Depozītu ieskaita pakalpojuma cenā. Atcelt bez maksas var līdz 24 h iepriekš.</p>
+<section class="band lil"><div class="wrap">
+  <h2 data-i="p0">Pazīstami?</h2>
+  <div class="cards">
+    <div class="card"><div class="big">−30 €</div><h3 data-i="p1h">Kliente neatnāca</h3><p data-i="p1">«Aizmirsās». Laiks pazudis, nauda arī. Depozīts 10 € pieraksta brīdī to atrisina: klientes, kas samaksājušas, ierodas.</p></div>
+    <div class="card"><div class="big">23:47</div><h3 data-i="p2h">Sarakste līdz pusnaktij</h3><p data-i="p2">«Vai rīt ir lodziņš?» Atbildat starp klientēm, laiki jaucas. Ar pierakstu klientes redz brīvos laikus un izvēlas pašas.</p></div>
+    <div class="card"><div class="big">0</div><h3 data-i="p3h">Bez Instagram jūs nav</h3><p data-i="p3">Ja kontu uzlauž vai bloķē, pazūd arī klientes. Sava mājaslapa un Google profils pieder jums, un Google jūs atrod pēc «manikīrs + rajons».</p></div>
+  </div>
+</div></section>
+
+<section class="band ink" id="kalkulators"><div class="wrap calc">
+  <div>
+    <h2 data-i="c0">Cik jums maksā neieradušās klientes?</h2>
+    <p class="lead" data-i="c1">Pabīdiet slīdņus. Rēķinām 4,3 nedēļas mēnesī.</p>
+    <div class="inp">
+      <label class="r"><span><span data-i="c2">Vidējā vizītes cena</span>: <output id="oP">30 €</output></span><input type="range" id="rP" min="10" max="120" step="5" value="30"></label>
+      <label class="r"><span><span data-i="c3">Neieradušās klientes nedēļā</span>: <output id="oN">2</output></span><input type="range" id="rN" min="0" max="10" step="1" value="2"></label>
+    </div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div data-i="c4">Jūs zaudējat mēnesī</div>
+    <div class="loss" id="loss">258 €</div>
+    <div class="vs"><span data-i="c5">Pierakstam maksā</span><span>29 € <span data-i="mo2">/ mēn.</span></span></div>
+    <p class="note" id="pay" style="margin:12px 0 0;color:var(--mute)"></p>
+  </div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap two">
+  <div>
+    <h2 data-i="d0">Pierakstieties paši, kā jūsu kliente</h2>
+    <p class="lead" data-i="d1">Demo ir izdomātas meistares mājaslapa ar īstu pierakstu. Izvēlieties pakalpojumu, dienu un laiku, un redzēsiet, cik tas ir vienkārši no telefona.</p>
+    <a class="btn" href="/demo/" data-i="d2">Atvērt demo</a>
+  </div>
+  <div>
+    <h3 data-i="s0">Kā sākam</h3>
+    <div class="steps" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div><h3 data-i="s1h">Saruna 20 min</h3><p data-i="s1">Pastāstiet par pakalpojumiem, cenām un darba laiku.</p></div>
+      <div><h3 data-i="s2h">Mājaslapa 7 dienās</h3><p data-i="s2">Es izveidoju lapu ar jūsu darbiem, cenām un pierakstu.</p></div>
+      <div><h3 data-i="s3h">Pieslēdzu kalendāru</h3><p data-i="s3">Jūsu Google kalendārs un depozīts, nauda nāk tieši jums.</p></div>
+      <div><h3 data-i="s4h">Jūs strādājat</h3><p data-i="s4">Klientes pierakstās, jūs redzat visu savā kalendārā.</p></div>
     </div>
   </div>
 </div></section>
 
-
-<section class="prices band" id="cenas"><div class="wrap grid2">
-  <div><h2>Cenas</h2><p>Visās cenās ir iekļauta nagu kopšana un materiāli. Katram pakalpojumam ir sava lapa: tā Google atrod konkrētu meklējumu, piemēram, «pedikīrs Imantā».</p></div>
-  <table><thead><tr><th>Pakalpojums</th><th class="n">Laiks</th><th class="n">Cena</th></tr></thead><tbody id="priceRows"></tbody></table>
-</div></section>
-
-<section class="band" id="svcPage" hidden><div class="wrap" id="svcInner"></div></section>
-
-<section class="band" id="darbi"><div class="wrap">
-  <h2>Darbi</h2><p>Šeit būs meistares īstās darbu fotogrāfijas, kvadrātā, ar aprakstu par pakalpojumu un rajonu.</p>
-  <div class="tiles" id="tiles"></div>
-</div></section>
-
-<section class="band" id="noteikumi" style="padding-top:0"><div class="wrap">
-  <h2>Kā tas notiek</h2>
-  <div class="rules">
-    <div><h3>Pieraksts</h3><p>Izvēlaties pakalpojumu, dienu un laiku. Uz e-pastu un SMS atnāk apstiprinājums un atgādinājums dienu iepriekš.</p></div>
-    <div><h3>Depozīts 10 €</h3><p>Apmaksa internetbankā. Depozīts sargā laiku no neierašanās un tiek ieskaitīts cenā.</p></div>
-    <div><h3>Atcelšana</h3><p>Līdz 24 h: depozītu atgriežam vai pārceļam. Vēlāk: depozīts netiek atgriezts.</p></div>
+<section class="band lil" id="cenas"><div class="wrap two">
+  <div>
+    <h2 data-i="i0">Kas iekļauts</h2>
+    <ul class="ck">
+      <li data-i="i1">Mājaslapa ar jūsu darbiem, cenām un adresi</li>
+      <li data-i="i2">Atsevišķa lapa katram pakalpojumam, lai Google jūs atrod</li>
+      <li data-i="i3">Pieraksts 24/7 no telefona, tikai brīvie laiki</li>
+      <li data-i="i4">Depozīts pieraksta brīdī, nauda nāk tieši jūsu kontā</li>
+      <li data-i="i5">Visi pieraksti jūsu Google kalendārā</li>
+      <li data-i="i6">Apstiprinājums un atgādinājums klientei dienu iepriekš</li>
+      <li data-i="i7">Atcelšana ar saiti, depozīta atgriešana automātiski</li>
+      <li data-i="i8">Google Business profila sakārtošana</li>
+      <li data-i="i9">Latviski un krieviski</li>
+    </ul>
   </div>
-  <h2 style="margin-top:40px">Atsauksmes</h2>
-  <p class="note" style="font-size:15px">Šeit automātiski parādās īstās Google atsauksmes un vērtējums. Demo versijā atsauksmes netiek rādītas.</p>
+  <div>
+    <div class="prices">
+      <div class="price hot"><h3 data-i="t1">Starts</h3><div class="p">29 € <small data-i="mo">/ mēn.</small></div><p data-i="t1p">0 € uzreiz. Mājaslapa, pieraksts un Google. Līgums uz 12 mēnešiem.</p></div>
+      <div class="price"><h3 data-i="t2">Sava lapa</h3><div class="p">290 € <small data-i="once">+ 19 € / mēn.</small></div><p data-i="t2p">Vienreizējs maksājums par lapu, mēnesī tikai pieraksts un atbalsts.</p></div>
+    </div>
+    <div class="pilot"><p data-i="pl">Pilots februārī: 3 meistarēm mājaslapa un 2 mēneši bez maksas. Apmaiņā jūsu atsauksme un neierašanos skaits pirms un pēc.</p><a class="btn" href="#pieteikums" data-i="cta4">Gribu pilotā</a></div>
+  </div>
 </div></section>
 
+<section class="band" id="jautajumi"><div class="wrap two">
+  <div><h2 data-i="f0">Jautājumi</h2><p class="lead" data-i="f00">Neatradāt atbildi? Uzrakstiet pieteikumā, atbildēšu.</p></div>
+  <div>
+    <details><summary data-i="q1">Vai klientes negribēs maksāt depozītu?</summary><p data-i="a1">Depozītu ieskaita cenā, tā nav papildu maksa. Var ieslēgt depozītu tikai jaunām klientēm, pastāvīgās pierakstās bez tā.</p></details>
+    <details><summary data-i="q2">Man nav tehnisku zināšanu</summary><p data-i="a2">Nevajag. Visu iestatu es, jūs redzat pierakstus savā parastajā Google kalendārā telefonā. Ja gribat aizņemt laiku, vienkārši ierakstiet to kalendārā.</p></details>
+    <details><summary data-i="q3">Man jau ir Fresha vai Booksy</summary><p data-i="a3">Tur blakus jūsu profilam rāda citas meistares. Sava mājaslapa ir tikai jūsu, un Google to rāda jūsu rajonā.</p></details>
+    <details><summary data-i="q4">Kur nonāk nauda?</summary><p data-i="a4">Tieši jūsu kontā caur Stripe. Es naudu neturu. Stripe komisija ir aptuveni 0,40 € no 10 € depozīta.</p></details>
+    <details><summary data-i="q5">Vai vajag reģistrētu darbību?</summary><p data-i="a5">Depozītam jā (pašnodarbinātā vai IK). Pieraksts bez depozīta strādā arī bez tā.</p></details>
+    <details><summary data-i="q6">Ja gribēšu pārtraukt?</summary><p data-i="a6">Tarifā «Sava lapa» lapa paliek jums. Pieraksts izslēdzas mēneša beigās.</p></details>
+  </div>
+</div></section>
+
+<section class="band lil" id="pieteikums"><div class="wrap two">
+  <div>
+    <h2 data-i="fm0">Pieteikties</h2>
+    <p class="lead" data-i="fm1">Aizpildiet 1 minūtē. Sazināšos 2 darba dienu laikā un parādīšu, kā tas izskatītos tieši jums.</p>
+  </div>
+  <form id="f" novalidate>
+    <label><span data-i="l1">Vārds</span><input name="name" autocomplete="given-name" required></label>
+    <label><span data-i="l2">Tālrunis vai e-pasts</span><input name="contact" autocomplete="tel" required></label>
+    <label><span>Instagram</span><input name="instagram" placeholder="@"></label>
+    <label><span data-i="l4">Ko darāt</span><select name="specialty">
+      <option data-i="o1">Manikīrs / pedikīrs</option><option data-i="o2">Skropstas</option><option data-i="o3">Uzacis</option><option data-i="o4">Masāža</option><option data-i="o5">Cits</option></select></label>
+    <label><span data-i="l5">Rajons</span><input name="area" placeholder="Imanta, Purvciems…"></label>
+    <label><span data-i="l6">Cik klientes mēnesī neatnāk?</span><select name="noshows"><option>0</option><option selected>1–3</option><option>4–8</option><option>9+</option></select></label>
+    <label class="full"><span data-i="l7">Komentārs</span><textarea name="message"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit" data-i="send">Nosūtīt</button><span id="fmsg" role="status"></span></div>
+  </form>
+</div></section>
 </main>
 
-<footer class="band" id="kontakti"><div class="wrap">
-  <div><h3>Nagu studija Līnija</h3><p>Imanta, Rīga (adrese piemērs)<br>Pēc pieraksta</p></div>
-  <div><h3>Darba laiks</h3><p>O.–S. 10:00–19:00<br>Sv., P. brīvs</p></div>
-  <div><h3>Saziņa</h3><p>Tālrunis: +371 2000 0000 (piemērs)<br>Instagram: @piemers</p></div>
-</div></footer>
-<a class="btn sticky" href="#pieraksts">Pierakstīties</a>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Pierakstam · Rīga</span><span data-i="ft">Mājaslapas ar pierakstu meistarēm</span></div></footer>
 
-<script src="app.js"></script>
+<script>
+{
+const RU={n1:"Демо",n2:"Цены",n3:"Вопросы",cta:"Оставить заявку",
+h1:"Клиентки записываются сами. И приходят.",
+sub:"Сайт с онлайн-записью и депозитом для мастеров маникюра, ресниц, бровей и массажа. Записи попадают в ваш Google Календарь, а новые клиентки находят вас в Google.",
+cta2:"Хочу в пилот",cta3:"Попробовать демо",who:"Рига и окрестности · на латышском и русском · без технических знаний",calok:"Депозит 10 € оплачен",
+p0:"Знакомо?",p1h:"Клиентка не пришла",p1:"«Забыла». Время пропало, деньги тоже. Депозит 10 € при записи решает это: те, кто заплатил, приходят.",
+p2h:"Переписка до полуночи",p2:"«А на завтра есть окошко?» Отвечаете между клиентками, время путается. С записью клиентки видят свободное время и выбирают сами.",
+p3h:"Без Instagram вас нет",p3:"Если аккаунт взломают или заблокируют, пропадут и клиентки. Свой сайт и профиль Google принадлежат вам, и Google находит вас по «маникюр + район».",
+c0:"Сколько вам стоят неявки?",c1:"Подвигайте ползунки. Считаем 4,3 недели в месяце.",c2:"Средняя цена визита",c3:"Неявок в неделю",c4:"Вы теряете в месяц",c5:"Pierakstam стоит",
+d0:"Запишитесь сами, как ваша клиентка",d1:"Демо — сайт выдуманной мастерицы с настоящей записью. Выберите услугу, день и время и посмотрите, как это просто с телефона.",d2:"Открыть демо",
+s0:"Как начинаем",s1h:"Разговор 20 мин",s1:"Расскажите об услугах, ценах и графике.",s2h:"Сайт за 7 дней",s2:"Я делаю страницу с вашими работами, ценами и записью.",s3h:"Подключаю календарь",s3:"Ваш Google Календарь и депозит, деньги идут сразу вам.",s4h:"Вы работаете",s4:"Клиентки записываются, вы всё видите в своём календаре.",
+i0:"Что входит",i1:"Сайт с вашими работами, ценами и адресом",i2:"Отдельная страница для каждой услуги, чтобы находил Google",i3:"Запись 24/7 с телефона, только свободное время",i4:"Депозит при записи, деньги сразу на ваш счёт",i5:"Все записи в вашем Google Календаре",i6:"Подтверждение и напоминание клиентке за день",i7:"Отмена по ссылке, депозит возвращается автоматически",i8:"Настройка профиля Google Business",i9:"На латышском и русском",
+t1:"Старт",mo:"/ мес.",mo2:"/ мес.",t1p:"0 € сразу. Сайт, запись и Google. Договор на 12 месяцев.",t2:"Свой сайт",once:"+ 19 € / мес.",t2p:"Разовая оплата за сайт, в месяц только запись и поддержка.",
+pl:"Пилот в феврале: 3 мастерам сайт и 2 месяца бесплатно. Взамен — ваш отзыв и число неявок до и после.",cta4:"Хочу в пилот",
+f0:"Вопросы",f00:"Не нашли ответ? Напишите в заявке, я отвечу.",
+q1:"Клиентки не захотят платить депозит?",a1:"Депозит засчитывается в цену, это не доплата. Можно включить депозит только для новых клиенток, постоянные записываются без него.",
+q2:"У меня нет технических знаний",a2:"И не нужно. Всё настраиваю я, вы видите записи в своём обычном Google Календаре в телефоне. Хотите занять время — просто впишите его в календарь.",
+q3:"У меня уже есть Fresha или Booksy",a3:"Там рядом с вашим профилем показывают других мастеров. Свой сайт — только ваш, и Google показывает его в вашем районе.",
+q4:"Куда идут деньги?",a4:"Сразу на ваш счёт через Stripe. Я деньги не держу. Комиссия Stripe — около 0,40 € с депозита 10 €.",
+q5:"Нужна ли регистрация деятельности?",a5:"Для депозита да (pašnodarbinātā или IK). Запись без депозита работает и без неё.",
+q6:"Если захочу прекратить?",a6:"В тарифе «Свой сайт» сайт остаётся вам. Запись отключается в конце месяца.",
+fm0:"Оставить заявку",fm1:"Заполните за 1 минуту. Свяжусь в течение 2 рабочих дней и покажу, как это будет выглядеть именно у вас.",
+l1:"Имя",l2:"Телефон или e-mail",l4:"Чем занимаетесь",o1:"Маникюр / педикюр",o2:"Ресницы",o3:"Брови",o4:"Массаж",o5:"Другое",l5:"Район",l6:"Сколько клиенток в месяц не приходят?",l7:"Комментарий",send:"Отправить",ft:"Сайты с записью для мастеров"};
+const TX={lv:{lossPay:(l)=>l>=29?"Pierakstam atmaksājas jau ar pirmo neieradušos klienti.":"Pat ja neierašanās ir maz, ieguvums ir mierīgi vakari bez sarakstes.",ok:"Paldies! Sazināšos 2 darba dienu laikā.",err:"Neizdevās nosūtīt. Mēģiniet vēlreiz.",miss:"Lūdzu, norādiet vārdu un tālruni vai e-pastu."},
+ru:{lossPay:(l)=>l>=29?"Pierakstam окупается уже с первой неявки.":"Даже если неявок мало, вы получаете спокойные вечера без переписки.",ok:"Спасибо! Свяжусь в течение 2 рабочих дней.",err:"Не удалось отправить. Попробуйте ещё раз.",miss:"Пожалуйста, укажите имя и телефон или e-mail."}};
+const $=id=>document.getElementById(id);
+const LV={};document.querySelectorAll("[data-i]").forEach(e=>LV[e.dataset.i]=e.textContent);
+let lang="lv";
+function setLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.textContent=l==="ru"&&RU[k]?RU[k]:LV[k]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{localStorage.setItem("lang",l)}catch{}calc()}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+function calc(){const p=+$("rP").value,n=+$("rN").value,l=Math.round(p*n*4.3);
+  $("oP").textContent=p+" €";$("oN").textContent=n;$("loss").textContent=l+" €";$("pay").textContent=TX[lang].lossPay(p)}
+$("rP").addEventListener("input",calc);$("rN").addEventListener("input",calc);
+$("f").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=$("fmsg");
+  const d=Object.fromEntries(new FormData(f));d.lang=lang;
+  if(!d.name.trim()||d.contact.trim().length<5){m.className="err";m.textContent=TX[lang].miss;return}
+  const b=f.querySelector("button");b.disabled=true;m.className="";m.textContent="…";
+  try{const r=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});
+    if(!r.ok)throw 0;f.reset();m.className="ok";m.textContent=TX[lang].ok}
+  catch{m.className="err";m.textContent=TX[lang].err}finally{b.disabled=false}});
+let saved="lv";try{saved=localStorage.getItem("lang")||(navigator.language.startsWith("ru")?"ru":"lv")}catch{}
+setLang(saved==="ru"?"ru":"lv");
+}
+</script>
 </body>
 </html>

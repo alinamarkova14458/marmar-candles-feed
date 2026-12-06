@@ -14,6 +14,7 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
+  LEAD_TO?: string; // where applications from masters go
 }
 
 const HOLD_MIN = 31; // Stripe Checkout needs >= 30 min until expiry
@@ -62,6 +63,15 @@ async function confirm(env: Env, t: Tenant, id: string, paymentIntent: string | 
   await send(env, masterMail(t, b, "jauns"));
 }
 
+const digits = (s: string) => s.replace(/\D/g, "").slice(-8); // LV numbers: last 8 digits, ignores +371 and spaces
+
+/** Client already visited (confirmed booking in the past) — by e-mail or phone. */
+async function isReturning(env: Env, t: Tenant, phone: string, email: string, now: number) {
+  const rows = await env.DB.prepare(`SELECT phone, email FROM bookings WHERE tenant = ? AND status = 'confirmed' AND end_ms < ? AND (lower(email) = lower(?) OR phone LIKE ?)`)
+    .bind(t.id, now, email, `%${digits(phone).slice(-4)}`).all<{ phone: string; email: string }>();
+  return (rows.results || []).some(r => r.email.toLowerCase() === email.toLowerCase() || digits(r.phone) === digits(phone));
+}
+
 async function book(req: Request, env: Env, t: Tenant, base: string, now: number) {
   const body: any = await req.json().catch(() => ({}));
   const svc = t.services.find(s => s.id === body.service);
@@ -78,7 +88,8 @@ async function book(req: Request, env: Env, t: Tenant, base: string, now: number
 
   const id = crypto.randomUUID(), token = rnd(), end = start + svc.minutes * 60000;
   const buf = t.bufferMinutes * 60000;
-  const paid = t.deposit > 0 && !!env.STRIPE_SECRET_KEY;
+  const returning = t.depositNewOnly ? await isReturning(env, t, phone, email, now) : false;
+  const paid = t.deposit > 0 && !!env.STRIPE_SECRET_KEY && !returning;
   const holdUntil = now + HOLD_MIN * 60000;
   // Atomic: insert only if no active booking overlaps (protects against two people paying for one slot).
   const ins = await env.DB.prepare(
@@ -95,7 +106,7 @@ async function book(req: Request, env: Env, t: Tenant, base: string, now: number
     const cs = await checkoutSession(env.STRIPE_SECRET_KEY!, {
       account: t.stripeAccount, amountEur: t.deposit, bookingId: id, email,
       title: `Depozīts: ${svc.name}`,
-      successUrl: `${base}/paldies.html?t=${token}`, cancelUrl: `${base}/#pieraksts`, expiresAt: holdUntil,
+      successUrl: `${base}/paldies.html?t=${token}`, cancelUrl: `${base}/demo/#pieraksts`, expiresAt: holdUntil,
     });
     await env.DB.prepare(`UPDATE bookings SET stripe_session = ? WHERE id = ?`).bind(cs.id, id).run();
     return json({ ok: true, redirect: cs.url });
@@ -148,16 +159,34 @@ async function cancel(req: Request, env: Env, t: Tenant, now: number) {
   return json({ ok: true, refunded });
 }
 
+async function lead(req: Request, env: Env, now: number) {
+  const b: any = await req.json().catch(() => ({}));
+  if (b.website) return json({ ok: true }); // honeypot: bots fill hidden field
+  const f = (k: string, n = 200) => String(b[k] ?? "").trim().slice(0, n);
+  const L = { name: f("name", 80), contact: f("contact", 120), instagram: f("instagram", 80), specialty: f("specialty", 80),
+    area: f("area", 80), lang: f("lang", 10), noshows: f("noshows", 20), message: f("message", 1000) };
+  if (!L.name || L.contact.length < 5) return json({ error: "name/contact" }, 400);
+  await env.DB.prepare(`INSERT INTO leads (id, created_ms, name, contact, instagram, specialty, area, lang, noshows, message) VALUES (?,?,?,?,?,?,?,?,?,?)`)
+    .bind(crypto.randomUUID(), now, L.name, L.contact, L.instagram, L.specialty, L.area, L.lang, L.noshows, L.message).run();
+  if (env.LEAD_TO) await send(env, { to: env.LEAD_TO, subject: `Jauns pieteikums: ${L.name} (${L.specialty || "meistare"})`,
+    text: Object.entries(L).map(([k, v]) => `${k}: ${v}`).join("\n") });
+  else console.log("[lead]", L);
+  return json({ ok: true });
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
+    if (url.pathname === "/api/lead" && req.method === "POST") {
+      try { return await lead(req, env, Date.now()); } catch (e) { console.error(e); return json({ error: "server" }, 500); }
+    }
     const t = tenantFor(url.host);
     if (!t) return json({ error: "unknown site" }, 404);
     const base = url.origin, now = Date.now();
     try {
       if (url.pathname === "/api/config" && req.method === "GET")
-        return json({ name: t.name, deposit: env.STRIPE_SECRET_KEY ? t.deposit : 0, cancelHours: t.cancelHours, hours: t.hours, horizonDays: t.horizonDays, tz: t.tz,
+        return json({ name: t.name, deposit: env.STRIPE_SECRET_KEY ? t.deposit : 0, depositNewOnly: !!t.depositNewOnly, cancelHours: t.cancelHours, hours: t.hours, horizonDays: t.horizonDays, tz: t.tz,
           services: t.services, demo: !env.STRIPE_SECRET_KEY });
       if (url.pathname === "/api/slots" && req.method === "GET") {
         const svc = t.services.find(s => s.id === url.searchParams.get("service"));

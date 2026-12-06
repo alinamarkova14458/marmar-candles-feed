@@ -5,7 +5,7 @@
 {
 const t=new URLSearchParams(location.search).get('t')||'';const c=document.getElementById('c');
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const done=(h,p)=>c.innerHTML=`<h1>${h}</h1><p class="m">${p}</p><a class="btn" href="/">Uz sākumu</a>`;
+const done=(h,p)=>c.innerHTML=`<h1>${h}</h1><p class="m">${p}</p><a class="btn" href="/demo/">Uz sākumu</a>`;
 (async()=>{
   const r=await fetch('/api/booking?t='+encodeURIComponent(t));if(!r.ok)return done('Nav atrasts','Pieraksts nav atrasts.');
   const b=await r.json();if(b.status!=='confirmed')return done('Pieraksts nav aktīvs','Šis pieraksts jau ir atcelts vai nav apstiprināts.');
