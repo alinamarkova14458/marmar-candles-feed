@@ -11,3 +11,6 @@
 | aikowoodworks.lv | personalizētas dāvanas ar skaidrām cenām | pēc «personalizētas koka dāvanas» TOP-10 jūsu nav, un lapa telefonā ielādējas ~10 s |
 | radimani.lv | lieliski preču apraksti un radošās ballītes | sākumlapai nav apraksta, un preces nav Google kartē |
 | cerannic.com | atpazīstams stils un kolekcijas | Google redz tikai «cerannic - Sākums» un 2 vārdu aprakstus |
+
+## Строка для магазинов на Mozello (ответ Алины 7.12.2026)
+> Pati agrāk biju uz Mozello un aizgāju: SEO iespējas bija ļoti ierobežotas, tas bija dārgi, un vajadzīgajām funkcijām būtu jāpāriet uz vēl dārgāku plānu. Uz WooCommerce to visu izdarīju pati un lētāk.
