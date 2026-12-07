@@ -1,6 +1,6 @@
 // Check order 28432: prices paid vs regular / konditor prices, customer role. Output is encrypted.
 const login = require('../login');
-(async () => { const { b, api } = await login();
+(async () => { const { b, p, api } = await login();
   let r = await api('wc/v3/orders/28432');
   if (!r.data || !r.data.line_items) { console.log('direct fetch:', r.status, JSON.stringify(r.data).slice(0, 300));
     const l = (await api('wc/v3/orders?per_page=10&orderby=date&order=desc')).data; console.log('latest', JSON.stringify((l||[]).map(x => [x.id, x.number, x.status, x.total])));
@@ -9,7 +9,7 @@ const login = require('../login');
   console.log('status', o.status, '| created', o.date_created, '| paid', o.date_paid, '| customer_id', o.customer_id, '| total', o.total, '| shipping', o.shipping_total, '| discount', o.discount_total, '| payment', o.payment_method_title);
   console.log('coupons', JSON.stringify(o.coupon_lines.map(c => [c.code, c.discount])), '| fees', JSON.stringify(o.fee_lines.map(f => [f.name, f.total])));
   for (const m of o.meta_data) if (/kc|kondit|role|price/i.test(m.key)) console.log('order meta', m.key, '=', JSON.stringify(m.value).slice(0, 200));
-  if (o.customer_id) { const c = (await api('wc/v3/customers/' + o.customer_id)).data; console.log('customer role', c.role, '| registered', c.date_created, '| orders', c.orders_count); }
+  if (o.customer_id) { const c = (await api('wc/v3/customers/' + o.customer_id)).data; const u = (await api('wp/v2/users/' + o.customer_id + '?context=edit')).data || {}; console.log('wp roles', JSON.stringify(u.roles), '| billing company', c.billing && c.billing.company, '| name', u.name); console.log('customer role', c.role, '| registered', c.date_created, '| orders', c.orders_count); }
   else console.log('guest order');
   for (const li of o.line_items) {
     const id = li.variation_id || li.product_id;
