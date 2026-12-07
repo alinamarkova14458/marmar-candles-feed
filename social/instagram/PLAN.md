@@ -10,7 +10,6 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
-| пн 07.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-airdrop-badge2.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | вт 08.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-santa-reel.mp4" width="90"> | рилс | Šogad arī es uzrakstīju vēstuli Ziemassvētku vecītim 🎅 Piecas vēlēšanās no svecīšu meistares — noskaties līdz… | ⏳ запланирован |
 | ср 09.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-charity-st-b4.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | ср 09.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-mi-01.jpg" width="90"> <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-mi-02.jpg" width="90"> <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-mi-03.jpg" width="90"> +3 | карусель (6) | Pajautāju ChatGPT uzliet man sveci. Viņš atvainojās — nav roku 🤖 Tāpēc Ziemassvētku bumbas joprojām leju es p… | ⏳ запланирован |
@@ -42,6 +41,7 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
+| пн 07.12 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-airdrop-badge2.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4046993207234766316) |
 | вс 06.12 13:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-3.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4046117440852881666) |
 | сб 05.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-komplekts-karlim-1.jpg" width="90"> <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-komplekts-karlim-2b.jpg" width="90"> | карусель (2) | Kārlim — 3 gadiņi, un svētku tēma ir skaidra: LEGO 🧱 Katrs viesis mājās aizvedīs mazu dāvaniņu — svecīti caur… | ✅ [опубликован](https://www.instagram.com/p/Dgk8cAAmpMT/) |
 | пт 04.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atpakal-0412.jpg" width="90"> | фото | Esmu atpakaļ darbnīcā — un sāku izgatavot visus pasūtījumus, kas atnāca atvaļinājuma laikā. Paldies par pacie… | ✅ [опубликован](https://www.instagram.com/p/DgiW8OxmhGy/) |
