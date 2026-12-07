@@ -56,7 +56,7 @@ for o in orders:
     if oid in old:
         if old[oid]['data'].get('sent'): continue
         # deadline is not overwritten: it may have been adjusted by hand
-        upd = {k: data[k] for k in ('items', 'note', 'name') if old[oid]['data'].get(k) != data[k]}
+        upd = {k: data[k] for k in ('items', 'name') if old[oid]['data'].get(k) != data[k]}  # note is set only once: Alina may edit it on the page
         if upd:
             writes.append({'op': 'update', 'collection': 'orders', 'doc_id': oid, 'data': upd, 'if_version': old[oid]['version']})
     else:
