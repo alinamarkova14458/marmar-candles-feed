@@ -205,20 +205,34 @@
 		w.style.cssText = 'color:#cc1818;font-size:14px;margin:6px 0 10px';
 		(box.scrollIntoView ? box : s).scrollIntoView({ behavior: 'smooth', block: 'center' });
 	}
+	/* DPD (1.4.12): bez pakomāta spraudnis izveido neapmaksātu pasūtījumu un rāda angļu kļūdu — pārbaudām pirms «Pasūtīt». */
+	function dpdChecked() { var r = document.querySelector('input[type=radio][id*="dpd_parcels"]'); return !!(r && r.checked); }
+	function dpdSelect() { return document.querySelector('select[name="dpd_location_identifier"]'); }
+	function dpdEmpty() { var s = dpdSelect(); if (!s) return false; return !s.value || /Please select|Izvēlieties/i.test(s.value); }
+	function warnAt(s) {
+		if (!s) return;
+		var box = s.closest('#dpd-wc-pickup-point-shipping-block, p, div') || s.parentNode, w = document.querySelector('.mmco-pick-terminal');
+		if (w && w.previousSibling !== box) { w.remove(); w = null; }
+		if (!w) { w = el('div', 'mmco-pick-terminal wc-block-components-validation-error', '<p></p>'); w.setAttribute('role', 'alert'); box.parentNode.insertBefore(w, box.nextSibling); }
+		w.querySelector('p').textContent = C.i18n.pickTerminal;
+		w.style.cssText = 'color:#cc1818;font-size:14px;margin:6px 0 10px';
+		box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
 	document.addEventListener('click', function (e) {
 		safe(function () {
 			if (!e.target.closest || !e.target.closest('.wc-block-components-checkout-place-order-button')) return;
 			if (uniChecked() && uniEmpty()) { e.preventDefault(); e.stopImmediatePropagation(); uniWarn(); }
+			else if (dpdChecked() && dpdEmpty()) { e.preventDefault(); e.stopImmediatePropagation(); warnAt(dpdSelect()); }
 		});
 	}, true);
 	document.addEventListener('change', function (e) {
 		safe(function () { if (e.target.matches && e.target.matches('select[class*="lithuaniapost_lpexpress_terminal"]') && !uniEmpty()) { var w = document.querySelector('.mmco-pick-terminal'); if (w) w.remove(); } });
 	}, true);
 	// jQuery select2 nesūta parasto «change» uz dokumentu visos gadījumos — tīrām brīdinājumu arī pēc select2 izvēles.
-	if (window.jQuery) jQuery(document).on('select2:select change', 'select', function () { safe(function () { if (!uniEmpty()) { var w = document.querySelector('.mmco-pick-terminal'); if (w) w.remove(); } }); });
+	if (window.jQuery) jQuery(document).on('select2:select change', 'select', function () { safe(function () { if (!uniEmpty() && !dpdEmpty()) { var w = document.querySelector('.mmco-pick-terminal'); if (w) w.remove(); } }); });
 	function fixUniError() {
 		[].forEach.call(document.querySelectorAll('.wc-block-components-notice-banner__content, .wc-block-components-notice-banner'), function (n) {
-			if (n.dataset.mmcoUni || !/Please fill correct shipping data/i.test(n.textContent)) return;
+			if (n.dataset.mmcoUni || !/Please fill correct shipping data|Please select the pickup location/i.test(n.textContent)) return;
 			n.dataset.mmcoUni = '1';
 			// Visu angļu tekstu (iela/pilsēta/indekss) aizstājam ar vienu saprotamu teikumu.
 			var c = n.querySelector('.wc-block-components-notice-banner__content') || n;
