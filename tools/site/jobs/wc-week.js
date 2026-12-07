@@ -1,10 +1,10 @@
 // WooCommerce за последние 7 дней: заказы по источнику (order attribution) и проданные товары. Только чтение.
 // Запуск: node tools/report/wc_week.js   (нужны WP_ADMIN_USER / WP_ADMIN_PASSWORD в окружении)
-const login = require('../login');
+const login = require('./wp_login');
 (async () => {
   const { b, api } = await login();
   const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19);
-  const r = await api(`wc/v3/orders?after=${since}&per_page=100&status=processing,completed,on-hold&exclude=28415`);
+  const r = await api(`wc/v3/orders?after=${since}&per_page=100&status=processing,completed,on-hold`);
   const orders = Array.isArray(r.data) ? r.data : [];
   const src = {}, items = {};
   let sum = 0;
