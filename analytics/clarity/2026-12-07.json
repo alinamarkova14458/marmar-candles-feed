@@ -1,0 +1,689 @@
+{
+ "date": "2026-12-07",
+ "window_days": 3,
+ "total": {
+  "DeadClickCount": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 10.48,
+   "sessionsWithoutMetricPercentage": 89.52,
+   "pagesViews": 17,
+   "subTotal": 26
+  },
+  "ExcessiveScroll": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 0,
+   "sessionsWithoutMetricPercentage": 100,
+   "pagesViews": 0,
+   "subTotal": 0
+  },
+  "RageClickCount": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 0,
+   "sessionsWithoutMetricPercentage": 100,
+   "pagesViews": 0,
+   "subTotal": 0
+  },
+  "QuickbackClick": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 20.97,
+   "sessionsWithoutMetricPercentage": 79.03,
+   "pagesViews": 62,
+   "subTotal": 62
+  },
+  "ScriptErrorCount": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 5.65,
+   "sessionsWithoutMetricPercentage": 94.35,
+   "pagesViews": 7,
+   "subTotal": 7
+  },
+  "ErrorClickCount": {
+   "sessionsCount": 124,
+   "sessionsWithMetricPercentage": 0,
+   "sessionsWithoutMetricPercentage": 100,
+   "pagesViews": 0,
+   "subTotal": 0
+  },
+  "ScrollDepth": {
+   "averageScrollDepth": 50.6
+  },
+  "Traffic": {
+   "totalSessionCount": 124,
+   "totalBotSessionCount": 47,
+   "distinctUserCount": 91,
+   "pagesPerSessionPercentage": 2.4274193548387095
+  },
+  "EngagementTime": {
+   "totalTime": 90,
+   "activeTime": 62
+  },
+  "Browser": {
+   "sessionsCount": 32
+  },
+  "Device": {
+   "sessionsCount": 109
+  },
+  "OS": {
+   "sessionsCount": 68
+  },
+  "Country": {
+   "sessionsCount": 113
+  },
+  "PageTitle": {
+   "sessionsCount": 22
+  },
+  "ReferrerUrl": {
+   "sessionsCount": 63
+  },
+  "PopularPages": {
+   "url": "https://marmarcandles.com/lv/",
+   "visitsCount": 19
+  }
+ },
+ "device": {
+  "Mobile": {
+   "DeadClickCount": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 10.09,
+    "sessionsWithoutMetricPercentage": 89.91,
+    "pagesViews": 14,
+    "subTotal": 22
+   },
+   "ExcessiveScroll": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "RageClickCount": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "QuickbackClick": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 22.02,
+    "sessionsWithoutMetricPercentage": 77.98,
+    "pagesViews": 53,
+    "subTotal": 53
+   },
+   "ScriptErrorCount": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 6.42,
+    "sessionsWithoutMetricPercentage": 93.58,
+    "pagesViews": 7,
+    "subTotal": 7
+   },
+   "ErrorClickCount": {
+    "sessionsCount": 109,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "ScrollDepth": {
+    "averageScrollDepth": 49.44
+   },
+   "Traffic": {
+    "totalSessionCount": 109,
+    "totalBotSessionCount": 27,
+    "distinctUserCount": 76,
+    "pagesPerSessionPercentage": 2.376146788990826
+   },
+   "EngagementTime": {
+    "totalTime": 85,
+    "activeTime": 60
+   }
+  },
+  "PC": {
+   "DeadClickCount": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 13.33,
+    "sessionsWithoutMetricPercentage": 86.67,
+    "pagesViews": 3,
+    "subTotal": 4
+   },
+   "ExcessiveScroll": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "RageClickCount": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "QuickbackClick": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 13.33,
+    "sessionsWithoutMetricPercentage": 86.67,
+    "pagesViews": 9,
+    "subTotal": 9
+   },
+   "ScriptErrorCount": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "ErrorClickCount": {
+    "sessionsCount": 15,
+    "sessionsWithMetricPercentage": 0,
+    "sessionsWithoutMetricPercentage": 100,
+    "pagesViews": 0,
+    "subTotal": 0
+   },
+   "ScrollDepth": {
+    "averageScrollDepth": 57.81
+   },
+   "Traffic": {
+    "totalSessionCount": 15,
+    "totalBotSessionCount": 19,
+    "distinctUserCount": 15,
+    "pagesPerSessionPercentage": 2.8
+   },
+   "EngagementTime": {
+    "totalTime": 130,
+    "activeTime": 79
+   }
+  },
+  "Other": {
+   "Traffic": {
+    "totalSessionCount": 0,
+    "totalBotSessionCount": 1,
+    "distinctUserCount": 0,
+    "pagesPerSessionPercentage": null
+   }
+  }
+ },
+ "pages": {
+  "/lv/ziemassvetku-davanas-skolotajam/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 5.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 96.0,
+   "sessions": 19.0,
+   "bots": 0.0,
+   "active_s": 147.0
+  },
+  "/lv/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 5.0,
+   "ScriptErrorCount": 2.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 94.0,
+   "sessions": 19.0,
+   "bots": 19.0,
+   "active_s": 38.0
+  },
+  "/lv/product-category/ziemassvetku-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 49.2,
+   "sessions": 18.0,
+   "bots": 0.0,
+   "active_s": 22.0
+  },
+  "/lv/konditori": {
+   "DeadClickCount": 9.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 3.0,
+   "ScriptErrorCount": 3.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 88.5,
+   "sessions": 16.0,
+   "bots": 5.0,
+   "active_s": 125.0
+  },
+  "/lv/product/ziemassvetku-bumbas-formas-svece/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 41.5,
+   "sessions": 10.0,
+   "bots": 2.0,
+   "active_s": 24.0
+  },
+  "/lv/konditori/": {
+   "DeadClickCount": 2.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 3.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 43.0,
+   "sessions": 9.0,
+   "bots": 4.0,
+   "active_s": 135.0
+  },
+  "/lv/my-account/": {
+   "DeadClickCount": 2.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 3.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 55.0,
+   "sessions": 8.0,
+   "bots": 0.0,
+   "active_s": 16.0
+  },
+  "/lv/shop-2/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 2.0,
+   "ScriptErrorCount": 1.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 64.7,
+   "sessions": 7.0,
+   "bots": 5.0,
+   "active_s": 13.0
+  },
+  "/lv/product-category/kuku-toperi/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 4.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 52.1,
+   "sessions": 6.0,
+   "bots": 0.0,
+   "active_s": 16.0
+  },
+  "/en/": {
+   "DeadClickCount": 1.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 45.2,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 777.0
+  },
+  "/lv/product/ziemassvetku-davanu-komplekts-dabiga-vaska-svecem/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 40.5,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 9.0
+  },
+  "/lv/product-category/tortes-sveces/ciparu-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 64.5,
+   "sessions": 4.0,
+   "bots": 9.0,
+   "active_s": 17.0
+  },
+  "/lv/product-category/personalizetas-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 64.5,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 8.0
+  },
+  "/lv/product-category/tortes-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 2.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 53.4,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 22.0
+  },
+  "/en/ziemassvetku-davanas-skolotajam/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 66.3,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 18.0
+  },
+  "/en/product-category/tortes-sveces/dzimsanas-dienas-sveces/": {
+   "DeadClickCount": 2.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 46.9,
+   "sessions": 4.0,
+   "bots": 1.0,
+   "active_s": 61.0
+  },
+  "/en/product/dabiga-vaska-kuku-svecites-8-cm/": {
+   "DeadClickCount": 4.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 57.1,
+   "sessions": 4.0,
+   "bots": 0.0,
+   "active_s": 135.0
+  },
+  "/en/product-category/kuku-toperi/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 96.0,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 21.0
+  },
+  "/lv/product-category/tortes-sveces/dzimsanas-dienas-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 48.7,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 26.0
+  },
+  "/lv/my-account/lost-password/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 59.0,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 24.0
+  },
+  "/en/product-category/tortes-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 14.7,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 3.0
+  },
+  "/lv/product-category/davanas/sveces-davanai/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 53.0,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 9.0
+  },
+  "/en/product-category/ziemassvetku-sveces/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 47.7,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 24.0
+  },
+  "/en/product/bumbinas-kuku-svecites-11-cm/": {
+   "DeadClickCount": 1.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 68.0,
+   "sessions": 3.0,
+   "bots": 0.0,
+   "active_s": 48.0
+  },
+  "/lv/product-category/materiali-svecu-izgatavosanai/svecu-veidnes/": {
+   "DeadClickCount": 1.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 100.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 7.0
+  },
+  "/lv/product/bumbinas-kuku-svecites-11-cm/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 41.5,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 16.0
+  },
+  "/lv/product/sojas-vaska-svece-bez-aromata-200-ml/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 2.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 72.0,
+   "sessions": 2.0,
+   "bots": 2.0,
+   "active_s": 33.0
+  },
+  "/lv/product/personalizetas-kazu-sveces-viesiem-izveidojiet-savas/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 99.0,
+   "sessions": 2.0,
+   "bots": 6.0,
+   "active_s": 23.0
+  },
+  "/lv/product/svecite-toperis-lego-cilvecins-1-gab/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 16.5,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 2.0
+  },
+  "/en/product/vilnotas-kuku-svecites/": {
+   "DeadClickCount": 1.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 65.5,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 111.0
+  },
+  "/lv/kontakti/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 34.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 15.0
+  },
+  "/lv/product-category/davanas/": {
+   "DeadClickCount": 1.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 42.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 22.0
+  },
+  "/lv/product/serkocini-stikla-burcina/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 43.3,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 38.0
+  },
+  "/en/cart/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 74.7,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 70.0
+  },
+  "/lv/cart/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 59.5,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 4.0
+  },
+  "/lv/product-category/tortes-sveces/page/3/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 4.0,
+   "ScriptErrorCount": 1.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 73.6,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 41.0
+  },
+  "/lv/product-category/sveces-pieejamas-uzreiz/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 52.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 16.0
+  },
+  "/en/product/ziemassvetku-bumbas-formas-svece/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 28.7,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 99.0
+  },
+  "/lv/product-category/tortes-sveces/ciparu-sveces/page/3/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 1.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 77.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 3.0
+  },
+  "/lv/product/dabiga-vaska-kuku-svecites-10-cm/": {
+   "DeadClickCount": 0.0,
+   "ExcessiveScroll": 0.0,
+   "RageClickCount": 0.0,
+   "QuickbackClick": 0.0,
+   "ScriptErrorCount": 0.0,
+   "ErrorClickCount": 0.0,
+   "scroll": 37.0,
+   "sessions": 2.0,
+   "bots": 0.0,
+   "active_s": 60.0
+  }
+ }
+}
