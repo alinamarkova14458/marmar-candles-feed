@@ -1,0 +1,138 @@
+<title>%%TITLE%%</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?%%FONTS%%&family=Figtree:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* VOICE everyday: a small maker's own shop, calm and warm, in the maker's own colours
+   IDEA the brand's logo and photos carried into a real e-shop with cart and personalisation
+   PICTURE the maker's own hero photo, large beside the title; their products as cards
+   COLOUR taken from the maker's logo and photos
+   TYPE display face matched to the brand + Figtree
+   LAYOUT laptop: title left, tall photo right; phone: title, photo, products */
+:root{color-scheme:light;--bg:%%BG%%;--ink:%%INK%%;--mut:%%MUT%%;--main:%%MAIN%%;--acc:%%ACC%%;--soft:%%SOFT%%;--line:%%LINE%%}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3,.wm{font-family:%%HF%%;font-weight:%%HW%%;letter-spacing:-.01em;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:20px}
+h3{font-size:17px}
+p{margin:0 0 12px;max-width:60ch}
+a{color:inherit}
+.note{background:var(--ink);color:var(--bg);font-size:14px;padding-block:9px;text-align:center}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding-block:12px}
+.lg{height:60px;width:auto;max-width:170px;border-radius:12px;object-fit:contain;margin-right:auto}
+.wm{font-size:24px;margin-right:auto;color:var(--main)}
+.bar a{text-decoration:none;font-weight:600;font-size:15px}
+.cart{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero img{width:100%;aspect-ratio:840/1000;object-fit:cover;border-radius:28px 28px 120px 28px;display:block}
+.lead{font-size:18px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chips span{background:var(--soft);border-radius:99px;padding:5px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--main);color:#fff;text-decoration:none;border:0;font:600 16px Figtree,sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.trust{background:var(--main);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:22px}
+.trust b{display:block;font-family:%%HF%%;font-weight:%%HW%%}
+.trust span{font-size:14px;color:%%TRUSTSUB%%}
+.sec{padding-block:clamp(36px,5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(%%COLS%%,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin-bottom:6px}
+.card .ds{font-size:14px;color:var(--mut);margin:0}
+.card .pr{font-weight:600;color:var(--acc);font-size:17px;white-space:nowrap}
+.card .pr.na{font-weight:400;font-size:14px;color:var(--mut);white-space:normal}
+.card .add{margin-top:auto;font:600 14px Figtree;background:var(--soft);border:0;border-radius:99px;min-height:40px;cursor:pointer;color:var(--ink)}
+.pdp{background:var(--soft)}
+.pdp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.pdp img,.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px}
+.big{font-family:%%HF%%;font-weight:%%HW%%;font-size:32px;color:var(--acc);margin:6px 0 14px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input{width:100%;max-width:380px;font:16px Figtree;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#222}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.ship{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ship span{background:#fff;border-radius:99px;padding:5px 12px;font-size:14px;color:#333}
+.added{margin-top:12px;font-weight:600;color:var(--main)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-block:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.pdp .wrap,.about{grid-template-columns:minmax(0,1fr)}.trust .wrap{grid-template-columns:minmax(0,1fr)}.bar .nl{display:none}.hero img{aspect-ratio:4/3}}
+</style>
+
+<div class="note g">Paraugs %%NAME%% veikalam. Sagatavoja Alina, E-veikalu SEO. Foto un cenas ņemtas no jūsu profila; lapa nav publiska.</div>
+
+<header class="g"><div class="wrap bar">
+%%LOGO%%
+<a class="nl" href="#preces">Veikals</a>
+<a class="nl" href="#prece">%%PERSLINK%%</a>
+<a class="nl" href="#par">%%ABOUTH%%</a>
+<a class="cart" href="#prece"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.4 12H6.4z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Grozs <span id="cnt">0</span></a>
+</div></header>
+
+<section class="g"><div class="wrap hero">
+<div>
+<h1>%%H1%%</h1>
+<p class="lead">%%LEAD%%</p>
+<div class="chips">%%CHIPS%%</div>
+<div class="acts"><a class="btn" href="#preces">Skatīt preces</a><a class="btn alt" href="#prece">%%PERSLINK%%</a></div>
+</div>
+<img src="%%HERO%%" alt="%%HEROALT%%">
+</div></section>
+
+<section class="trust g"><div class="wrap">%%TRUST%%</div></section>
+
+<section class="sec g" id="preces"><div class="wrap">
+<h2>%%PTITLE%%</h2>
+<div class="grid">%%PRODUCTS%%</div>
+</div></section>
+
+<section class="pdp sec g" id="prece"><div class="wrap">
+<img src="%%PIMG%%" alt="%%PNAME%%">
+<div>
+<div class="crumb">%%PCRUMB%%</div>
+<h2 style="margin-bottom:0">%%PNAME%%</h2>
+<div class="big">%%PPRICE%%</div>
+<p>%%PDESC%%</p>
+%%FIELD%%
+<div class="ship">%%SHIP%%</div>
+<button class="btn" id="buy">Pievienot grozam</button>
+<div class="added" id="ok" hidden></div>
+</div>
+</div></section>
+
+<section class="sec g" id="par"><div class="wrap about">
+<img src="%%ABOUTIMG%%" alt="%%NAME%%">
+<div>
+<h2>%%ABOUTH%%</h2>
+%%ABOUT%%
+<a class="btn alt" href="#par">%%IG%%</a>
+</div>
+</div></section>
+
+<footer class="g"><div class="wrap">
+<span>%%FOOT%%</span>
+<span>Piegāde · Atgriešana · Privātums</span>
+</div></footer>
+
+<script>
+{
+let n=0;
+const cnt=document.getElementById('cnt');
+const add=()=>{n++;cnt.textContent=n;};
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{add();b.textContent='Grozā ✓';}));
+document.getElementById('buy').addEventListener('click',()=>{
+ add();
+ const f=document.getElementById('pers');
+ const t=f?f.value.trim():'';
+ const ok=document.getElementById('ok');
+ ok.textContent=t?'Pievienots grozam: «'+t+'» ✓':'Pievienots grozam ✓';
+ ok.hidden=false;
+});
+}
+</script>
