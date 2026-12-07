@@ -44,6 +44,8 @@ PAYHIP_ONLY = os.environ.get('PAYHIP_ONLY') == '1'  # Alina 19.11: jalina.art bl
 if PAYHIP_ONLY:
     EXISTING = {}  # all Metricool jalina.art pins 19.11-02.12 moved to draft on 19.11.2026
     D0 = dt.date.fromisoformat(os.environ.get('PAYHIP_START', '2026-11-20'))
+    if os.environ.get('PAYHIP_END'):  # one-file mode (07.12.2026: file 3, 19.12.2026-17.01.2027)
+        D1 = SPLIT = dt.date.fromisoformat(os.environ['PAYHIP_END'])
 
 
 def jal_cap(day):
@@ -431,6 +433,42 @@ SETS = {
          'Eight nights of gifts: matching tags and cards in blue and gold.'],
   kw='hanukkah clipart, menorah png, dreidel clipart, hanukkah printables, blue and gold'),
 }
+
+# winter / New Year / Valentine's / Lunar New Year sets for file 3 (19.12.2026-17.01.2027); facts from jalina-factory LISTING.md
+WIN = {
+ '53-hygge-cozy-candles': dict(n=22, code='AP86Z', slug='hygge-cozy-candles', w=season(d(12, 16), dt.date(2027, 2, 28), 1),
+  titles=['Hygge Candle & Cozy Clipart – 22 PNG', 'Cozy Winter Candle Clipart PNG', 'Hygge Winter Still Life Clipart'],
+  hooks=['Glowing candles, chunky knits and a cocoa mug: cozy hygge clipart in warm gouache.',
+         'An amber jar candle, a brass lantern, a trio of pillar candles and a candle tray with a matchbox.',
+         'Winter without Santa: wool socks, mittens, a knit beanie, dried oranges and cinnamon sticks.',
+         'A books stack tied with ribbon and pine, a teapot and cup, pinecones in a woven basket.',
+         'Cozy clipart for winter journals, moodboards and candle-shop labels.'],
+  kw='hygge clipart, cozy winter clipart, candle clipart png, winter still life, knitwear clipart'),
+ '06-pastel-valentines': dict(n=23, code='3YlvT', slug='pastel-valentines', w=season(d(12, 26), dt.date(2027, 2, 12), 0.8, (dt.date(2027, 1, 3), dt.date(2027, 2, 12), 1.8)),
+  titles=["Pastel Valentine's Day Clipart – 23 PNG", 'Blush Pink Valentine Clipart PNG', "Soft Watercolor Valentine's Clipart"],
+  hooks=["A soft Valentine's set in blush pink, peach, cream, sage and muted gold.",
+         'A teddy bear with a heart, a macaron stack, a heart cupcake and a heart candy jar.',
+         'A rose heart wreath with an empty center, a love note card and an envelope with a heart wax seal.',
+         'A rose and ranunculus bouquet, tulips in a vase, lovebirds on a branch and a vintage heart key.',
+         "Make your own Valentine's cards, tags and classroom treats with watercolor hearts and sweets."],
+  kw="valentines clipart, pastel valentine png, watercolor hearts, valentine cards, blush pink clipart"),
+ '33-rococo-valentine': dict(n=22, code='8arDw', slug='rococo-valentine', w=season(d(12, 26), dt.date(2027, 2, 12), 0.8, (dt.date(2027, 1, 3), dt.date(2027, 2, 12), 1.6)),
+  titles=['Rococo Valentine Frames & Bows – 22 PNG', 'Ornate Gold Frame & Bow Clipart PNG', 'Burgundy & Gold Valentine Clipart'],
+  hooks=['Ornate gold frames, velvet bows and roses in burgundy, gold and blush pink.',
+         'Four frames with transparent centers: oval gold, heart with roses, burgundy rectangle and scalloped with a bow.',
+         'A heart locket, a vintage perfume bottle, a champagne coupe and a heart chocolate box.',
+         'Burgundy, gold and pink bows plus a cupid arrow bow, for coquette-style Valentine designs.',
+         'Frame a photo or a monogram: rococo Valentine clipart for cards, journals and invitations.'],
+  kw='rococo frame png, valentine clipart, ornate gold frame, bow clipart, burgundy and gold'),
+ '27-lunar-new-year': dict(n=22, code='YySs7', slug='lunar-new-year', w=season(d(12, 28), dt.date(2027, 2, 6), 0.8, (dt.date(2027, 1, 5), dt.date(2027, 2, 6), 1.4)),
+  titles=['Lunar New Year Blossoms Clipart – 22 PNG', 'Red & Gold Lunar New Year Clipart PNG', 'Watercolor Chinese New Year Clipart'],
+  hooks=['Watercolor Lunar New Year clipart with fine gold linework, in red, gold and jade green.',
+         'Red lanterns, a koi fish, a red envelope, a gold ingot and a plum blossom branch.',
+         'Festive food too: dumplings, a noodle bowl, sesame rice balls and mandarins.',
+         'A kumquat tree, a firework burst, a red drum and a red paper fan for invitations and decor.',
+         'No year printed on the art, so the set works for 2027 and every Lunar New Year after.'],
+  kw='lunar new year clipart, chinese new year png, red lantern clipart, koi fish, red envelope'),
+}
 PAY_DETAILS = ['{n} transparent PNG, 300 DPI, designed by me. Personal and commercial use included.',
                "{n} PNG at 300 DPI. Licence: personal and commercial use; you can't resell or share the files themselves.",
                'Instant download: {n} PNG with transparent backgrounds, 300 DPI, ready for Canva and Cricut.',
@@ -439,6 +477,10 @@ PAY_DETAILS = ['{n} transparent PNG, 300 DPI, designed by me. Personal and comme
 SHOP_DETAILS = ['See every file, its size and project ideas on the set page.',
                 "The set page shows all {n} files at a glance, with 'good for' and 'skip if' notes.",
                 'All {n} PNG, 300 DPI, on one page with print hints.']
+if os.environ.get('PAYHIP_END'):  # file 3: winter + New Year's Eve (to 31.12) + Valentine's + Lunar New Year; no Christmas after 15.12
+    SETS = {k: SETS[k] for k in ('14-moody-florals', '17-cozy-winter-wonderland', '25-new-years-eve')}
+    SETS['25-new-years-eve']['w'] = season(D0, d(12, 31), 2.5)
+    SETS.update(WIN)
 SHOP_PAGES = {  # /shop/<slug>/ pins: R variant 5, at most once a week each
     '05-pastel-christmas': season(D0, d(12, 12), 2), '15-vintage-christmas': season(D0, d(12, 12), 2),
     '17-cozy-winter-wonderland': season(D0, D1, 2), '25-new-years-eve': season(d(11, 27), D1, 2),
@@ -465,7 +507,7 @@ def build():
     for slug, p in POSTS.items():
         units['/' + slug + '/'] = dict(kind='post', slug=slug, w=p['w'], imgs=[f'art-{safe(slug)}-{v}.jpg' for v in 'ABC'],
                                        vlabel=list('ABC'), weekcap=3)
-    for sid, wf in SHOP_PAGES.items():
+    for sid, wf in ({} if PAYHIP_ONLY else SHOP_PAGES).items():
         s = SETS[sid]
         units[f'/shop/{s["slug"]}/'] = dict(kind='shop', sid=sid, w=wf, imgs=[f'own-{sid}-v5.jpg'], vlabel=['v5'], weekcap=1)
     rot = {u: rnd.randrange(3) for u in units}
@@ -604,8 +646,46 @@ def build():
     return rows
 
 
+UNIQ = ['{t}', '{b} – {n} PNG', '{b}: {n} Transparent PNGs', '{b} for Cards & Gift Tags', '{b} for Canva and Cricut',
+        '{b} – 300 DPI PNG Set', '{b} for Invitations & Printables', '{b} PNG Bundle', '{b} for Stickers & Mugs',
+        '{b} – Instant Download', '{b} for Crafters', '{b} – Commercial Use PNG', '{b} Set for DIY Projects',
+        '{b} – Watercolor PNG Set', '{b} for Party Decor', '{b} for Planners & Journals', '{b} – Print at Home',
+        '{b} for Tumblers & Shirts', '{b} – Small Shop Set', '{b} for Scrapbooking', '{b} – {n} Elements', '{b} for Labels & Tags']
+
+
+def unique_titles(rows):
+    # Pinterest bulk upload rejects repeated titles within a file (22.11.2026); also avoid titles used in earlier files
+    old = set()
+    for f in os.listdir(HERE):
+        if f.startswith('jalina-payhip-') and f.endswith('.csv'):
+            old |= {r['Title'] for r in csv.DictReader(open(os.path.join(HERE, f), encoding='utf-8'))}
+    used = set()
+    for r in rows:
+        s = SETS[r['_key']]
+        b = s['titles'][0].split(' – ')[0]
+        cands = [t.format(t=r['Title'], b=b, n=s['n']) for t in UNIQ] + [t.format(t=r['Title'], b=b, n=s['n']) for t in s['titles']]
+        cands = [c for c in dict.fromkeys(cands) if c not in used and len(c) <= 100]
+        if not cands:
+            raise SystemExit('ran out of titles for ' + b)
+        title = next((c for c in cands if c not in old), cands[0])  # prefer titles never used in earlier files
+        r['Title'] = title
+        used.add(title)
+
+
 def main():
     rows = build()
+    if os.environ.get('PAYHIP_END'):
+        unique_titles(rows)
+        name = f'jalina-payhip-{D0.isoformat()}_{D1:%m-%d}.csv'
+        with open(os.path.join(HERE, name), 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=COLS, extrasaction='ignore', lineterminator='\n')
+            w.writeheader()
+            w.writerows(rows)
+        print(name, len(rows), 'rows')
+        from collections import Counter
+        print(Counter(r['_key'] for r in rows))
+        print(Counter(r['Publish date'][:10] for r in rows))
+        return
     pre = ('jalina-payhip-' + D0.isoformat()) if PAYHIP_ONLY else 'jalina-2026-11-19'
     files = {pre + '_12-02.csv': [r for r in rows if r['Publish date'] < SPLIT.isoformat()],
              ('jalina-payhip-2026-12-03' if PAYHIP_ONLY else 'jalina-2026-12-03') + '_12-18.csv': [r for r in rows if r['Publish date'] >= SPLIT.isoformat()]}
