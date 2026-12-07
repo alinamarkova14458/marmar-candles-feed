@@ -12,10 +12,18 @@ module.exports = async function login() {
     if (i === 8) await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
   if (!(await has())) throw new Error('Imunify challenge did not pass for this runner IP: ' + (await p.title()));
-  await p.fill('#user_login', process.env.WP_ADMIN_USER);
-  await p.fill('#user_pass', process.env.WP_ADMIN_PASSWORD);
-  await Promise.all([p.waitForNavigation({ timeout: 60000 }).catch(()=>{}), p.click('#wp-submit')]);
-  await p.waitForLoadState('domcontentloaded');
+  const loggedIn = async () => (await ctx.cookies()).some(c => c.name.startsWith('wordpress_logged_in_'));
+  for (let t = 0; t < 4 && !(await loggedIn()); t++) {
+    if (t) { await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(()=>{});
+      for (let i = 0; i < 18 && !(await has()); i++) await p.waitForTimeout(5000); }
+    if (!(await has())) continue;
+    await p.fill('#user_login', process.env.WP_ADMIN_USER);
+    await p.fill('#user_pass', process.env.WP_ADMIN_PASSWORD);
+    await Promise.all([p.waitForNavigation({ timeout: 60000 }).catch(()=>{}), p.click('#wp-submit')]);
+    await p.waitForLoadState('domcontentloaded').catch(()=>{});
+    for (let i = 0; i < 12 && !(await loggedIn()); i++) await p.waitForTimeout(5000);
+    console.log('LOGIN try', t + 1, (await loggedIn()) ? 'ok' : 'no cookie | ' + (await p.title().catch(() => '')));
+  }
   await p.goto('https://marmarcandles.com/wp-admin/edit.php?post_type=product', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await p.waitForFunction(() => window.wpApiSettings && wpApiSettings.nonce, null, { timeout: 60000 }).catch(() => {});
   const nonce = await p.evaluate(() => (window.wpApiSettings && wpApiSettings.nonce) || '');
