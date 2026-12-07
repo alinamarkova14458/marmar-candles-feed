@@ -19,6 +19,7 @@ module.exports = async function login() {
   await p.goto('https://marmarcandles.com/wp-admin/edit.php?post_type=product', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await p.waitForFunction(() => window.wpApiSettings && wpApiSettings.nonce, null, { timeout: 60000 }).catch(() => {});
   const nonce = await p.evaluate(() => (window.wpApiSettings && wpApiSettings.nonce) || '');
+  if (!nonce) { const err = await p.$eval('#login_error', e => e.innerText).catch(() => ''); console.log('LOGIN DIAG: no nonce | url', p.url().replace(/\?.*/, ''), '| title', await p.title(), '| login_error', err.slice(0, 200)); }
   const api = async (path, opts={}) => p.evaluate(async ([path, opts, nonce]) => {
     const o = { method: opts.method || 'GET', headers: { 'X-WP-Nonce': nonce, 'Content-Type': 'application/json' } };
     if (opts.data) o.body = JSON.stringify(opts.data);
