@@ -19,4 +19,10 @@ const login = require('../login');
     console.log('item', li.product_id, li.variation_id, '|', li.name, '| qty', li.quantity, '| paid/unit', (li.subtotal / li.quantity).toFixed(2), '| line total', li.total, '| regular', p.regular_price, '| sale', p.sale_price, '| price now', p.price, '| kc', kc || '-');
     for (const m of li.meta_data) if (/kc|kondit|price/i.test(m.key)) console.log('   line meta', m.key, '=', JSON.stringify(m.value).slice(0, 120));
   }
+  // after server move: quick health check
+  const st = (await api('wc/store/v1/cart')).status; console.log('store cart api', st);
+  const sys = (await api('wc/v3/system_status')).data || {};
+  const pg = (sys.pages || []).map(x => [x.page_name, x.page_id, x.page_set, x.page_exists, x.page_visible]); console.log('wc pages', JSON.stringify(pg));
+  const env = sys.environment || {}; console.log('env', env.site_url, '| php', env.php_version, '| wp', env.wp_version, '| cron', env.wp_cron, '| remote_post', env.remote_post_successful);
+  for (const u of ['/lv/', '/lv/product-category/tortes-sveces/', '/lv/kase/', '/lv/grozs/', '/cart/', '/checkout/']) { const r = await p.goto('https://marmarcandles.com' + u, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => null); console.log('page', u, r ? r.status() : 'ERR', '->', p.url().replace('https://marmarcandles.com', ''), '|', (await p.title().catch(() => '')).slice(0, 60)); }
   await b.close(); })();
