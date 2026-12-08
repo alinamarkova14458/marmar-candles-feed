@@ -1,12 +1,13 @@
-// Inspect ordering of "Pieejams uzreiz" category + homepage strip (read only).
+// 8.12 (Alina): Christmas balls first in "Pieejams uzreiz" — menu_order 0 for 24565; homepage strip sorted by menu_order.
 const login = require('../login');
 (async () => { const { b, p, api } = await login();
-  const s = (await api('wc/v3/settings/products/woocommerce_default_catalog_orderby')).data; console.log('default orderby', s.value);
+  const r = await api('wc/v3/products/24565', { method: 'PUT', data: { menu_order: 0 } }); console.log('menu_order', r.status, r.data.menu_order);
   const pg = (await api('wp/v2/pages/452?context=edit')).data.content.raw;
-  const i = pg.indexOf('pieejamas'); console.log('home strip:', pg.slice(Math.max(0, i - 700), i + 300).replace(/\s+/g, ' '));
-  const cat = (await api('wc/v3/products/categories?slug=sveces-pieejamas-uzreiz')).data[0];
-  const pr = (await api(`wc/v3/products?category=${cat.id}&per_page=50&status=publish`)).data;
-  console.log('cat', cat.id, cat.count); for (const x of pr) console.log(' ', x.id, x.menu_order, x.stock_status, x.name.slice(0, 60));
-  await p.goto('https://marmarcandles.com/lv/product-category/sveces-pieejamas-uzreiz/', { waitUntil: 'domcontentloaded' });
-  console.log('page order:', (await p.$$eval('.products li.product .woocommerce-loop-product__title, .products li.product h2', a => a.map(e => e.textContent.trim().slice(0, 40)))).join(' | '));
+  const OLD = '[products category="sveces-pieejamas-uzreiz" limit="4" columns="4" orderby="date" order="DESC"]';
+  const NEW = '[products category="sveces-pieejamas-uzreiz" limit="4" columns="4" orderby="menu_order" order="ASC"]';
+  if (pg.includes(OLD)) { const u = await api('wp/v2/pages/452', { method: 'POST', data: { content: pg.replace(OLD, NEW) } }); console.log('home', u.status); } else console.log('home: shortcode not found / already changed');
+  for (const u of ['/lv/product-category/sveces-pieejamas-uzreiz/', '/lv/']) {
+    await p.goto('https://marmarcandles.com' + u + '?nocache=' + Date.now(), { waitUntil: 'domcontentloaded' });
+    console.log(u, (await p.$$eval('.products li.product .woocommerce-loop-product__title', a => a.slice(0, 5).map(e => e.textContent.trim().slice(0, 40)))).join(' | '));
+  }
   await b.close(); })();
