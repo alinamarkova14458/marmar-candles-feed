@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Pieejams uzreiz
  * Description:       Gatavās sveces bez atsevišķām kartītēm: administratore atzīmē variantu un daudzumu → prece automātiski nonāk sadaļā «Pieejams uzreiz» ar plāksnīti; kad izpārdots — pazūd no sadaļas, bet paliek pārdošanā pēc pasūtījuma. Plāksnītes: «Pieejams uzreiz», «Populārs», «Dažādas krāsas».
- * Version:           1.3.12
+ * Version:           1.3.13
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  */
@@ -16,8 +16,12 @@ final class MarMar_Ready {
 	const OPT_POP   = 'marmar_popular_ids';
 	const OPT_MULTI = 'marmar_merged_ids';
 	const PAGE      = 'marmar-ready';
+	const PIN       = array( 24565 ); // 8.12.2026 (Alina): Ziemassvētku bumbas — first in «Pieejams uzreiz» (category + homepage strip)
 
 	public static function init() {
+		add_action( 'pre_get_posts', array( __CLASS__, 'pin_main' ) );
+		add_filter( 'woocommerce_shortcode_products_query', array( __CLASS__, 'pin_shortcode' ), 10, 2 );
+		add_filter( 'posts_orderby', array( __CLASS__, 'pin_orderby' ), 99, 2 );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_mm_ready_save', array( __CLASS__, 'save' ) );
 		add_action( 'wp_ajax_mm_ready_variations', array( __CLASS__, 'ajax_variations' ) );
@@ -34,6 +38,32 @@ final class MarMar_Ready {
 		if ( ! wp_next_scheduled( 'mm_bestsellers_daily' ) ) {
 			wp_schedule_event( strtotime( 'tomorrow 03:17' ), 'daily', 'mm_bestsellers_daily' );
 		}
+	}
+
+	/** Pinned products first in the «Pieejams uzreiz» category (only with default sorting). */
+	public static function pin_main( $q ) {
+		if ( is_admin() || ! $q->is_main_query() || ! self::PIN || isset( $_GET['orderby'] ) ) {
+			return;
+		}
+		if ( $q->is_tax( 'product_cat', self::CAT_SLUG ) ) {
+			$q->set( 'mmr_pin', 1 );
+		}
+	}
+
+	public static function pin_shortcode( $args, $atts ) {
+		if ( self::PIN && isset( $atts['category'] ) && self::CAT_SLUG === $atts['category'] ) {
+			$args['mmr_pin'] = 1;
+		}
+		return $args;
+	}
+
+	public static function pin_orderby( $orderby, $q ) {
+		if ( ! $q->get( 'mmr_pin' ) ) {
+			return $orderby;
+		}
+		global $wpdb;
+		$ids = implode( ',', array_map( 'intval', self::PIN ) );
+		return "FIELD({$wpdb->posts}.ID, {$ids}) = 0, FIELD({$wpdb->posts}.ID, {$ids})" . ( $orderby ? ', ' . $orderby : '' );
 	}
 
 	/** Atvaļinājums 26.11.–3.12.2026: gatavās preces izsūtām no 4.12. (pasūtījumi no 25.11.). */
