@@ -120,13 +120,13 @@ class MarMar_Emails_Admin {
 
 		echo '<h2>Корзины</h2>';
 		$rows = $wpdb->get_results( "SELECT * FROM {$carts} WHERE status <> 'empty' ORDER BY updated_at DESC LIMIT 50" ); // phpcs:ignore
-		echo '<table class="widefat striped"><thead><tr><th>Email</th><th>Статус</th><th>Активность</th><th>Сумма</th><th>Переход</th><th>Заказ</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th>Email</th><th>Статус</th><th>Активность</th><th>Сумма</th><th>Переход</th><th>Заказ</th><th>Товары</th></tr></thead><tbody>';
 		if ( ! $rows ) {
-			echo '<tr><td colspan="6">Пока нет корзин с email.</td></tr>';
+			echo '<tr><td colspan="7">Пока нет корзин с email.</td></tr>';
 		}
 		foreach ( $rows as $r ) {
 			$order_link = $r->order_id ? '<a href="' . esc_url( admin_url( 'post.php?post=' . (int) $r->order_id . '&action=edit' ) ) . '">#' . (int) $r->order_id . '</a> (' . wc_price( $r->order_total ) . ')' : '—';
-			echo '<tr><td>' . esc_html( $r->email ) . '</td><td>' . esc_html( isset( $labels[ $r->status ] ) ? $labels[ $r->status ] : $r->status ) . '</td><td>' . esc_html( self::local_time( $r->updated_at ) ) . '</td><td>' . wp_kses_post( wc_price( $r->cart_total ) ) . '</td><td>' . esc_html( self::local_time( $r->clicked_at ) ) . '</td><td>' . wp_kses_post( $order_link ) . '</td></tr>';
+			echo '<tr><td>' . esc_html( $r->email ) . '</td><td>' . esc_html( isset( $labels[ $r->status ] ) ? $labels[ $r->status ] : $r->status ) . '</td><td>' . esc_html( self::local_time( $r->updated_at ) ) . '</td><td>' . wp_kses_post( wc_price( $r->cart_total ) ) . '</td><td>' . esc_html( self::local_time( $r->clicked_at ) ) . '</td><td>' . wp_kses_post( $order_link ) . '</td><td style="font-size:12px">' . esc_html( self::items_text( $r ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 
@@ -317,6 +317,21 @@ class MarMar_Emails_Admin {
 			echo '<input type="email" name="to" value="' . esc_attr( $user->user_email ) . '" required> <button class="button button-primary">Отправить тест</button></form></td></tr>';
 		}
 		echo '</tbody></table>';
+	}
+
+	/** Состав корзины текстом (для поиска незавершённых заказов). */
+	private static function items_text( $row ) {
+		$out = array();
+		foreach ( (array) json_decode( (string) $row->contents, true ) as $item ) {
+			$id = ! empty( $item['variation_id'] ) ? $item['variation_id'] : ( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+			$p  = $id ? wc_get_product( $id ) : null;
+			$name = $p ? $p->get_name() : '#' . (int) $id;
+			if ( ! empty( $item['variation'] ) && is_array( $item['variation'] ) ) {
+				$name .= ' (' . implode( ', ', array_filter( array_map( 'strval', $item['variation'] ) ) ) . ')';
+			}
+			$out[] = $name . ' × ' . max( 1, (int) ( isset( $item['quantity'] ) ? $item['quantity'] : 1 ) );
+		}
+		return implode( '; ', $out );
 	}
 
 	public static function preview() {
