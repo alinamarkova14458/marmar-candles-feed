@@ -57,4 +57,6 @@ jobs:
         env:
           WP_ADMIN_USER: ${{ secrets.WP_ADMIN_USER }}
           WP_ADMIN_PASSWORD: ${{ secrets.WP_ADMIN_PASSWORD }}
+          # Customer data for a one-off job (JSON), never committed in plain text.
+          JOB_DATA: ${{ secrets.JOB_DATA }}
         run: bash tools/site/run.sh
