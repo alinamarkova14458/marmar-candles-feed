@@ -5,7 +5,7 @@ const login = require('../login');
   if (!d.email) { console.log('JOB_DATA missing'); return; }
   const { b, api } = await login();
   const ex = (await api(`wc/v3/orders?search=${encodeURIComponent(d.email)}&status=any`)).data || [];
-  if (ex.length) { console.log('ALREADY EXISTS', ex.map(o => o.id + ' ' + o.status).join(', ')); await b.close(); return; }
+  if (ex.some(o => o.id !== 28440)) { console.log('ALREADY EXISTS', ex.map(o => o.id + ' ' + o.status).join(', ')); await b.close(); return; }
   let table = null;
   for (const id of [15441, 15443]) {
     const p = (await api(`wc/v3/products/${id}`)).data;
@@ -36,11 +36,11 @@ const login = require('../login');
       { key: '_wc_billing/marmar/reg-nr', value: d.reg_nr },
       { key: '_wc_billing/marmar/jur-adrese', value: d.jur_adrese },
       { key: '_wc_billing/marmar/pvn-nr', value: '' } ] };
-  const r = await api('wc/v3/orders', { method: 'POST', body: JSON.stringify(body) });
+  const r = await api('wc/v3/orders/28440', { method: 'PUT', data: body }); // 28440 = empty order from the first (wrong-format) run
   if (!r.data || !r.data.id) { console.log('CREATE FAILED', r.status, JSON.stringify(r.data).slice(0, 600)); await b.close(); return; }
   const o = r.data;
   console.log('CREATED', o.id, o.status, 'total', o.total, 'ship', o.shipping_total, '|', o.line_items.map(i => `${i.name} ×${i.quantity} = ${i.total}`).join('; '));
-  await api(`wc/v3/orders/${o.id}/notes`, { method: 'POST', body: JSON.stringify({ note: 'Pasūtījums izveidots manuāli: kliente 9.12 nepabeidza noformēšanu (grozs 95 €), rekvizīti un pakomāts saņemti Instagram 10.12.', customer_note: false }) });
+  await api(`wc/v3/orders/${o.id}/notes`, { method: 'POST', data: ({ note: 'Pasūtījums izveidots manuāli: kliente 9.12 nepabeidza noformēšanu (grozs 95 €), rekvizīti un pakomāts saņemti Instagram 10.12.', customer_note: false }) });
   await new Promise(r => setTimeout(r, 8000));
   for (const x of (await api(`wc/v3/orders/${o.id}/notes`)).data || []) console.log('  note', x.date_created, x.note.replace(/\s+/g, ' ').slice(0, 160));
   const o2 = (await api(`wc/v3/orders/${o.id}`)).data;
