@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Pieejams uzreiz
  * Description:       Gatavās sveces bez atsevišķām kartītēm: administratore atzīmē variantu un daudzumu → prece automātiski nonāk sadaļā «Pieejams uzreiz» ar plāksnīti; kad izpārdots — pazūd no sadaļas, bet paliek pārdošanā pēc pasūtījuma. Plāksnītes: «Pieejams uzreiz», «Populārs», «Dažādas krāsas».
- * Version:           1.3.13
+ * Version:           1.3.14
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  */
@@ -16,6 +16,7 @@ final class MarMar_Ready {
 	const OPT_POP   = 'marmar_popular_ids';
 	const OPT_MULTI = 'marmar_merged_ids';
 	const PAGE      = 'marmar-ready';
+	const PIN_CATS  = array( 'sveces-pieejamas-uzreiz', 'ziemassvetku-sveces' ); // 11.12.2026 (Alina): balls first also in «Ziemassvētku sveces»
 	const PIN       = array( 24565 ); // 8.12.2026 (Alina): Ziemassvētku bumbas — first in «Pieejams uzreiz» (category + homepage strip)
 
 	public static function init() {
@@ -45,13 +46,13 @@ final class MarMar_Ready {
 		if ( is_admin() || ! $q->is_main_query() || ! self::PIN || isset( $_GET['orderby'] ) ) {
 			return;
 		}
-		if ( $q->is_tax( 'product_cat', self::CAT_SLUG ) ) {
+		if ( $q->is_tax( 'product_cat', self::PIN_CATS ) ) {
 			$q->set( 'mmr_pin', 1 );
 		}
 	}
 
 	public static function pin_shortcode( $args, $atts ) {
-		if ( self::PIN && isset( $atts['category'] ) && self::CAT_SLUG === $atts['category'] ) {
+		if ( self::PIN && isset( $atts['category'] ) && in_array( $atts['category'], self::PIN_CATS, true ) ) {
 			$args['mmr_pin'] = 1;
 		}
 		return $args;
