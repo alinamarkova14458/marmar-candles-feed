@@ -66,7 +66,8 @@ for k, v in new_stock.items():
 # orders no longer open (completed/cancelled on the site) -> sent; move stock ready -> sent
 moved = {}
 for oid, d in old.items():
-    if oid in open_ids or d['data'].get('sent'): continue
+    # manual orders (not on the site, e.g. paid in cash) are marked sent by Alina herself
+    if oid in open_ids or d['data'].get('sent') or d['data'].get('manual'): continue
     for it in d['data'].get('items', []):
         moved[it['key']] = moved.get(it['key'], 0) + it['qty']
     writes.append({'op': 'update', 'collection': 'orders', 'doc_id': oid, 'data': {'sent': True, 'sentAt': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}, 'if_version': d['version']})
