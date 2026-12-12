@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Pieejams uzreiz
  * Description:       Gatavās sveces bez atsevišķām kartītēm: administratore atzīmē variantu un daudzumu → prece automātiski nonāk sadaļā «Pieejams uzreiz» ar plāksnīti; kad izpārdots — pazūd no sadaļas, bet paliek pārdošanā pēc pasūtījuma. Plāksnītes: «Pieejams uzreiz», «Populārs», «Dažādas krāsas».
- * Version:           1.3.14
+ * Version:           1.3.15
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  */
@@ -28,6 +28,7 @@ final class MarMar_Ready {
 		add_action( 'wp_ajax_mm_ready_variations', array( __CLASS__, 'ajax_variations' ) );
 		add_action( 'woocommerce_variation_set_stock', array( __CLASS__, 'on_stock' ) );
 		add_action( 'woocommerce_product_set_stock', array( __CLASS__, 'on_stock' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'unique_redirect' ), 1 );
 		add_filter( 'woocommerce_get_availability_text', array( __CLASS__, 'availability' ), 20, 2 );
 		add_filter( 'woocommerce_backordered_item_meta_name', array( __CLASS__, 'backorder_label' ) );
 		add_action( 'woocommerce_before_shop_loop_item_title', array( __CLASS__, 'badges' ), 9 );
@@ -206,6 +207,54 @@ final class MarMar_Ready {
 	public static function on_stock( $p ) {
 		$pid = $p->is_type( 'variation' ) ? $p->get_parent_id() : $p->get_id();
 		self::sync( $pid );
+		self::unique_visibility( $pid );
+	}
+
+	/**
+	 * Vienīgais eksemplārs (meta _mm_unique = yes, 12.12.2026): kad krājums 0 — prece pazūd no veikala (melnraksts),
+	 * vecā saite 301 → tās kategorija. Ja pasūtījumu atceļ un krājums atgriežas — prece atkal publicēta.
+	 */
+	public static function unique_visibility( $pid ) {
+		if ( 'yes' !== get_post_meta( $pid, '_mm_unique', true ) ) {
+			return;
+		}
+		$p = wc_get_product( $pid );
+		if ( ! $p ) {
+			return;
+		}
+		$status = get_post_status( $pid );
+		if ( (int) $p->get_stock_quantity() <= 0 && 'publish' === $status ) {
+			update_post_meta( $pid, '_mm_unique_hidden', 'yes' );
+			wp_update_post( array( 'ID' => $pid, 'post_status' => 'draft' ) );
+		} elseif ( (int) $p->get_stock_quantity() > 0 && 'draft' === $status && 'yes' === get_post_meta( $pid, '_mm_unique_hidden', true ) ) {
+			delete_post_meta( $pid, '_mm_unique_hidden' );
+			wp_update_post( array( 'ID' => $pid, 'post_status' => 'publish' ) );
+		}
+	}
+
+	/** Pārdota vienīgā eksemplāra saite → 301 uz tās kategoriju (nevis 404). */
+	public static function unique_redirect() {
+		if ( ! is_404() ) {
+			return;
+		}
+		$slug = basename( trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) );
+		if ( '' === $slug ) {
+			return;
+		}
+		$ids = get_posts( array( 'post_type' => 'product', 'name' => sanitize_title( $slug ), 'post_status' => 'draft', 'meta_key' => '_mm_unique_hidden', 'meta_value' => 'yes', 'fields' => 'ids', 'numberposts' => 1 ) );
+		if ( ! $ids ) {
+			return;
+		}
+		$terms = wp_get_post_terms( $ids[0], 'product_cat' );
+		$url   = home_url( '/lv/product-category/ziemassvetku-sveces/' );
+		foreach ( (array) $terms as $t ) {
+			if ( self::CAT_SLUG !== $t->slug ) {
+				$url = get_term_link( $t );
+				break;
+			}
+		}
+		wp_safe_redirect( is_wp_error( $url ) ? home_url( '/lv/' ) : $url, 301 );
+		exit;
 	}
 
 	/** Teksts zem varianta: gatavs vai izgatavošana. */
