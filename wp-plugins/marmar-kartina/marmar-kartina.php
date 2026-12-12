@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MarMar Kartiņa
  * Description: Ziemassvētku svecēm — iespēja pievienot ar roku rakstītu kartiņu ar pircēja tekstu (+1 € par pozīciju). Teksts redzams grozā, pasūtījumā un e-pastos.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: MarMar Candles
  */
 
@@ -43,7 +43,7 @@ class MarMar_Kartina {
 			return;
 		}
 		echo '<div class="mmk">';
-		echo '<label class="mmd-fast mmk-l"><input type="checkbox" name="marmar_kartina" value="1"><span><strong>💌 Kartiņa ar jūsu tekstu +1 €</strong><small>Uzrakstīšu ar roku jūsu vārdā un pielikšu dāvanai.</small></span></label>';
+		echo '<label class="mmd-fast mmk-l"><input type="checkbox" name="marmar_kartina" value="1"><span><strong>💌 Kartiņa ar jūsu tekstu +1 €</strong><small>Uzrakstīsim ar roku jūsu vārdā un pieliksim dāvanai.</small></span></label>';
 		echo '<div class="mmk-t" hidden><textarea name="marmar_kartina_teksts" maxlength="' . (int) self::MAX . '" rows="3" placeholder="Piemēram: Priecīgus Ziemassvētkus! Ar mīlestību, Anna"></textarea><small>Līdz ' . (int) self::MAX . ' zīmēm.</small></div>';
 		echo '</div>';
 		echo '<style>.mmk{width:100%}.mmk-t{margin:-6px 0 14px}.mmk-t textarea{width:100%;border-radius:12px;padding:10px 12px;font-size:15px;border:1.5px solid #e6d9d4;min-height:76px}.mmk-t small{display:block;color:#8a7a7a;font-size:12px;margin-top:4px}</style>';
