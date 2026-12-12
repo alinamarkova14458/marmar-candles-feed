@@ -464,3 +464,7 @@ body.mmd-has-sticky .mmd-added { bottom: 84px; }
 }
 @media (max-width: 600px) { body.admin-bar .mmd-mini { top: 0; } } /* WP admin josla telefonā aizritinās */
 @media (prefers-reduced-motion: reduce) { .mmd-mini { transition: none; } }
+
+/* 1.15.7 (12.12.2026): mazāka atstarpe starp īso aprakstu un «Pieejams uzreiz» / pirkšanas bloku (Alina). */
+.single-product .woocommerce-product-details__short-description { margin-bottom: 14px !important; }
+.single-product .woocommerce-product-details__short-description > :last-child { margin-bottom: 0 !important; }
