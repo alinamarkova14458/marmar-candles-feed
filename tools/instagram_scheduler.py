@@ -7,6 +7,9 @@ Queue: social/instagram/queue/*.json, each file is a JSON list of posts:
    "media": ["https://.../1.jpg", ...],     # public URLs: JPEG for images, MP4/MOV for a reel;
                                             # a story is 1 JPEG or MP4/MOV, ideally 1080x1920, no caption
    "caption": "...",
+   "trial": "SS_PERFORMANCE" | "MANUAL",   # reel only, optional: trial reel shown to non-followers
+                                            # first; SS_PERFORMANCE = Instagram shares it with
+                                            # followers if it performs, MANUAL = Alina decides in the app
    "id": "..."}                             # optional; default = hash of date+media
 A queue file reaches master only by Alina merging a pull request: the merge is her approval.
 
@@ -18,6 +21,7 @@ Never prints tokens.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -41,6 +45,7 @@ CHECK_EVERY = timedelta(minutes=15)
 MAX_LATE = timedelta(hours=24)   # GitHub cron runs hours late; later than this -> skipped
 MAX_HASHTAGS = 5                 # Alina's brand rule
 MAX_CAPTION = 2200               # Instagram limit
+TRIAL_STRATEGIES = ("SS_PERFORMANCE", "MANUAL")  # Instagram trial reels (graduation strategy)
 
 
 def post_id(it: dict) -> str:
@@ -70,6 +75,8 @@ def problem(it: dict) -> str | None:
         return "carousel needs 2-20 media"
     if kind != "carousel" and len(urls) != 1:
         return f"{kind} needs exactly 1 media"
+    if "trial" in it and (kind != "reel" or it["trial"] not in TRIAL_STRATEGIES):
+        return f"trial must be one of {TRIAL_STRATEGIES} on a reel"
     if len(re.findall(r"#\w", cap)) > MAX_HASHTAGS:
         return f"more than {MAX_HASHTAGS} hashtags"
     if len(cap) > MAX_CAPTION:
@@ -127,8 +134,10 @@ class Api:
             src = {"video_url": urls[0]} if is_video(urls[0]) else {"image_url": urls[0]}
             c = self.call("POST", f"{uid}/media", media_type="STORIES", **src)["id"]
         elif kind == "reel":
+            extra = ({"trial_params": json.dumps({"graduation_strategy": it["trial"]})}
+                     if it.get("trial") else {"share_to_feed": "true"})
             c = self.call("POST", f"{uid}/media", media_type="REELS", video_url=urls[0],
-                          caption=cap, share_to_feed="true")["id"]
+                          caption=cap, **extra)["id"]
         else:
             kids = [self.call("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"]
                     for u in urls]
