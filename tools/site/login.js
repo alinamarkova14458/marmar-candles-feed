@@ -3,6 +3,8 @@ const { chromium } = require('playwright');
 module.exports = async function login() {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 } });
+  // Lighter on the hosting (area.lv 14.12: our runners' HeadlessChrome load): skip images, fonts, media unless MARMAR_IMAGES=1.
+  if (!process.env.MARMAR_IMAGES) await ctx.route('**/*', r => ['image', 'font', 'media'].includes(r.request().resourceType()) ? r.abort() : r.continue());
   const p = await ctx.newPage();
   await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
   // Imunify360 sometimes shows a JS challenge ("One moment, please...") to a runner IP: wait for it to pass.
