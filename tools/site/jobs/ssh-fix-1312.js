@@ -7,8 +7,9 @@ const data = {
   post: { 28422: {
     rank_math_description: 'Idejas dāvanai mammai un vecmāmiņai Ziemassvētkos: Ziemassvētku bumbas, galda sveces un komplekti no dabīga vaska. Ar rokām darināts Rīgā, steidzams pasūtījums līdz 17.12.' } },
 };
-const php = `$d=json_decode(base64_decode('${Buffer.from(JSON.stringify(data)).toString('base64')}'),true);
+const php = `<?php
+$d=json_decode(base64_decode('${Buffer.from(JSON.stringify(data)).toString('base64')}'),true);
 foreach($d['term'] as $id=>$m) foreach($m as $k=>$v){ echo "term $id $k: ".get_term_meta($id,$k,true)."\\n  -> "; update_term_meta($id,$k,$v); echo get_term_meta($id,$k,true)."\\n"; }
 foreach($d['post'] as $id=>$m) foreach($m as $k=>$v){ echo "post $id $k: ".get_post_meta($id,$k,true)."\\n  -> "; update_post_meta($id,$k,$v); echo get_post_meta($id,$k,true)."\\n"; }`;
-const cmd = `cd ~/public_html && wp eval ${JSON.stringify(php).replace(/\$/g, '\\$')} && wp litespeed-purge all 2>&1 | tail -2`;
+const cmd = `cd ~/public_html && F=$(mktemp ~/tmp/mmfix-XXXX.php) && echo ${Buffer.from(php).toString('base64')} | base64 -d > $F && wp eval-file $F; rm -f $F; wp litespeed-purge all 2>&1 | tail -2`;
 try { console.log(ssh(cmd, 300000)); } catch (e) { console.log('SSH ERROR', e.message.split('\n')[0], (e.stdout || '').toString().slice(-4000), (e.stderr||'').toString().slice(-1500)); process.exit(1); }
