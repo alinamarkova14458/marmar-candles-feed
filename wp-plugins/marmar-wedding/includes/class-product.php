@@ -94,6 +94,7 @@ class MarMar_Wedding_Product {
 		if ( ! MarMar_Wedding_Settings::is_wedding( $product ) ) {
 			return $html;
 		}
+		MarMar_Wedding_Settings::use_product( $product );
 		$tiers = MarMar_Wedding_Settings::tiers();
 		if ( ! $tiers ) {
 			return $html;

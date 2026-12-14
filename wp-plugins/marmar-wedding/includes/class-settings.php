@@ -60,7 +60,10 @@ class MarMar_Wedding_Settings {
 			'upload_label' => 'Uzņēmuma logo (vēlams PNG vai PDF augstā kvalitātē)',
 			'min_msg'      => 'Minimālais daudzums ir %d gab.',
 			'date_err'     => 'Lūdzu, norādiet pasākuma vai dāvināšanas datumu.',
-			'default_qty'  => 30,
+			// Корпоратив (решение Алины 14.12.2026): минимум 50 шт., 50–99 — 4,50 €, 100+ — 4,00 €. Свадьбы/крестины/д.р. — без изменений.
+			'min_qty'      => 50,
+			'tiers'        => "50: 4.5\n100: 4",
+			'default_qty'  => 50,
 			'terms'        => "Maketu atsūtīsim 3 darba dienu laikā pēc apmaksas\nIzgatavošana — ap 2 nedēļām pēc maketa apstiprināšanas\nRēķins uzņēmumam: noformējot pasūtījumu, izvēlieties «Uzņēmums» un norādiet rekvizītus\nLielākiem apjomiem (100+ gab.) termiņu saskaņosim individuāli",
 			'reviews'      => '',
 			'wa_text'      => 'Labdien! Man ir jautājums par korporatīvajām dāvanām — svecēm ar logo.',
@@ -72,6 +75,15 @@ class MarMar_Wedding_Settings {
 
 	public static function profiles() {
 		return array( 'kazas' => 'Kāzas' ) + array_map( function ( $p ) { return $p['title']; }, self::PROFILES );
+	}
+
+	/** Ставит повод по строке корзины (данные конструктора, иначе по товару). */
+	public static function use_item( $item ) {
+		if ( ! empty( $item['marmar_wedding']['profile'] ) ) {
+			self::set_profile( $item['marmar_wedding']['profile'] );
+		} elseif ( ! empty( $item['product_id'] ) ) {
+			self::use_product( (int) $item['product_id'] );
+		}
 	}
 
 	public static function set_profile( $p ) {

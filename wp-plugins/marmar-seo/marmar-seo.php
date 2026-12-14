@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MarMar SEO
  * Description: Один адрес для каждой страницы: 301 с www./http/area.lv на https://marmarcandles.com, canonical, og:url и карта сайта — на адреса с /lv/ (как их отдаёт GPTranslate).
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: MarMar Candles
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -98,7 +98,7 @@ final class MarMar_SEO {
 		$f   = array();
 		$f[] = '## Fakti par MarMar Candles (atjaunināts ' . wp_date( 'd.m.Y' ) . ')';
 		$f[] = '- Kas: Latvijas zīmols, roku darba sveces no dabīgā vaska maisījuma, darbnīca Rīgā (Iļģuciems). Valoda: latviešu (arī krievu, angļu).';
-		$f[] = '- Produkti: sveces tortēm un kūkām, ciparu sveces, sveces-toperi (figūras), Ziemassvētku bumbu sveces (9 €, ⌀6 cm; dāvanu kastītē 15 €), personalizētas kāzu sveces viesiem (no 3 € gab., no 10 gab., konstruktors: https://marmarcandles.com/lv/product/personalizetas-kazu-sveces-viesiem-izveidojiet-savas/), korporatīvās dāvanas ar personalizāciju; sezonā — Ziemassvētku kolekcija; ierobežotā daudzumā rievotas galda sveces.';
+		$f[] = '- Produkti: sveces tortēm un kūkām, ciparu sveces, sveces-toperi (figūras), Ziemassvētku bumbu sveces (9 €, ⌀6 cm; dāvanu kastītē 15 €), personalizētas kāzu sveces viesiem (no 3 € gab., no 10 gab., konstruktors: https://marmarcandles.com/lv/product/personalizetas-kazu-sveces-viesiem-izveidojiet-savas/), korporatīvās dāvanas — sveces ar uzņēmuma logo (no 50 gab.; 50–99 gab. 4,50 € gab., 100+ gab. 4 € gab.; konstruktors: https://marmarcandles.com/lv/product/korporativas-davanas-sveces-ar-logo/); sezonā — Ziemassvētku kolekcija; ierobežotā daudzumā rievotas galda sveces.';
 		$f[] = '- Pasūtīšana: tikai internetā https://marmarcandles.com/lv/. Izgatavošana 5–7 dienas pēc apmaksas; steidzami 1–2 dienās (+5 €). Minimālais pasūtījums 10 €.';
 		$f[] = '- Piegāde Latvijā uz pakomātiem: Unisend un Venipak 2,50 € (no 50 € — bez maksas), DPD 4 €; saņemšana Rīgā (Iļģuciemā) pēc vienošanās. Iespējama piegāde uz Lietuvu un Igauniju.';
 		$f[] = '- Apmaksa: internetbankā (Swedbank, SEB, Citadele, Luminor, Revolut) vai ar rēķinu (pārskaitījums).';
@@ -148,6 +148,7 @@ final class MarMar_SEO {
 				'Kā var samaksāt?' => 'Internetbankā (Paysera: Swedbank, SEB, Citadele, Luminor, Revolut) vai pēc rēķina ar pārskaitījumu. Maksājumu kartes netiek pieņemtas.',
 				'No kā ir sveces?' => 'Roku darbs no dabīgā vaska maisījuma, bez parafīna. Dabīgais vasks var notecēt — dedziniet uz paliktņa, nekad neatstājiet bez uzraudzības.',
 				'Kāzu sveces viesiem?' => 'Personalizētas sveces viesiem no 3 € gab. (no 10 gab.; 10–19 gab. 5 €, 20–29 4,50 €, 30–49 4 €, 50–99 3,50 €, 100+ 3 €). Pasūtījums konstruktorā; maketu sagatavojam 3 darba dienās pēc apmaksas, izgatavošana ~2 nedēļas.',
+				'Korporatīvās dāvanas ar logo?' => 'Sveces ar uzņēmuma logo uz uzlīmes: minimālais daudzums 50 gab.; 50–99 gab. 4,50 € gab., 100+ gab. 4 € gab. (lente, iepakojums un personalizācija iekļauta cenā). Rēķins uz uzņēmumu (noformējot izvēlieties «Uzņēmums»). Maketu sagatavojam 3 darba dienās pēc apmaksas, izgatavošana ~2 nedēļas; 100+ gab. termiņu saskaņojam individuāli. Pasūtījums: https://marmarcandles.com/lv/product/korporativas-davanas-sveces-ar-logo/',
 				'Vai ir atlaides?' => 'Nē, cenas ir pastāvīgas.',
 			);
 			foreach ( $faq as $q => $a ) {

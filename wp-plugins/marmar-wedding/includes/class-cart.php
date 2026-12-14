@@ -103,6 +103,7 @@ class MarMar_Wedding_Cart {
 		foreach ( $cart->get_cart() as $item ) {
 			if ( ! empty( $item['marmar_wedding'] ) && isset( $item['data'] ) ) {
 				// Ступенчатая цена — обычная цена, а не «скидка»: иначе блочная корзина зачёркивает 5 € и пишет «Save …».
+				MarMar_Wedding_Settings::use_item( $item );
 				$unit = MarMar_Wedding_Settings::unit_price( (int) $item['quantity'] );
 				$item['data']->set_regular_price( $unit );
 				$item['data']->set_sale_price( '' );
@@ -160,6 +161,7 @@ class MarMar_Wedding_Cart {
 	}
 
 	public static function validate_update( $passed, $key, $values, $qty ) {
+		MarMar_Wedding_Settings::use_item( $values );
 		if ( ! empty( $values['marmar_wedding'] ) && (int) $qty < MarMar_Wedding_Settings::min_qty() && (int) $qty > 0 ) {
 			wc_add_notice( sprintf( 'Minimālais daudzums ir %d gab.', MarMar_Wedding_Settings::min_qty() ), 'error' );
 			return false;
@@ -169,12 +171,20 @@ class MarMar_Wedding_Cart {
 
 	/** Для блочной корзины: минимальное количество на уровне Store API. */
 	public static function store_api_min( $min, $product, $cart_item ) {
-		return ( is_array( $cart_item ) && ! empty( $cart_item['marmar_wedding'] ) ) ? MarMar_Wedding_Settings::min_qty() : $min;
+		if ( ! is_array( $cart_item ) || empty( $cart_item['marmar_wedding'] ) ) {
+			return $min;
+		}
+		MarMar_Wedding_Settings::use_item( $cart_item );
+		return MarMar_Wedding_Settings::min_qty();
 	}
 
 	public static function check_cart() {
 		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( ! empty( $item['marmar_wedding'] ) && (int) $item['quantity'] < MarMar_Wedding_Settings::min_qty() ) {
+			if ( empty( $item['marmar_wedding'] ) ) {
+				continue;
+			}
+			MarMar_Wedding_Settings::use_item( $item );
+			if ( (int) $item['quantity'] < MarMar_Wedding_Settings::min_qty() ) {
 				wc_add_notice( sprintf( 'Minimālais daudzums ir %d gab.', MarMar_Wedding_Settings::min_qty() ), 'error' );
 			}
 		}
