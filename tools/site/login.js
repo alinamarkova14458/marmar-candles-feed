@@ -3,8 +3,6 @@ const { chromium } = require('playwright');
 module.exports = async function login() {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 } });
-  // Lighter on the hosting (area.lv 14.12: our runners' HeadlessChrome load): skip images, fonts, media unless MARMAR_IMAGES=1.
-  if (!process.env.MARMAR_IMAGES) await ctx.route('**/*', r => ['image', 'font', 'media'].includes(r.request().resourceType()) ? r.abort() : r.continue());
   const p = await ctx.newPage();
   await p.goto('https://marmarcandles.com/wp-login.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
   // Imunify360 sometimes shows a JS challenge ("One moment, please...") to a runner IP: wait for it to pass.
@@ -26,6 +24,8 @@ module.exports = async function login() {
     for (let i = 0; i < 12 && !(await loggedIn()); i++) await p.waitForTimeout(5000);
     console.log('LOGIN try', t + 1, (await loggedIn()) ? 'ok' : 'no cookie | ' + (await p.title().catch(() => '')));
   }
+  // Lighter on the hosting (area.lv 14.12): after login skip images, fonts, media (the Imunify challenge needs them) unless MARMAR_IMAGES=1.
+  if (!process.env.MARMAR_IMAGES) await ctx.route('**/*', r => ['image', 'font', 'media'].includes(r.request().resourceType()) ? r.abort() : r.continue());
   await p.goto('https://marmarcandles.com/wp-admin/edit.php?post_type=product', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await p.waitForFunction(() => window.wpApiSettings && wpApiSettings.nonce, null, { timeout: 60000 }).catch(() => {});
   const nonce = await p.evaluate(() => (window.wpApiSettings && wpApiSettings.nonce) || '');
