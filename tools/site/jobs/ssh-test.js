@@ -14,4 +14,4 @@ echo "== db biggest tables"; (cd "$W" && wp db query "SELECT TABLE_NAME, ENGINE,
 echo "== autoload"; (cd "$W" && wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024) AS KB FROM $(wp db prefix)options WHERE autoload IN ('yes','on','auto-on','auto')") 2>&1 | head
 echo "== php"; php -v 2>&1 | head -1
 `;
-try { console.log(ssh(cmd, 300000)); } catch (e) { console.log('SSH ERROR', e.status, (e.stderr || '').toString().slice(0, 800), (e.stdout || '').toString().slice(0, 3000)); process.exit(1); }
+try { console.log(ssh(cmd, 300000)); } catch (e) { console.log('SSH ERROR', e.message, e.status, (e.stderr || '').toString().slice(0, 800), (e.stdout || '').toString().slice(0, 3000)); process.exit(1); }
