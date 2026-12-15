@@ -220,7 +220,7 @@ final class MarMar_Jaunumi {
 		$body = '<p>Sveiki!</p><p>Paldies, ka ielūkojāties MarMar Candles. Šeit ir jūsu komplekts — 8 spēles uz 10 lapām A4. Izdrukājiet un spēlējiet!</p>'
 			. '<p style="text-align:center;margin:24px 0"><a href="' . esc_url( self::dl_url( $gift, $token ) ) . '" style="' . $btn . '">Lejupielādēt PDF</a></p>'
 			. '<p>Mazs padoms: spēlei „Viņš teica…” jautājumus līgavainim nosūtiet jau nedēļu iepriekš — tad vakarā būs ko pasmieties.</p>'
-			. '<p>Ja gribas ballītei vēl kādu jauku sīkumu — mēs lejam mazas sveces ar personalizētu uzlīmi katrai viešņai: <a href="' . esc_url( home_url( '/lv/product-category/personalizetas-sveces/' ) ) . '">apskatīt šeit</a>.</p>'
+			. '<p>Ja gribas ballītei vēl kādu jauku sīkumu — mēs lejam mazas sveces ar personalizētu uzlīmi katrai draudzenei: <a href="' . esc_url( home_url( '/lv/product-category/personalizetas-sveces/' ) ) . '">apskatīt šeit</a>.</p>'
 			. '<p>Lai jums lieliska ballīte!<br>MarMar Candles</p>'
 			. '<p style="font-size:12px;color:#8C807C">Jūs saņēmāt šo e-pastu, jo pieprasījāt PDF un piekritāt jaunumiem. Ja nevēlaties tos saņemt, <a href="' . esc_url( self::unsub_url( $token ) ) . '">atrakstieties šeit</a>.</p>';
 		if ( function_exists( 'WC' ) && WC()->mailer() ) {
