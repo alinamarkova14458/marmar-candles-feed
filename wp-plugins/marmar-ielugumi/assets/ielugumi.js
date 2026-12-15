@@ -87,8 +87,8 @@ function thumbs(){const th=$('th');D.forEach((d,i)=>{const b=document.createElem
 
 async function toBlob(){
  $('msg').style.color='';
- const f=fields(true); if(!f.name){$('msg').textContent='Ieraksti jubilāra vārdu.';$('i-name').focus();return null}
- if(!f.when){$('msg').textContent='Izvēlies ballītes datumu.';$('i-date').focus();return null}
+ const f=fields(true); if(!f.name){$('msg').textContent='Ierakstiet jubilāra vārdu.';$('i-name').focus();return null}
+ if(!f.when){$('msg').textContent='Izvēlieties ballītes datumu.';$('i-date').focus();return null}
  $('msg').textContent='';
  await FONTS;
  const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;top:0;width:1080px';tmp.innerHTML=svg(cur,f,'x');document.body.appendChild(tmp);fit(tmp);

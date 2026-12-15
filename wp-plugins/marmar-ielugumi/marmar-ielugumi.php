@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       MarMar Ielūgumi
  * Description:       Bezmaksas ielūgumu konstruktors uz dzimšanas dienu: šorkods [marmar_ielugumi]. Viss notiek pārlūkā (SVG → PNG 1080×1350), serveris netiek noslogots. GA4 notikums invitation_download. Avots: products/ielugumi/ (build_plugin.py).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            MarMar Candles
  * Requires PHP:      7.4
  */
 defined( 'ABSPATH' ) || exit;
 
 final class MarMar_Ielugumi {
-	const VERSION = '1.0.0';
+	const VERSION = '1.0.1';
 
 	public static function init() {
 		add_shortcode( 'marmar_ielugumi', array( __CLASS__, 'shortcode' ) );
