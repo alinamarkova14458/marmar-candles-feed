@@ -157,6 +157,7 @@ function thumbs(){const th=$('th');D.forEach((d,i)=>{const b=document.createElem
   th.querySelectorAll('svg').forEach(fit)}
 
 async function toBlob(){
+ $('msg').style.color='';
  const f=fields(true); if(!f.name){$('msg').textContent='Ieraksti jubilāra vārdu.';$('i-name').focus();return null}
  if(!f.when){$('msg').textContent='Izvēlies ballītes datumu.';$('i-date').focus();return null}
  $('msg').textContent='';
@@ -169,7 +170,7 @@ async function toBlob(){
  URL.revokeObjectURL(url);
  return new Promise(r=>cv.toBlob(b=>r({blob:b,name:'ielugums-'+(f.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ballite')+'.png'}),'image/png'))}
 $('dl').onclick=async()=>{const r=await toBlob();if(!r)return;const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- $('msg').style.color='#2c6b3a';$('msg').textContent='Gatavs! Ielūgums ir lejupielādēts.';setTimeout(()=>{$('msg').style.color='';},50)};
+ $('msg').style.color='#2c6b3a';$('msg').textContent='Gatavs! Ielūgums ir lejupielādēts.';};
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){$('sh').hidden=false;
  $('sh').onclick=async()=>{const r=await toBlob();if(!r)return;try{await navigator.share({files:[new File([r.blob],r.name,{type:'image/png'})]})}catch(e){}}}
 ['i-name','i-age','i-date','i-time','i-place','i-addr','i-rsvp','i-cont'].forEach(id=>$(id).addEventListener('input',render));
