@@ -103,6 +103,7 @@ $('dl').onclick=async()=>{const r=await toBlob();if(!r)return;const a=document.c
  $('msg').style.color='#2c6b3a';$('msg').textContent='Gatavs! Ielūgums ir lejupielādēts.';ga('download');};
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){$('sh').hidden=false;
  $('sh').onclick=async()=>{const r=await toBlob();if(!r)return;try{await navigator.share({files:[new File([r.blob],r.name,{type:'image/png'})]});ga('share')}catch(e){}}}
+;(()=>{const sel=$('i-time');for(let m=8*60;m<=22*60;m+=15){const v=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');sel.add(new Option(v,v))}})();
 ['i-name','i-age','i-date','i-time','i-place','i-addr','i-rsvp','i-cont'].forEach(id=>$(id).addEventListener('input',render));
 document.fonts.ready.then(()=>{thumbs();render()});
 })();

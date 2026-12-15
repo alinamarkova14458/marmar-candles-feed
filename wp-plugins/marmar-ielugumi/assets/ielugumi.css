@@ -18,8 +18,8 @@
 .mmi label{display:block;font-size:13px;letter-spacing:.04em;color:var(--mut);margin:0 0 4px}
 .mmi .f{margin-bottom:14px}
 .mmi .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mmi input{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbdbd;border-radius:0;background:#fff;color:var(--ink);min-height:46px}
-.mmi input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.mmi input,.mmi select{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbdbd;border-radius:0;background:#fff;color:var(--ink);min-height:46px}
+.mmi input:focus,.mmi select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .mmi .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mmi .btn{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:14px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;flex:1;min-width:180px}
 .mmi .btn.sec{background:#fff;color:var(--ink)}
@@ -32,5 +32,5 @@
 .mmi .cta{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
 .mmi .cta a{color:var(--ink);font-weight:600}
 @media(max-width:820px){.mmi .grid{grid-template-columns:1fr;gap:22px}.mmi .prev{position:static;max-width:300px;margin:0 auto;width:100%;order:-1}.mmi .th{grid-template-columns:repeat(4,1fr)}}
-.mmi .btn{background:#B9605F;border-color:#B9605F;border-radius:999px}.mmi .btn.sec{background:#fff;color:#B9605F}.mmi input{border-radius:12px;border-color:#D9C7C0}.mmi .mid{border-color:#D9C7C0;border-radius:14px;background:#fff}.mmi .th button{border-radius:6px}.mmi .prev .frame{border-color:#EADCD6}
+.mmi .btn{background:#B9605F;border-color:#B9605F;border-radius:999px}.mmi .btn.sec{background:#fff;color:#B9605F}.mmi input,.mmi select{border-radius:12px;border-color:#D9C7C0}.mmi .mid{border-color:#D9C7C0;border-radius:14px;background:#fff}.mmi .th button{border-radius:6px}.mmi .prev .frame{border-color:#EADCD6}
 .mmi .mmi-cands{margin:8px 0 0}.mmi .mmi-cands h2{text-align:center;margin-bottom:14px}.mmi .msg:empty{display:none}

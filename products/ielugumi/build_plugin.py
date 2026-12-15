@@ -9,7 +9,7 @@ css = re.sub(r':root\{([^}]*)\}', r'.mmi{\1}', css)
 css = re.sub(r'\*\{box-sizing:border-box\}\n', '.mmi *{box-sizing:border-box}\n', css)
 css = re.sub(r'body\{[^}]*\}\n', '', css)
 css = css.replace('.mmi{max-width:1080px;margin:0 auto;padding:24px 16px 48px}', '.mmi{max-width:1080px;margin:0 auto;padding:0 0 24px;font-family:Figtree,system-ui,sans-serif;color:var(--ink);line-height:1.5}')
-css += '.mmi .btn{background:#B9605F;border-color:#B9605F;border-radius:999px}.mmi .btn.sec{background:#fff;color:#B9605F}.mmi input{border-radius:12px;border-color:#D9C7C0}.mmi .mid{border-color:#D9C7C0;border-radius:14px;background:#fff}.mmi .th button{border-radius:6px}.mmi .prev .frame{border-color:#EADCD6}\n'
+css += '.mmi .btn{background:#B9605F;border-color:#B9605F;border-radius:999px}.mmi .btn.sec{background:#fff;color:#B9605F}.mmi input,.mmi select{border-radius:12px;border-color:#D9C7C0}.mmi .mid{border-color:#D9C7C0;border-radius:14px;background:#fff}.mmi .th button{border-radius:6px}.mmi .prev .frame{border-color:#EADCD6}\n'
 css += '.mmi .mmi-cands{margin:8px 0 0}.mmi .mmi-cands h2{text-align:center;margin-bottom:14px}.mmi .msg:empty{display:none}\n'
 mk = re.search(r'(<div class="mmi" id="mmi">.*?)\n<script>', src, re.S).group(1)
 mk = re.sub(r'\s*<h1>.*?</h1>', '', mk)

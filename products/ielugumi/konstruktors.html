@@ -22,8 +22,8 @@ body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);backgrou
 .mmi label{display:block;font-size:13px;letter-spacing:.04em;color:var(--mut);margin:0 0 4px}
 .mmi .f{margin-bottom:14px}
 .mmi .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mmi input{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbdbd;border-radius:0;background:#fff;color:var(--ink);min-height:46px}
-.mmi input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.mmi input,.mmi select{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbdbd;border-radius:0;background:#fff;color:var(--ink);min-height:46px}
+.mmi input:focus,.mmi select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .mmi .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mmi .btn{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:14px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;flex:1;min-width:180px}
 .mmi .btn.sec{background:#fff;color:var(--ink)}
@@ -52,7 +52,7 @@ body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);backgrou
       </div>
       <div class="row">
         <div class="f"><label for="i-date">Datums</label><input id="i-date" type="date"></div>
-        <div class="f"><label for="i-time">Laiks</label><input id="i-time" type="time"></div>
+        <div class="f"><label for="i-time">Laiks</label><select id="i-time"><option value="">—</option></select></div>
       </div>
       <div class="f"><label for="i-place">Vieta</label><input id="i-place" maxlength="42" placeholder="Rotaļu istabā „Pūce”"></div>
       <div class="f"><label for="i-addr">Adrese</label><input id="i-addr" maxlength="42" placeholder="Brīvības ielā 100, Rīgā"></div>
@@ -173,6 +173,7 @@ $('dl').onclick=async()=>{const r=await toBlob();if(!r)return;const a=document.c
  $('msg').style.color='#2c6b3a';$('msg').textContent='Gatavs! Ielūgums ir lejupielādēts.';};
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){$('sh').hidden=false;
  $('sh').onclick=async()=>{const r=await toBlob();if(!r)return;try{await navigator.share({files:[new File([r.blob],r.name,{type:'image/png'})]})}catch(e){}}}
+;(()=>{const sel=$('i-time');for(let m=8*60;m<=22*60;m+=15){const v=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');sel.add(new Option(v,v))}})();
 ['i-name','i-age','i-date','i-time','i-place','i-addr','i-rsvp','i-cont'].forEach(id=>$(id).addEventListener('input',render));
 document.fonts.ready.then(()=>{thumbs();render()});
 })();
