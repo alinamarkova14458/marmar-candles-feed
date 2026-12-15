@@ -1,0 +1,35 @@
+
+
+.mmi{--ink:#111;--mut:#6b6b6b;--line:#dcdcdc}
+.mmi *{box-sizing:border-box}
+.mmi{max-width:1080px;margin:0 auto;padding:0 0 24px;font-family:Figtree,system-ui,sans-serif;color:var(--ink);line-height:1.5}
+.mmi h1{font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(24px,4.4vw,36px);line-height:1.2;text-align:center;margin:8px 0 8px}
+.mmi .lead{text-align:center;color:var(--mut);max-width:620px;margin:0 auto 28px}
+.mmi .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:start}
+.mmi .prev{position:sticky;top:16px}
+.mmi .prev .frame{border:1px solid var(--line);aspect-ratio:1080/1350;background:#f5f5f5}
+.mmi .prev svg{display:block;width:100%;height:100%}
+.mmi h2{font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:14px;margin:0 0 10px}
+.mmi .th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px}
+.mmi .th button{padding:0;border:1px solid var(--line);background:none;cursor:pointer;aspect-ratio:1080/1350;overflow:hidden}
+.mmi .th button svg{display:block;width:100%;height:100%;pointer-events:none}
+.mmi .th button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.mmi .th button:focus-visible{outline:2px solid #B9605F;outline-offset:2px}
+.mmi label{display:block;font-size:13px;letter-spacing:.04em;color:var(--mut);margin:0 0 4px}
+.mmi .f{margin-bottom:14px}
+.mmi .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mmi input{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbdbd;border-radius:0;background:#fff;color:var(--ink);min-height:46px}
+.mmi input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.mmi .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.mmi .btn{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:14px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;flex:1;min-width:180px}
+.mmi .btn.sec{background:#fff;color:var(--ink)}
+.mmi .msg{font-size:14px;color:#a3322b;min-height:21px;margin-top:8px}
+.mmi .note{font-size:13px;color:var(--mut);margin-top:6px}
+.mmi .mid{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--ink);padding:14px 16px;margin:-8px 0 26px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+.mmi .mid b{display:block;font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:14px;margin-bottom:2px}
+.mmi .mid i{font-style:normal;font-weight:600;white-space:nowrap}
+.mmi .mid:hover{background:#f5f5f5}
+.mmi .cta{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
+.mmi .cta a{color:var(--ink);font-weight:600}
+@media(max-width:820px){.mmi .grid{grid-template-columns:1fr;gap:22px}.mmi .prev{position:static;max-width:300px;margin:0 auto;width:100%;order:-1}.mmi .th{grid-template-columns:repeat(4,1fr)}}
+.mmi .mmi-cands{margin:8px 0 0}.mmi .mmi-cands h2{text-align:center;margin-bottom:14px}.mmi .msg:empty{display:none}
