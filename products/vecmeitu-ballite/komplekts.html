@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8">
+<title>Vecmeitu ballītes spēles — MarMar Candles</title>
+<style>
+@font-face{font-family:Marcellus;src:url(../../wp-plugins/marmar-design/assets/fonts/marcellus-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Marcellus;src:url(../../wp-plugins/marmar-design/assets/fonts/marcellus-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(../../wp-plugins/marmar-design/assets/fonts/figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(../../wp-plugins/marmar-design/assets/fonts/figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--rose:#bdbdbd;--btn:#6f6f6f;--plum:#111;--ink:#222;--cream:#f5f5f5}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);font-size:11.5pt;line-height:1.45}
+.page{width:210mm;height:297mm;padding:16mm 17mm 14mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+
+h1,h2,.num{font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--plum);margin:0}
+h2{font-size:21pt;letter-spacing:.1em;line-height:1.15;text-align:center}
+.num{font-size:10pt;color:var(--btn);text-align:center;letter-spacing:.18em;margin-bottom:2mm}
+.flame{display:block;margin:0 auto 2mm;width:7mm;height:10mm}
+.lead{text-align:center;max-width:150mm;margin:3mm auto 6mm;font-size:11pt}
+.foot{margin-top:auto;padding-top:4mm;text-align:center;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#888}.foot img{display:block;height:8mm;margin:0 auto 1.5mm}.num{margin-top:4mm}
+.who{display:flex;gap:8mm;margin:0 0 5mm;font-size:10.5pt}
+.who span{flex:1;border-bottom:.6pt solid var(--ink);padding-bottom:1mm}
+ol.q{list-style:none;counter-reset:q;padding:0;margin:0}
+ol.q li{counter-increment:q;display:flex;gap:3mm;align-items:baseline;margin-bottom:5.6mm}
+ol.q li::before{content:counter(q);font-family:Marcellus,serif;color:var(--btn);font-size:13pt;width:7mm;flex:none;text-align:right}
+ol.q .t{flex:none;max-width:95mm}
+ol.q .l{flex:1;border-bottom:.6pt dotted var(--ink);min-width:30mm;height:5mm}
+.tip{border-left:.6pt solid #111;border-radius:0;padding:3.5mm 5mm;font-size:10pt;margin-top:3mm}
+.tip b{color:var(--plum)}
+table{width:100%;border-collapse:collapse}
+/* cover */
+.cover{background:#fff;justify-content:center;align-items:center;text-align:center}
+
+.cover .flame{width:13mm;height:19mm;margin-bottom:8mm}
+.cover h1{font-size:34pt;line-height:1.2;letter-spacing:.14em}
+.cover .sub{font-family:Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--btn);font-size:12pt;margin:7mm 0 14mm}
+.cover .bride{border-top:.5pt solid #111;border-bottom:.5pt solid #111;padding:5mm 16mm}
+.cover .bride small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:9pt;color:var(--plum)}
+.cover .bride b{font-family:Marcellus,serif;font-weight:400;font-size:30pt;color:var(--plum)}
+.cover .logo{position:absolute;top:26mm;left:50%;transform:translateX(-50%);width:74mm}.cover .web{position:absolute;bottom:22mm;left:0;right:0;font-size:8pt;letter-spacing:.25em;text-transform:uppercase;color:#888}
+/* guide */
+.guide td,.guide th{padding:2.6mm 2mm;border-bottom:.5pt solid #dcdcdc;text-align:left;vertical-align:top;font-size:10pt}
+.guide th{font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--btn);font-size:8.5pt}
+.guide td:first-child{font-weight:600;color:var(--plum);white-space:nowrap}
+/* choose */
+.choose td{padding:3.3mm 1mm;border-bottom:.5pt solid #dcdcdc}
+.choose th{font-family:Marcellus,serif;font-weight:400;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--btn);padding-bottom:2mm;width:24mm;text-align:center}
+.choose th:first-child{text-align:left;width:auto}
+.choose td.c{text-align:center}
+.box{display:inline-block;width:4.5mm;height:4.5mm;border:.5pt solid #111;border-radius:0;vertical-align:middle}
+.n{font-family:Marcellus,serif;color:var(--btn);display:inline-block;width:8mm}
+/* bingo */
+.bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;flex:1;margin-bottom:2mm}
+.bingo div{border:.5pt solid #111;border-radius:0;padding:3mm 2.5mm 2mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center;font-size:10pt;line-height:1.3}
+.bingo div i{display:block;border-bottom:.6pt dotted var(--ink);height:6mm}
+.bingo .free{background:var(--cream);justify-content:center;font-family:Marcellus,serif;color:var(--plum);text-transform:uppercase;letter-spacing:.08em}
+/* points */
+.pts td{padding:2.9mm 1mm;border-bottom:.5pt solid #dcdcdc;font-size:10.8pt}
+.pts td:first-child{width:9mm}
+.pts td:last-child{text-align:right;font-family:Marcellus,serif;color:var(--btn);white-space:nowrap;width:22mm}
+.sum{display:flex;justify-content:flex-end;gap:3mm;margin-top:4mm;font-family:Marcellus,serif;color:var(--plum);text-transform:uppercase;letter-spacing:.08em}
+.sum span{display:inline-block;width:28mm;border-bottom:.7pt solid var(--plum)}
+/* he said */
+.said td{padding:2.2mm 1.5mm;border-bottom:.5pt solid #dcdcdc;vertical-align:top;font-size:10.3pt;height:17.5mm}
+.said th{font-family:Marcellus,serif;font-weight:400;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--btn);text-align:left;padding:0 1.5mm 2mm}
+.said td:first-child{width:74mm}
+.said td+td{border-left:.5pt solid #dcdcdc}
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;flex:1}
+.card{border:.5pt dashed #888;border-radius:0;padding:7mm 7mm 6mm;display:flex;flex-direction:column;text-align:center}
+.card h3{font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.07em;color:var(--plum);font-size:13pt;margin:0 0 1mm;line-height:1.2}
+.card p{margin:0 0 3mm;font-size:9.5pt;color:var(--btn)}
+.card .lines{flex:1;background:repeating-linear-gradient(to bottom,transparent 0 8.4mm,#cfcfcf 8.4mm 8.6mm)}
+.card .from{text-align:left;font-size:9.5pt;margin-top:4mm;display:flex;gap:2mm}
+.card .from i{flex:1;border-bottom:.6pt solid var(--ink)}
+.card .flame{width:5mm;height:7mm}
+.cards.two{grid-template-columns:1fr;}
+</style></head><body>
+
+
+<!-- VĀKS -->
+<section class="page cover">
+  <img class="logo" src="logo.png" alt="MarMar Candles">
+  <h1>Vecmeitu<br>ballītes<br>spēles</h1>
+  <div class="sub">8 spēles · izdrukā un spēlē</div>
+  <div class="bride"><small>Līgava</small><b>{{NAME}}</b></div>
+  <div class="web">marmarcandles.com</div>
+  
+</section>
+
+<!-- CEĻVEDIS -->
+<section class="page">
+  <div class="num">Ballītes rīkotājai</div>
+  <h2>Kā lietot šo komplektu</h2>
+  <p class="lead">Viss ir gatavs: izdrukā lapas uz parasta A4 papīra, paņem līdzi pildspalvas un mazas balviņas uzvarētājām. Spēles var spēlēt jebkurā secībā — izvēlies tās, kas piestāv jūsu kompānijai.</p>
+  <table class="guide">
+    <tr><th>Spēle</th><th>Ko izdrukāt</th><th>Laiks</th><th>Kad spēlēt</th></tr>
+    <tr><td>1. Cik labi tu pazīsti līgavu?</td><td>1 lapa katrai viešņai</td><td>15 min</td><td>Sākumā, kamēr visas pulcējas</td></tr>
+    <tr><td>2. Līgava vai līgavainis?</td><td>1 lapa katrai viešņai</td><td>10 min</td><td>Pie galda</td></tr>
+    <tr><td>3. Iepazīšanās bingo</td><td>1 lapa katrai viešņai</td><td>15 min</td><td>Ja ne visas ir pazīstamas</td></tr>
+    <tr><td>4. Foto medības</td><td>1 lapa komandai</td><td>30–60 min</td><td>Pastaigā vai pilsētā</td></tr>
+    <tr><td>5. Kas ir tavā somiņā?</td><td>1 lapa katrai viešņai</td><td>10 min</td><td>Jebkurā brīdī — smiekli garantēti</td></tr>
+    <tr><td>6. Viņš teica…</td><td>1 lapa rīkotājai</td><td>15 min</td><td>Vakara galvenais brīdis</td></tr>
+    <tr><td>7. Padomi līgavai</td><td>1 kartīte katrai viešņai</td><td>10 min</td><td>Mierīgākā brīdī</td></tr>
+    <tr><td>8. Laika kapsula</td><td>1 kartīte katrai viešņai</td><td>10 min</td><td>Vakara noslēgumā</td></tr>
+  </table>
+  <div class="tip"><b>Pirms ballītes.</b> Spēlei „Viņš teica…” jautājumus laikus nosūti līgavainim un pieraksti viņa atbildes — vislabāk nedēļu iepriekš. Vēl jaukāk, ja viņš atbildes ierunā video.</div>
+  <div class="tip"><b>Padoms.</b> 7. un 8. spēles kartītes sagriez pa punktētajām līnijām. Aizpildītās ieliec aploksnē vai kastītē — tā būs līgavas mīļākā dāvana no šī vakara.</div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 1 -->
+<section class="page">
+  <div class="num">1. spēle</div>
+  <h2>Cik labi tu pazīsti līgavu?</h2>
+  <p class="lead">Atbildi uz jautājumiem. Pēc tam līgava nosauc pareizās atbildes — par katru pareizo saņem 1 punktu.</p>
+  <div class="who"><span>Vārds:</span><span>Punkti:</span></div>
+  <ol class="q">
+    <li><span class="t">Kāds ir līgavas mīļākais ēdiens?</span><span class="l"></span></li>
+    <li><span class="t">Kur līgava un līgavainis satikās pirmo reizi?</span><span class="l"></span></li>
+    <li><span class="t">Kāda ir līgavas sapņu ceļojuma vieta?</span><span class="l"></span></li>
+    <li><span class="t">Ko līgava no rīta dara vispirms?</span><span class="l"></span></li>
+    <li><span class="t">Kura dziesma viņai vienmēr uzlabo garastāvokli?</span><span class="l"></span></li>
+    <li><span class="t">Kurš no abiem pirmais pateica „es tevi mīlu”?</span><span class="l"></span></li>
+    <li><span class="t">Kāds ir līgavas mīļākais gadalaiks?</span><span class="l"></span></li>
+    <li><span class="t">Bez kā līgava nekad neiziet no mājas?</span><span class="l"></span></li>
+    <li><span class="t">Par ko viņa bērnībā sapņoja kļūt?</span><span class="l"></span></li>
+    <li><span class="t">Kafija vai tēja — un kā tieši viņa to dzer?</span><span class="l"></span></li>
+    <li><span class="t">Kas līgavu sasmīdina visvairāk?</span><span class="l"></span></li>
+    <li><span class="t">Kur notika bildinājums?</span><span class="l"></span></li>
+  </ol>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="num">2. spēle</div>
+  <h2>Līgava vai līgavainis?</h2>
+  <p class="lead">Kurš no abiem…? Atzīmē savu minējumu. Pareizās atbildes pasaka līgava — un drīkst arī pastāstīt, kā tas notika.</p>
+  <div class="who"><span>Vārds:</span><span>Punkti:</span></div>
+  <table class="choose">
+    <tr><th>Kurš no abiem…</th><th>Līgava</th><th>Līgavainis</th></tr>
+    <tr><td><span class="n">1</span>…pirmais uzrakstīja otram?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">2</span>…ilgāk pošas pirms iziešanas no mājas?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">3</span>…biežāk meklē atslēgas?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">4</span>…gatavo gardāk?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">5</span>…pirmais atvainojas pēc strīda?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">6</span>…ir lielāks saldummīlis?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">7</span>…biežāk izvēlas, kuru filmu skatīties?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">8</span>…no rīta ceļas pirmais?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">9</span>…labāk dejo?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">10</span>…vairāk iztērē veikalā?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">11</span>…biežāk kavē?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td><span class="n">12</span>…pirmais apraudāsies kāzu ceremonijā?</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+  </table>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="num">3. spēle</div>
+  <h2>Iepazīšanās bingo</h2>
+  <p class="lead">Atrodi viešņu, kurai apgalvojums atbilst, un ieraksti viņas vārdu. Vienu vārdu drīkst ierakstīt tikai divreiz. Kad aizpildīta rinda — sauc „Bingo!”</p>
+  <div class="bingo">
+    <div>Pazīst līgavu visilgāk<i></i></div>
+    <div>Telefonā ir kopbilde ar līgavu<i></i></div>
+    <div>Ir ceļojusi kopā ar līgavu<i></i></div>
+    <div>Atbraukusi no citas pilsētas<i></i></div>
+    <div>Mācījās kopā ar līgavu<i></i></div>
+    <div>Prot izcept kūku<i></i></div>
+    <div>Dzimusi tajā pašā mēnesī, kurā līgava<i></i></div>
+    <div>Šogad jau bijusi kādās kāzās<i></i></div>
+    <div>Ir strādājusi kopā ar līgavu<i></i></div>
+    <div>Zina, kur bija pirmais randiņš<i></i></div>
+    <div>Mājās ir kaķis vai suns<i></i></div>
+    <div>Ir noķērusi līgavas pušķi<i></i></div>
+    <div>Runā vismaz trīs valodās<i></i></div>
+    <div>Dzer kafiju bez cukura<i></i></div>
+    <div>Ir dejojusi līdz rīta gaismai<i></i></div>
+    <div>Zina līgavas mīļāko dziesmu<i></i></div>
+  </div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="num">4. spēle</div>
+  <h2>Foto medības</h2>
+  <p class="lead">Sadalieties komandās vai spēlējiet visas kopā. Katram uzdevumam — viena fotogrāfija. Uzvar komanda ar lielāko punktu skaitu.</p>
+  <table class="pts">
+    <tr><td><span class="box"></span></td><td>Visa kompānija vienā selfijā</td><td>5 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Sirds no rokām</td><td>5 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Līgava ar ziediem</td><td>5 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Visas vienlaikus palecas gaisā</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Kaut kas vecs, kaut kas jauns un kaut kas zils vienā kadrā</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Līgava „tur plaukstā” ēku vai pieminekli</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Kopbilde, kurā neviena nesmejas (pamēģiniet!)</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Foto ar suni (saimnieks jāpierunā)</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Garāmgājējs novēl līgavai laimi</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Video: 10 sekunžu tosts līgavai</td><td>10 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Atkārtojiet kādu senu kopbildi — tās pašas pozas</td><td>15 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Līgava ar cilvēku, kuru sauc tāpat kā līgavaini</td><td>20 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Pāris, kas kopā ir vairāk nekā 20 gadus, — un viņu padoms līgavai</td><td>20 p.</td></tr>
+  </table>
+  <div class="sum">Kopā: <span></span></div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="num">5. spēle</div>
+  <h2>Kas ir tavā somiņā?</h2>
+  <p class="lead">Ieskaties savā somiņā un atzīmē visu, ko atrodi. Saskaiti punktus — uzvar tā, kurai somiņā ir visa dzīve.</p>
+  <div class="who"><span>Vārds:</span></div>
+  <table class="pts">
+    <tr><td><span class="box"></span></td><td>Lūpu krāsa vai balzams</td><td>1 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Veikala klienta karte</td><td>1 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Matu gumija</td><td>2 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Roku krēms</td><td>2 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Monētas</td><td>2 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Pildspalva</td><td>3 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Konfekte vai košļājamā gumija</td><td>3 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Saulesbrilles</td><td>3 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Telefona lādētājs</td><td>4 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Plāksteris</td><td>5 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Čeks, kas vecāks par mēnesi</td><td>5 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Lietussargs</td><td>6 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Grāmata</td><td>8 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Izdrukāta fotogrāfija</td><td>8 p.</td></tr>
+    <tr><td><span class="box"></span></td><td>Lieta, par kuru pati nezini, kāpēc tā tur ir</td><td>10 p.</td></tr>
+  </table>
+  <div class="sum">Kopā: <span></span></div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="num">6. spēle</div>
+  <h2>Viņš teica…</h2>
+  <p class="lead">Rīkotāja pirms ballītes uzdod šos jautājumus līgavainim un pieraksta atbildes. Ballītē līgava min, ko viņš atbildēja. Sakrīt — aplausi; nesakrīt — līgava nodzied vienu dziesmas rindiņu.</p>
+  <table class="said">
+    <tr><th>Jautājums līgavainim</th><th>Viņa atbilde</th><th>Līgavas minējums</th></tr>
+    <tr><td><span class="n">1</span>Kāds bija tavs pirmais iespaids par viņu?</td><td></td><td></td></tr>
+    <tr><td><span class="n">2</span>Kur bija jūsu pirmais randiņš?</td><td></td><td></td></tr>
+    <tr><td><span class="n">3</span>Kura ir jūsu abu dziesma?</td><td></td><td></td></tr>
+    <tr><td><span class="n">4</span>Ko viņa kafejnīcā pasūta visbiežāk?</td><td></td><td></td></tr>
+    <tr><td><span class="n">5</span>Ar ko viņa tevi sasmīdina?</td><td></td><td></td></tr>
+    <tr><td><span class="n">6</span>Kas viņu sadusmo visātrāk?</td><td></td><td></td></tr>
+    <tr><td><span class="n">7</span>Kurš viņas ieradums tev ir vismīļākais?</td><td></td><td></td></tr>
+    <tr><td><span class="n">8</span>Kura ir viņas skaistākā īpašība?</td><td></td><td></td></tr>
+    <tr><td><span class="n">9</span>Kur jūs būsiet pēc desmit gadiem?</td><td></td><td></td></tr>
+    <tr><td><span class="n">10</span>„Es sapratu, ka viņa ir īstā, kad…”</td><td></td><td></td></tr>
+  </table>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <div class="num">7. spēle · Padomi līgavai · sagriez kartītes</div>
+  <div class="cards">
+    <div class="card"><h3>Mans padoms laimīgai laulībai</h3><p>Nopietns vai ar smaidu — kā vēlies</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+    <div class="card"><h3>Ideja jūsu randiņam</h3><p>Kur aiziet, ko pamēģināt, ko pagatavot</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+    <div class="card"><h3>Nekad neaizmirsti, ka…</h3><p>Viens teikums, ko paturēt prātā</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+    <div class="card"><h3>Es jums abiem novēlu</h3><p>No sirds</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+  </div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="num">8. spēle · Laika kapsula · sagriez kartītes</div>
+  <div class="cards two">
+    <div class="card"><h3>Atver pirmajā kāzu gadadienā</h3><p>Mīļā līgava! Kad tu šo lasīsi, būs pagājis gads. Es paredzu, ka…</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+    <div class="card"><h3>Mana mīļākā atmiņa ar tevi</h3><p>Brīdis, ko gribu, lai tu atceries arī pēc daudziem gadiem</p><div class="lines"></div><div class="from">No:<i></i></div></div>
+  </div>
+  <div class="foot"><img src="logo.png" alt="MarMar Candles"><span>marmarcandles.com</span></div>
+</section>
+</body></html>
