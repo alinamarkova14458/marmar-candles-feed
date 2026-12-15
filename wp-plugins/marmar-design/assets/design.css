@@ -468,3 +468,7 @@ body.mmd-has-sticky .mmd-added { bottom: 84px; }
 /* 1.15.7 (12.12.2026): mazāka atstarpe starp īso aprakstu un «Pieejams uzreiz» / pirkšanas bloku (Alina). */
 .single-product .woocommerce-product-details__short-description { margin-bottom: 14px !important; }
 .single-product .woocommerce-product-details__short-description > :last-child { margin-bottom: 0 !important; }
+
+/* 1.15.9 (15.12): kājenes apakšējā rinda — sociālie tīkli virs autortiesībām, centrā, ar atstarpi. */
+.ct-footer [data-row*="bottom"] [data-column]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.ct-footer [data-row*="bottom"] .ct-footer-copyright{text-align:center}
