@@ -10,7 +10,6 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
-| сб 19.12 18:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/2026-12-19-pieejams-uzreiz-jg-01.jpg" width="90"> | фото | Gatavas sveces Jaunajam gadam — izsūtu 1–2 dienās 🥂 Manā veikalā ir sadaļa «Pieejams uzreiz» — sveces, kas ja… | ⏳ запланирован |
 | вс 20.12 12:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-4.jpg" width="90"> | сторис |  | ⏳ запланирован |
 | пн 21.12 18:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/2026-12-21-pedejais-steidzamais-01.jpg" width="90"> | фото | Steidzams sveču pasūtījums uz Jauno gadu — līdz 22.12 ✨ Steidzamu pasūtījumu (+5 €) pieņemu līdz 22.12. Izgat… | ⏳ запланирован |
 | вт 22.12 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-jg-2212-story.jpg" width="90"> | сторис |  | ⏳ запланирован |
@@ -43,6 +42,7 @@ _Страница обновляется сама при каждом запус
 
 | Когда (Рига) | Фото | Тип | Подпись | Статус |
 |---|---|---|---|---|
+| сб 19.12 18:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/2026-12-19-pieejams-uzreiz-jg-01.jpg" width="90"> | фото | Gatavas sveces Jaunajam gadam — izsūtu 1–2 dienās 🥂 Manā veikalā ir sadaļa «Pieejams uzreiz» — sveces, kas ja… | ✅ [опубликован](https://www.instagram.com/p/DhIwsZ0PMnK/) |
 | пт 18.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/trial-06-pedeja-diena-jg.mp4" width="90"> | рилс | Šodien pēdējā diena parastajiem pasūtījumiem uz Jauno gadu ✨ Ziemassvētku bumbas es leju, apgleznoju un iepak… | ✅ [опубликован](https://www.instagram.com/reel/DhGPVovP84v/) |
 | пт 18.12 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-jg-1812-story.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4054709049987284819) |
 | чт 17.12 19:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/trial-04-sniegs-pakoju.mp4" width="90"> | рилс | Sniegs aiz loga, un es pakoju pēdējo Ziemassvētku partiju ❄️ Katrai bumbai — kastīte, sarkana lentīte un mana… | ✅ [опубликован](https://www.instagram.com/reel/DhDqnpWx47l/) |
@@ -72,4 +72,3 @@ _Страница обновляется сама при каждом запус
 | вс 29.11 12:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-atg-2.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4041013807299765906) |
 | чт 26.11 09:30 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-vac-story.jpg" width="90"> | сторис |  | ✅ [опубликован](https://www.instagram.com/stories/marmar.candles/4038763984371281469) |
 | ср 25.11 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-vac-post.jpg" width="90"> | фото | Atvaļinājumā no 26.11 līdz 3.12 🕯 Arī svecīšu meistarei reizēm vajag atpūsties 😊 Pasūtījumus mājaslapā pieņem… | ✅ [опубликован](https://www.instagram.com/p/DgLWMzgl_To/) |
-| вт 24.11 18:00 | <img src="https://raw.githubusercontent.com/alinamarkova14458/marmar-candles-feed/master/social/instagram/media/mm-bumbas-reel.mp4" width="90"> | рилс | Šī nav eglīšu bumba. Tā ir svece 🕯️ Katru leju pati un rotāju ar zelta foliju — 4 krāsas, ⌀ 6 cm, 9 €. Nāk ka… | ✅ [опубликован](https://www.instagram.com/reel/DgIVZH3jfCp/) |
