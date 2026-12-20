@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar QA labojumi
  * Description:       Testēšanā atrasto kļūdu labojumi: latviski teksti meklēšanā, 404 lapā un kases kļūdu paziņojumos; video galerijas faili tikai produktiem ar video; 301 no demo lapas «About Us»; grozs, kase un konts netiek iekļauti sitemap.
- * Version:           1.9.42
+ * Version:           1.9.43
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  */
@@ -27,6 +27,9 @@ final class MarMar_QA_Fixes {
 	);
 
 	const REDIRECTS = array(
+		'davanas-kazu-viesiem' => '/lv/davanas-kazu-viesiem-personalizetas-sveces/', // 20.12 kāzu raksti apvienoti (Alina «да»)
+		'kazu-davanas-viesiem-ko-izveleties-2026-gada' => '/lv/davanas-kazu-viesiem-personalizetas-sveces/', // 20.12 apvienots
+		'kazu-sveces-viesiem-ka-izveleties-elegantu-un-personalizetu-davanu' => '/lv/davanas-kazu-viesiem-personalizetas-sveces/', // 20.12 apvienots
 		'product/ziemassvetku-svecu-davanu-komplekts' => '/lv/product-category/ziemassvetku-sveces/', // 12.12 «Mājiņa» komplekts izņemts (Alina)
 		// 'product/piparkuku-cilvecina-formas-svece' — 24.11 atgriezta pārdošanā (Alina)
 		'product/ziemassvetku-svece-ziemelbrieza-forma' => '/lv/product-category/ziemassvetku-sveces/', // 19.11 figūriņas izņemtas
