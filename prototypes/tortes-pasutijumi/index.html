@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tortes pasūtījumu lapa – makets</title>
+<meta name="claude:search" content="Klikšķināms makets pasūtījumu servisam mājas konditoriem. Klients izvēlas datumu, porcijas un garšu, redz aptuveno cenu un priekšapmaksas rekvizītus; konditors redz pasūtījumu sarakstu, kalendāru ar dienas limitu un iestatījumus. Mobilā lietotne pārlūkā ar piemēra datiem, prototips, order page for home bakers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one phone-width column; sticky role switch on top; cards on a cool berry-tinted ground */
+:root{
+  --bg:#f3f1f5; --surface:#ffffff; --ink:#261f2e; --muted:#6b6375; --line:#e2dde8;
+  --accent:#b8245a; --accent-ink:#ffffff; --accent-soft:#fbe7ee;
+  --ok:#1f7a4d; --ok-soft:#e3f4ea; --warn:#9a5b00; --warn-soft:#fdf0d8; --info:#2b55b8; --info-soft:#e5ecfb; --off:#8a8492; --off-soft:#ebe8ef;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17131c; --surface:#221c29; --ink:#f1edf5; --muted:#a79fb2; --line:#352d3f;
+    --accent:#ee6a98; --accent-ink:#22101a; --accent-soft:#3a1c2a;
+    --ok:#6fd3a0; --ok-soft:#173326; --warn:#f0bd62; --warn-soft:#3a2c12; --info:#8fb0f5; --info-soft:#1b2745; --off:#9a93a4; --off-soft:#2c2634;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17131c; --surface:#221c29; --ink:#f1edf5; --muted:#a79fb2; --line:#352d3f;
+  --accent:#ee6a98; --accent-ink:#22101a; --accent-soft:#3a1c2a;
+  --ok:#6fd3a0; --ok-soft:#173326; --warn:#f0bd62; --warn-soft:#3a2c12; --info:#8fb0f5; --info-soft:#1b2745; --off:#9a93a4; --off-soft:#2c2634;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:26px} h2{font-size:19px} h3{font-size:16px}
+p{margin:0}
+.app{max-width:460px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:16px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;display:flex;flex-direction:column;gap:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--off-soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:9px 8px;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.profile{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-size:22px;flex:none}
+.muted{color:var(--muted)} .small{font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{aspect-ratio:1;border-radius:10px;display:grid;place-items:end start;padding:6px;font-size:11px;font-weight:600;color:#fff}
+.t1{background:linear-gradient(160deg,#e7a3bd,#b8245a)} .t2{background:linear-gradient(160deg,#c9b38a,#7a5a2e)}
+.t3{background:linear-gradient(160deg,#a9c7e8,#3f66a8)} .t4{background:linear-gradient(160deg,#b9d8b4,#3f7a4a)}
+.step{display:flex;align-items:center;gap:8px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.cal-head{display:flex;justify-content:space-between;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:12px;color:var(--muted);text-align:center;padding:2px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
+.day small{font-size:10px;font-weight:500;color:var(--muted)}
+.day[disabled]{background:var(--off-soft);color:var(--off);cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.day.closed{background:var(--off-soft);color:var(--off)}
+.day.full{background:var(--warn-soft);border-color:transparent}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px}
+input[type=text],input[type=tel],input[type=number],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px;width:100%}
+input[type=file]{font-size:14px}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:20px;cursor:pointer}
+.stepper output{min-width:52px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.price{display:flex;justify-content:space-between;align-items:baseline;background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.price b{font-family:var(--display);font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink);width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:10px 12px;width:auto;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--accent);font-size:14px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-new{background:var(--info-soft);color:var(--info)} .p-deposit{background:var(--warn-soft);color:var(--warn)}
+.p-confirmed{background:var(--ok-soft);color:var(--ok)} .p-done{background:var(--off-soft);color:var(--off)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;font-weight:600;cursor:pointer;color:var(--muted)}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}
+.stat b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.order{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.order .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.order.open{border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:8px}
+.grp{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.banner{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.card,.order{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="seg" role="group" aria-label="Skats">
+      <button id="v-client" aria-pressed="true">Klienta skats</button>
+      <button id="v-baker" aria-pressed="false">Konditora skats</button>
+    </div>
+    <p class="note">Makets ar piemēra datiem. Nekas netiek nosūtīts.</p>
+  </div>
+  <main id="root" class="app" style="padding:0"></main>
+</div>
+<script>
+const MONTH='Janvāris 2027', YM='2027-01', DAYS=31, OFFSET=4; // 1.01.2027 ir piektdiena
+const WD=['P','O','T','C','Pk','S','Sv'];
+const ST={new:'Jauns',deposit:'Gaida priekšapmaksu',confirmed:'Apstiprināts',done:'Izsniegts'};
+const def={
+  view:'client', tab:'orders', done:null, open:null, err:'',
+  sel:{day:null,portions:12,flavor:0,text:'',name:'',phone:'',photo:''},
+  set:{price:4.5,limit:3,deposit:30,flavors:['Šokolāde un ķirsis','Vaniļa un avenes','Medus kūka','Burkānu torte','Citrons un magones']},
+  closed:[17,18],
+  nextNo:1042,
+  orders:[
+    {no:1041,day:12,name:'Ilze K.',phone:'+371 20 000 001',portions:16,flavor:'Šokolāde un ķirsis',text:'Daudz laimes, Emīl!',photo:'emils-torte.jpg',status:'new'},
+    {no:1040,day:9,name:'Marta B.',phone:'+371 20 000 002',portions:10,flavor:'Vaniļa un avenes',text:'',photo:'',status:'deposit'},
+    {no:1039,day:9,name:'Jānis O.',phone:'+371 20 000 003',portions:20,flavor:'Medus kūka',text:'Vecmāmiņai 70',photo:'',status:'confirmed'},
+    {no:1038,day:9,name:'Elīna S.',phone:'+371 20 000 004',portions:8,flavor:'Citrons un magones',text:'',photo:'bento.jpg',status:'confirmed'},
+    {no:1037,day:16,name:'Kristīne L.',phone:'+371 20 000 005',portions:24,flavor:'Šokolāde un ķirsis',text:'Sofijai 1 gadiņš',photo:'',status:'confirmed'},
+    {no:1036,day:5,name:'Agnese V.',phone:'+371 20 000 006',portions:12,flavor:'Burkānu torte',text:'',photo:'',status:'done'}
+  ]
+};
+let S=JSON.parse(JSON.stringify(def));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const dstr=d=>String(d).padStart(2,'0')+'.01.2027';
+const count=d=>S.orders.filter(o=>o.day===d).length;
+const total=p=>p*S.set.price;
+const pill=s=>`<span class="pill p-${s}">${ST[s]}</span>`;
+
+function calendar(baker){
+  let h=`<div class="cal">`+WD.map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(OFFSET);
+  for(let d=1;d<=DAYS;d++){
+    const c=count(d), closed=S.closed.includes(d), full=c>=S.set.limit;
+    if(baker){
+      h+=`<button class="day ${closed?'closed':full?'full':''}" data-bday="${d}" aria-label="${d}. janvāris, ${closed?'slēgts':c+' no '+S.set.limit}">${d}<small>${closed?'slēgts':c+'/'+S.set.limit}</small></button>`;
+    }else{
+      const off=closed||full;
+      h+=`<button class="day ${S.sel.day===d?'sel':''}" data-day="${d}" ${off?'disabled aria-label="'+d+'. janvāris, aizņemts"':'aria-label="'+d+'. janvāris, brīvs"'}>${d}</button>`;
+    }
+  }
+  return h+'</div>';
+}
+
+function clientView(){
+  if(S.done){
+    const o=S.orders.find(x=>x.no===S.done), t=total(o.portions), dep=t*S.set.deposit/100;
+    return `<section class="card">
+      <div class="banner">Pieteikums nosūtīts. Liene to apstiprinās 24 stundu laikā.</div>
+      <h2>Pasūtījums #${o.no}</h2>
+      <dl class="kv"><dt>Datums</dt><dd>${dstr(o.day)}</dd><dt>Torte</dt><dd>${esc(o.flavor)}, ${o.portions} porcijas</dd><dt>Aptuvenā cena</dt><dd>${eur(t)}</dd></dl>
+    </section>
+    <section class="card">
+      <h2>Priekšapmaksa ${S.set.deposit} %: ${eur(dep)}</h2>
+      <p class="small muted">Datums tiek rezervēts pēc priekšapmaksas saņemšanas. Atlikusī summa jāmaksā, saņemot torti.</p>
+      <dl class="kv"><dt>Saņēmējs</dt><dd>Liene Paraugs</dd><dt>Konts</dt><dd>LV00 BANK 0000 0000 0000 0 (paraugs)</dd><dt>Mērķis</dt><dd id="purpose">Pasūtījums #${o.no}</dd></dl>
+      <button class="btn ghost" id="copy">Kopēt maksājuma mērķi</button>
+      <button class="btn" id="again">Veikt vēl vienu pasūtījumu</button>
+    </section>`;
+  }
+  const s=S.sel;
+  return `<section class="card">
+    <div class="profile"><div class="avatar" aria-hidden="true">L</div><div><h1>Lienes tortes</h1><p class="muted small">Mājas konditore · Rīga, Āgenskalns</p></div></div>
+    <p class="small">Cepu svētku tortes un bento tortes pēc pasūtījuma. Pasūtījumus pieņemu vismaz 5 dienas iepriekš.</p>
+    <div class="gallery" aria-label="Darbu piemēri"><div class="tile t1">Avenes</div><div class="tile t2">Medus</div><div class="tile t3">Bento</div><div class="tile t4">Kāzu</div></div>
+  </section>
+  <section class="card">
+    <div class="step"><span class="num">1</span><h2>Izvēlieties datumu</h2></div>
+    <div class="cal-head"><h3>${MONTH}</h3><span class="small muted">${s.day?'Izvēlēts: '+dstr(s.day):'Datums nav izvēlēts'}</span></div>
+    ${calendar(false)}
+    <div class="legend"><span><i class="dot" style="background:var(--surface)"></i>brīvs</span><span><i class="dot" style="background:var(--off-soft)"></i>aizņemts</span><span><i class="dot" style="background:var(--accent)"></i>izvēlēts</span></div>
+  </section>
+  <section class="card">
+    <div class="step"><span class="num">2</span><h2>Jūsu torte</h2></div>
+    <div><label for="portions-out">Porciju skaits</label>
+      <div class="stepper"><button id="minus" aria-label="Mazāk porciju">−</button><output id="portions-out">${s.portions}</output><button id="plus" aria-label="Vairāk porciju">+</button><span class="small muted">1 porcija ≈ 120 g</span></div></div>
+    <label for="flavor">Garša<select id="flavor">${S.set.flavors.map((f,i)=>`<option value="${i}" ${i===s.flavor?'selected':''}>${esc(f)}</option>`).join('')}</select></label>
+    <label for="cake-text">Uzraksts uz tortes (nav obligāts)<input type="text" id="cake-text" maxlength="40" value="${esc(s.text)}" placeholder="Piemēram: Daudz laimes, Emīl!"></label>
+    <label for="photo">Dizaina piemēra foto (nav obligāts)<input type="file" id="photo" accept="image/*"></label>
+    ${s.photo?`<p class="small muted">Pievienots: ${esc(s.photo)}</p>`:''}
+    <div class="price"><span>Aptuvenā cena<br><span class="small muted">${eur(S.set.price)} par porciju</span></span><b id="price">${eur(total(s.portions))}</b></div>
+  </section>
+  <section class="card">
+    <div class="step"><span class="num">3</span><h2>Kontakti</h2></div>
+    <label for="cname">Vārds<input type="text" id="cname" autocomplete="off" value="${esc(s.name)}"></label>
+    <label for="cphone">Tālrunis<input type="tel" id="cphone" autocomplete="off" value="${esc(s.phone)}" placeholder="+371"></label>
+    ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+    <button class="btn" id="send">Nosūtīt pieteikumu</button>
+    <p class="small muted">Pēc nosūtīšanas redzēsiet priekšapmaksas summu un rekvizītus.</p>
+  </section>`;
+}
+
+function orderCard(o){
+  const open=S.open===o.no, t=total(o.portions);
+  const next={new:['deposit','Pieņemt un lūgt priekšapmaksu'],deposit:['confirmed','Priekšapmaksa saņemta'],confirmed:['done','Torte izsniegta']}[o.status];
+  return `<div class="order ${open?'open':''}" data-order="${o.no}" role="button" tabindex="0" aria-expanded="${open}">
+    <div class="row"><b>${dstr(o.day)} · ${esc(o.name)}</b>${pill(o.status)}</div>
+    <div class="row small muted"><span>#${o.no} · ${esc(o.flavor)} · ${o.portions} porc.</span><span>${eur(t)}</span></div>
+    ${open?`<dl class="kv small"><dt>Tālrunis</dt><dd>${esc(o.phone)}</dd><dt>Uzraksts</dt><dd>${o.text?esc(o.text):'nav'}</dd><dt>Foto</dt><dd>${o.photo?esc(o.photo):'nav'}</dd><dt>Priekšapmaksa</dt><dd>${eur(t*S.set.deposit/100)} ${o.status==='new'||o.status==='deposit'?'(nav saņemta)':'(saņemta)'}</dd></dl>
+    <div class="actions">${next?`<button class="btn sm" data-next="${o.no}" data-to="${next[0]}">${next[1]}</button>`:''}<button class="btn sm ghost" data-msg="${o.no}">Rakstīt klientam</button></div>`:''}
+  </div>`;
+}
+
+function bakerView(){
+  const tabs=`<div class="tabs" role="group" aria-label="Sadaļa">${[['orders','Pasūtījumi'],['cal','Kalendārs'],['set','Iestatījumi']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(S.tab==='orders'){
+    const n=s=>S.orders.filter(o=>o.status===s).length;
+    const grp=(s,title)=>{const a=S.orders.filter(o=>o.status===s).sort((x,y)=>x.day-y.day);return a.length?`<div class="grp">${title} (${a.length})</div>`+a.map(orderCard).join(''):''};
+    body=`<div class="stats"><div class="stat"><b>${n('new')}</b><span>jauni pieteikumi</span></div><div class="stat"><b>${n('deposit')}</b><span>gaida priekšapmaksu</span></div><div class="stat"><b>${n('confirmed')}</b><span>jāizcep</span></div></div>
+    ${S.msg?`<div class="banner">${esc(S.msg)}</div>`:''}
+    <div class="list">${grp('new','Jauni')}${grp('deposit','Gaida priekšapmaksu')}${grp('confirmed','Apstiprināti')}${grp('done','Izsniegti')}</div>`;
+  }else if(S.tab==='cal'){
+    body=`<section class="card"><div class="cal-head"><h2>${MONTH}</h2><span class="small muted">limits: ${S.set.limit} tortes dienā</span></div>${calendar(true)}
+    <div class="legend"><span><i class="dot" style="background:var(--warn-soft)"></i>pilna diena</span><span><i class="dot" style="background:var(--off-soft)"></i>slēgts</span></div>
+    <p class="small muted">Pieskarieties dienai, lai to slēgtu vai atvērtu pasūtījumiem. Klients slēgtās un pilnās dienas izvēlēties nevar.</p></section>`;
+  }else{
+    body=`<section class="card"><h2>Cenas un limiti</h2>
+      <label for="set-price">Cena par porciju, €<input type="number" id="set-price" min="1" max="30" step="0.5" value="${S.set.price}"></label>
+      <label for="set-limit">Tortes dienā, ne vairāk kā<input type="number" id="set-limit" min="1" max="10" step="1" value="${S.set.limit}"></label>
+      <label for="set-deposit">Priekšapmaksa, %<input type="number" id="set-deposit" min="0" max="100" step="5" value="${S.set.deposit}"></label>
+      <p class="small muted">Izmaiņas uzreiz redzamas klienta skatā.</p></section>
+    <section class="card"><h2>Garšas</h2><ul class="small" style="margin:0;padding-left:18px">${S.set.flavors.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <label for="new-flavor">Pievienot garšu<input type="text" id="new-flavor" maxlength="40" placeholder="Piemēram: Pistācijas un zemenes"></label>
+      <button class="btn ghost" id="add-flavor">Pievienot</button></section>
+    <section class="card"><h2>Atgādinājumi</h2><p class="small">Konditorei: «Rīt 3 tortes» iepriekšējā vakarā.</p><p class="small">Klientam: «Torte gatava sestdien 12:00» dienu pirms saņemšanas.</p></section>`;
+  }
+  return `<section class="card"><div class="profile"><div class="avatar" aria-hidden="true">L</div><div><h1>Sveika, Liene!</h1><p class="muted small">Jūsu lapa: tortes.lv/liene (piemērs)</p></div></div></section>${tabs}${body}`;
+}
+
+function render(){
+  $('v-client').setAttribute('aria-pressed',S.view==='client');
+  $('v-baker').setAttribute('aria-pressed',S.view==='baker');
+  $('root').innerHTML=S.view==='client'?clientView():bakerView();
+}
+function keep(){const g=id=>$(id)&&$(id).value; if($('cake-text')){S.sel.text=g('cake-text');S.sel.name=g('cname');S.sel.phone=g('cphone');S.sel.flavor=+g('flavor')}}
+
+$('v-client').onclick=()=>{keep();S.view='client';render()};
+$('v-baker').onclick=()=>{keep();S.view='baker';S.msg='';render()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-order]'); if(!t) return;
+  if(t.dataset.day){keep();S.sel.day=+t.dataset.day;S.err='';render();return}
+  if(t.id==='plus'||t.id==='minus'){S.sel.portions=Math.min(60,Math.max(6,S.sel.portions+(t.id==='plus'?2:-2)));$('portions-out').textContent=S.sel.portions;$('price').textContent=eur(total(S.sel.portions));return}
+  if(t.id==='send'){keep();const s=S.sel;
+    S.err=!s.day?'Izvēlieties datumu kalendārā.':!s.name.trim()?'Ierakstiet savu vārdu.':s.phone.replace(/\D/g,'').length<8?'Ierakstiet tālruņa numuru, vismaz 8 cipari.':'';
+    if(!S.err){const no=S.nextNo++;S.orders.unshift({no,day:s.day,name:s.name.trim(),phone:s.phone.trim(),portions:s.portions,flavor:S.set.flavors[s.flavor],text:s.text.trim(),photo:s.photo,status:'new'});S.done=no;S.sel={...def.sel};window.scrollTo(0,0)}
+    render();return}
+  if(t.id==='again'){S.done=null;render();return}
+  if(t.id==='copy'){const txt=$('purpose').textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>t.textContent='Nokopēts',()=>t.textContent='Nokopējiet tekstu ar roku');return}
+  if(t.dataset.tab){S.tab=t.dataset.tab;S.msg='';render();return}
+  if(t.dataset.next){const o=S.orders.find(x=>x.no===+t.dataset.next);o.status=t.dataset.to;S.msg=`Pasūtījums #${o.no}: ${ST[o.status].toLowerCase()}.`;render();return}
+  if(t.dataset.msg){S.msg='Maketā ziņa netiek sūtīta. Īstajā servisā atvērsies WhatsApp ar gatavu tekstu.';render();return}
+  if(t.dataset.bday){const d=+t.dataset.bday,i=S.closed.indexOf(d);if(i>=0)S.closed.splice(i,1);else if(count(d)===0)S.closed.push(d);render();return}
+  if(t.id==='add-flavor'){const v=$('new-flavor').value.trim();if(v){S.set.flavors.push(v);render()}return}
+  if(t.dataset.order){const no=+t.dataset.order;S.open=S.open===no?null:no;render()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.order){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='photo'){S.sel.photo=t.files[0]?t.files[0].name:'';keep();render()}
+  if(t.id==='set-price'){S.set.price=Math.min(30,Math.max(1,+t.value||4.5))}
+  if(t.id==='set-limit'){S.set.limit=Math.min(10,Math.max(1,Math.round(+t.value)||3))}
+  if(t.id==='set-deposit'){S.set.deposit=Math.min(100,Math.max(0,Math.round(+t.value)||0))}
+});
+document.addEventListener('input',keep);
+function start(d){if(d&&d.orders)S=d;render()}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
