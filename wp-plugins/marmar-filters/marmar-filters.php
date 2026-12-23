@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Filters
  * Description:       Фильтры на страницах магазина и категорий: подкатегория, цена, «Pieejams uzreiz», дизайн, цвет. Колонка слева на компьютере, кнопка «Filtri» на телефоне. Страницы с фильтрами закрыты от индексации.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  * WC requires at least: 8.0
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class MarMar_Filters {
 
-	const VERSION   = '1.0.2';
+	const VERSION   = '1.0.3';
 	const READY_CAT = 'sveces-pieejamas-uzreiz';
 
 	/** Атрибуты-фильтры: slug без pa_ => заголовок. */
@@ -38,6 +38,7 @@ final class MarMar_Filters {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'rank_math/frontend/robots', array( __CLASS__, 'robots' ) );
 		add_filter( 'wp_robots', array( __CLASS__, 'wp_robots' ) );
+		add_filter( 'robots_txt', array( __CLASS__, 'robots_txt' ), 9999 );
 	}
 
 	private static function is_listing() {
@@ -101,6 +102,15 @@ final class MarMar_Filters {
 			$robots['follow']  = true;
 		}
 		return $robots;
+	}
+
+	/** robots.txt: боты не должны перебирать комбинации фильтров (причина 503 22–23.12.2026). */
+	public static function robots_txt( $txt ) {
+		$out = "\n# MarMar Filters\nUser-agent: *\nUser-agent: meta-externalagent\n";
+		foreach ( array( 'filter_', 'query_type_', 'min_price=', 'max_price=', 'mm_ready=' ) as $k ) {
+			$out .= 'Disallow: /*?*' . $k . "\n";
+		}
+		return rtrim( (string) $txt ) . "\n" . $out;
 	}
 
 	/* ---------------- Вывод ---------------- */

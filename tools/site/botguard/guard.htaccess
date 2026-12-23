@@ -1,0 +1,12 @@
+# BEGIN MarMar Bot Guard
+# 23.12.2026: боты перебирали фильтры каталога и вызывали 503. Адрес с фильтром без метки mm_f
+# (её ставит marmar-filters/assets/filters.js) уходит на ту же страницу без фильтров, из кэша.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/(wp-admin|wp-json|wp-login\.php|wp-cron\.php)
+RewriteCond %{QUERY_STRING} (^|&)(filter_|query_type_|min_price=|max_price=|mm_ready=) [NC]
+RewriteCond %{HTTP_COOKIE} !(^|;)\s*mm_f=1
+RewriteRule ^ %{REQUEST_URI}? [R=302,L]
+</IfModule>
+# END MarMar Bot Guard

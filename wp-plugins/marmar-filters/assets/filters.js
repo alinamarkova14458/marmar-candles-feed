@@ -1,3 +1,13 @@
+/* Метка для защиты от ботов (.htaccess, блок «MarMar Bot Guard»): ставится при первом действии человека.
+ * Без неё адреса с фильтрами перенаправляются на обычную категорию из кэша. Личных данных нет. */
+(function () {
+	'use strict';
+	function mark() { document.cookie = 'mm_f=1; path=/; max-age=2592000; SameSite=Lax; Secure'; }
+	['pointerdown', 'mousedown', 'touchstart', 'keydown', 'contextmenu', 'click'].forEach(function (e) {
+		document.addEventListener(e, mark, { capture: true, passive: true });
+	});
+})();
+
 /* MarMar Filters — выезжающая панель на телефоне.
  * При открытии панель переносится в <body>: иначе липкая шапка темы и админ-панель
  * перекрывают её верх (у родительских блоков свой контекст наложения). */
