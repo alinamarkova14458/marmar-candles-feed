@@ -20,11 +20,16 @@ N=$ROOT/.htaccess.mmnew; cp -p "$ROOT/.htaccess" "$N"
 { cat "$SRC/guard.htaccess"; echo; sed '/^# BEGIN MarMar Bot Guard/,/^# END MarMar Bot Guard/d' "$ROOT/.htaccess" | sed '/./,$!d'; } > "$N"
 [ -s "$N" ] && grep -q '# END MarMar Bot Guard' "$N" && mv "$N" "$ROOT/.htaccess" || { echo "ABORT: htaccess not written"; exit 5; }
 sleep 2
-a=$(static); T="$URL/lv/shop-2/?min_price=3&max_price=5"
-g=$(curl -sk -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$T")
-echo "static after: $a | filter without mark: $g"
-if [ "$a" != 200 ] || [ "$g" != "302 $URL/lv/shop-2/" ]; then
+# Откат только при настоящей поломке: статика не 200 или перенаправление не туда. Таймаут (000/503) на
+# перегруженном сервере поломкой не считается: 23.12 из-за него рабочее правило было снято зря.
+T="$URL/lv/shop-2/?min_price=3&max_price=5"
+for i in 1 2 3 4 5; do
+  a=$(static); g=$(curl -sk -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$T"); echo "try $i: static $a | filter without mark: $g"
+  bad=0; [ "$a" = 200 ] || bad=1
+  case "$g" in "302 $URL/lv/shop-2/") break;; 30*) bad=1;; esac
+  [ $bad = 1 ] && break; sleep 8
+done
+if [ $bad = 1 ]; then
   cp -p "$BK/htaccess.last" "$ROOT/.htaccess"; echo "ROLLED BACK .htaccess; static now: $(static)"; exit 6
 fi
-echo "filter with mark: $(curl -sk -o /dev/null -m 30 -b mm_f=1 -w '%{http_code} %{redirect_url}' "$T") (503/000 possible until load drops, 302 is wrong)"
-echo "INSTALLED"
+case "$g" in 302*) echo "INSTALLED";; *) echo "INSTALLED, 302 not confirmed from the server: check from outside";; esac
