@@ -1,7 +1,7 @@
 // Кладёт файлы botguard на сервер (~/mm-botguard), запускает команду в фоне и ждёт итог в логе.
 const ssh = require('../ssh'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '../../..'), sleep = s => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, s * 1000);
-const files = ['install.sh', 'cron.sh', 'rollback.sh', 'guard.htaccess'].map(f => path.join(__dirname, f))
+const files = ['install.sh', 'cron.sh', 'rollback.sh', 'opcache-on.sh', 'opcache-off.sh', 'guard.htaccess'].map(f => path.join(__dirname, f))
   .concat(['marmar-filters.php', 'assets/filters.js'].map(f => path.join(root, 'wp-plugins/marmar-filters', f)));
 module.exports = function (name, cmd, okMark) {
   const log = `~/mm-botguard/${name}.log`, id = Date.now(), end = `EXIT-${id}`;
