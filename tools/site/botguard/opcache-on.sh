@@ -6,7 +6,10 @@ ROOT=$1; V=8.4; ALT=${ALT:-/opt/alt/php84}; BIN=$ALT/usr/bin/lsphp; SEL=${SEL:-/
 BK=$HOME/marmar-backup-opcache; INI=$ROOT/php.ini; mkdir -p "$BK"
 list() { timeout 60 $SEL --list-user-extensions --version=$V --user=$ME 2>&1 | sort; }
 has() { timeout 60 $BIN -i 2>/dev/null | sed 's/<[^>]*>/ /g' | grep -qE 'opcache\.enable +(=> +)?On'; }
-undo() { cp -p "$BK/php.ini.last" "$INI"; [ "$WAS" = 1 ] || timeout 60 $SEL --disable-user-extensions=opcache --version=$V --user=$ME; touch "$HOME/.lsphp_restart.txt"; echo "ROLLED BACK: $1"; exit 6; }
+undo() { cp -p "$BK/php.ini.last" "$INI"; [ "$WAS" = 1 ] || timeout 60 $SEL --disable-user-extensions=opcache --version=$V --user=$ME
+  list > "$BK/ext.undo"; cmp -s "$BK/ext.before" "$BK/ext.undo" || timeout 60 $SEL --replace-user-extensions=$(paste -sd, "$BK/ext.before") --version=$V --user=$ME
+  list > "$BK/ext.undo"; cmp -s "$BK/ext.before" "$BK/ext.undo" && echo "extension list restored" || echo "WARNING: extension list differs, see $BK"
+  touch "$HOME/.lsphp_restart.txt"; echo "ROLLED BACK: $1"; exit 6; }
 [ -x "$BIN" ] && [ -x "$SEL" ] && [ -f "$INI" ] || { echo "ABORT: lsphp, selectorctl or php.ini not found"; exit 2; }
 SO=$(find $ALT/usr/lib64/php -name opcache.so 2>/dev/null | head -1); [ -n "$SO" ] || { echo "ABORT: opcache.so not found"; exit 2; }
 list > "$BK/ext.before"; grep -q '^mbstring' "$BK/ext.before" || { echo "ABORT: cannot read the extension list, nothing changed"; head -5 "$BK/ext.before"; exit 3; }
