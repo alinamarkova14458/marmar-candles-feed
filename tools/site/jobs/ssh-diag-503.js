@@ -3,7 +3,7 @@ const ssh = require('../ssh');
 const cmd = `set +e
 uptime
 echo "== lsphp"; ps -u $(whoami) -o cmd= | grep -c lsphp
-L=$(ls -t ~/access-logs/marmarcandles.com* ~/logs/marmarcandles.com* 2>/dev/null | head -1); echo "== log $L"; ls -la ~/access-logs/ 2>/dev/null | head; 
+L=~/access-logs/marmarcandles.area.lv-ssl_log; echo "== log $L"; ls -la ~/access-logs/ 2>/dev/null | head; 
 if [ -n "$L" ]; then
  T=$(mktemp); (zcat -f "$L" 2>/dev/null) | tail -n 40000 > $T; wc -l < $T
  echo "== time span"; head -1 $T | cut -c1-120; tail -1 $T | cut -c1-120
