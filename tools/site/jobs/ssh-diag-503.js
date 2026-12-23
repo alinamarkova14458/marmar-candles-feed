@@ -1,13 +1,18 @@
-// Read-only diagnosis of 503 (22.12.2026, v3). Changes nothing.
+// Read-only diagnosis of 503 (23.12.2026, v4): who is hitting PHP. Changes nothing. Output is encrypted.
 const ssh = require('../ssh');
 const cmd = `set +e
-cd ~/public_html
-echo "== error_log line heads (last 40)"; tail -c 3000000 error_log | grep -a -o -E '^\\[[^]]*\\] PHP [A-Za-z ]+: .{0,160}' | tail -40
-echo "== counts by msg (last 3MB)"; tail -c 3000000 error_log | grep -a -o -E '^\\[[^]]*\\] PHP [A-Za-z ]+: .{0,70}' | sed -E 's/^\\[[^]]*\\] //' | sort | uniq -c | sort -rn | head -15
-echo "== core skip-plugins"; time (timeout 60 wp option get blogname --skip-plugins --skip-themes 2>&1 | tail -2)
-echo "== active plugins"; timeout 60 wp plugin list --status=active --field=name --skip-plugins --skip-themes 2>&1 | tr '\\n' ' '
-echo; echo "== big/expired transients"; timeout 60 wp db query "SELECT option_name, LENGTH(option_value) l FROM wp3d_options WHERE option_name LIKE '%transient%' ORDER BY l DESC LIMIT 12" --skip-plugins --skip-themes 2>&1
-echo "== cron overdue"; timeout 60 wp cron event list --fields=hook,next_run_relative --skip-themes 2>&1 | head -25
-echo "== lsphp count"; ps -u $(whoami) -o cmd= | grep -c lsphp; uptime
+uptime
+echo "== lsphp"; ps -u $(whoami) -o cmd= | grep -c lsphp
+L=$(ls -t ~/access-logs/marmarcandles.com* ~/logs/marmarcandles.com* 2>/dev/null | head -1); echo "== log $L"; ls -la ~/access-logs/ 2>/dev/null | head; 
+if [ -n "$L" ]; then
+ T=$(mktemp); (zcat -f "$L" 2>/dev/null) | tail -n 40000 > $T; wc -l < $T
+ echo "== time span"; head -1 $T | cut -c1-120; tail -1 $T | cut -c1-120
+ echo "== top IPs (last 40k)"; awk '{print $1}' $T | sort | uniq -c | sort -rn | head -15
+ echo "== top UA"; awk -F'"' '{print $6}' $T | sort | uniq -c | sort -rn | head -12
+ echo "== top paths (no static)"; awk '{print $7}' $T | grep -v -E '\\.(css|js|png|jpe?g|webp|svg|woff2?|ico|gif)' | sed -E 's/\\?.*/?Q/' | sort | uniq -c | sort -rn | head -20
+ echo "== query-string requests"; awk '{print $7}' $T | grep -c '?'
+ echo "== per-minute last 30"; awk '{print substr($4,2,17)}' $T | uniq -c | tail -30
+ rm -f $T
+fi
 `;
-try { console.log(ssh(cmd, 280000)); } catch (e) { console.log('SSH ERROR', e.message, (e.stderr||'').toString().slice(0,800), (e.stdout||'').toString().slice(0,9000)); process.exit(1); }
+try { console.log(ssh(cmd, 240000)); } catch (e) { console.log('SSH ERROR', e.message, (e.stderr||'').toString().slice(0,800), (e.stdout||'').toString().slice(0,12000)); process.exit(1); }
