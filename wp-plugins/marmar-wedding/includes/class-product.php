@@ -339,7 +339,7 @@ class MarMar_Wedding_Product {
 		foreach ( MarMar_Wedding_Settings::list_of( 'terms' ) as $t ) {
 			echo '<li>' . esc_html( $t ) . '.</li>';
 		}
-		echo '<li>Piegāde uz pakomātiem visā Latvijā: Unisend un Venipak — bez maksas pasūtījumiem no 50 €; DPD — 4,00 €, Omniva — 5,00 €. Parasti 1–2 darba dienās.</li>';
+		echo '<li>Piegāde uz pakomātiem visā Latvijā: Unisend un Venipak — bez maksas pasūtījumiem no 50 €; DPD — 4,00 €. Parasti 1–2 darba dienās.</li>';
 		echo '<li>Saņemšana Rīgā, Iļģuciemā — saskaņojot laiku.</li>';
 		echo '<li>Apmaksa — uzreiz internetbankā (Paysera) vai ar pārskaitījumu pēc rēķina.</li>';
 		echo '</ul>';

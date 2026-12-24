@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MarMar Design
  * Description:       Jaunais MarMar Candles dizains virs Blocksy tēmas: krāsas, šrifti Marcellus + Figtree (no sava servera), pogas, liesmiņas, augšējā josla, produkta lapas termiņu bloks un lipīgā “Ielikt grozā” josla. Izslēdzot spraudni — atgriežas iepriekšējais izskats.
- * Version:           1.15.9
+ * Version:           1.15.10
  * Author:            MarMar CANDLES
  * Requires PHP:      7.4
  */
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class MarMar_Design {
 
-	const VER = '1.15.9';
+	const VER = '1.15.10';
 
 	/** Preces, kuras nerādām blokā “Bieži pērk kopā” (pakalpojumi, papildinājumi). */
 	const TOGETHER_EXCLUDE = array( 11691, 11024 ); // Dzintara putekļi, Individuālā dizaina izstrāde
@@ -209,10 +209,10 @@ final class MarMar_Design {
 		echo '<ul class="mmd-list">'
 			. '<li><strong>Izgatavošana — 5–7 dienas</strong> pēc apmaksas. Katru sveci darinām ar rokām.</li>'
 			. '<li><strong>Steidzams pasūtījums — 1–2 dienās</strong>, +5 €. Atzīmējiet to virs pogas “Pievienot grozam” vai grozā.</li>'
-			. '<li><strong>Piegāde uz pakomātiem visā Latvijā</strong> — Unisend un Venipak — 2,50 €, DPD — 4,00 €, Omniva — 5,00 €; parasti 1–2 darba dienās.</li>'
+			. '<li><strong>Piegāde uz pakomātiem visā Latvijā</strong> — Unisend un Venipak — 2,50 €, DPD — 4,00 €; parasti 1–2 darba dienās.</li>'
 			. '<li><strong>Bezmaksas piegāde</strong> ar Unisend un Venipak, ja pasūtījums ir no 50 €.</li>'
 			. '<li><strong>Saņemšana Rīgā, Iļģuciemā</strong> — saskaņojot laiku.</li>'
-			. '<li><strong>Minimālais pasūtījums — 5 €</strong> (bez piegādes).</li>'
+			. '<li><strong>Minimālais pasūtījums — 10 €</strong> (bez piegādes; ja mazāk, starpību pieskaitām).</li>'
 			. '<li><strong>Apmaksa</strong> — ar pārskaitījumu pēc rēķina.</li>'
 			. '</ul><p class="mmd-more"><a href="' . esc_url( home_url( '/lv/piegade/' ) ) . '">Visi piegādes noteikumi →</a></p>';
 	}
