@@ -12,6 +12,9 @@ const data = {
             17: { rank_math_description: 'Rokām darinātas sveces tortēm: ciparu sveces, kūku toperi, kāzu un Ziemassvētku sveces. Piegāde visā Latvijā ar Unisend, Venipak un DPD.' } } },
 };
 const php = `<?php
+while (ob_get_level()) ob_end_flush(); ini_set('display_errors', 'stderr'); error_reporting(E_ALL & ~E_DEPRECATED);
+register_shutdown_function(function () { $e = error_get_last(); fwrite(STDERR, 'SHUTDOWN ' . ($e ? json_encode($e) : 'clean') . "\\n"); });
+fwrite(STDERR, "start\\n");
 $d = json_decode(base64_decode('${Buffer.from(JSON.stringify(data)).toString('base64')}'), true); $bk = array();
 foreach ($d['posts'] as $id) { $p = get_post($id); if (!$p) { echo "post $id NOT FOUND\\n"; continue; }
   $old = $p->post_content; $new = $old; foreach ($d['replace'] as $r) $new = str_replace($r[0], $r[1], $new);
