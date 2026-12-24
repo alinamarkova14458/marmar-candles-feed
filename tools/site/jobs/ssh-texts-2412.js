@@ -29,5 +29,5 @@ foreach (array_merge($d['posts'], array(28422, 17)) as $id) do_action('litespeed
 foreach (array('https://marmarcandles.com/lv/product-category/ziemassvetku-sveces/', 'https://marmarcandles.com/lv/shop-2/', 'https://marmarcandles.com/lv/') as $u) do_action('litespeed_purge_url', $u);
 echo "purged targeted\\n";
 echo 'BACKUP_JSON ', base64_encode(wp_json_encode($bk)), "\\n";`;
-const cmd = `cd ~/public_html && mkdir -p ~/tmp && F=$(mktemp ~/tmp/mmtxt-XXXX.php) && echo ${Buffer.from(php).toString('base64')} | base64 -d > $F && timeout 240 wp eval-file $F 2>&1 | grep -v -E '^(Deprecated|Warning|Notice|PHP )'; rm -f $F`;
-try { console.log(ssh(cmd, 280000)); } catch (e) { console.log('SSH ERROR', e.message.split('\n')[0], (e.stdout || '').toString().slice(-6000)); process.exit(1); }
+const cmd = `cd ~/public_html && mkdir -p ~/tmp && F=$(mktemp ~/tmp/mmtxt-XXXX.php) && echo ${Buffer.from(php).toString('base64')} | base64 -d > $F && timeout 270 wp eval-file $F 2>&1 | grep -v -E '^(Deprecated|PHP Deprecated)' | tail -60; echo "done-marker"; rm -f $F`;
+try { console.log(ssh(cmd, 300000)); } catch (e) { console.log('SSH ERROR', e.message.split('\n')[0], (e.stdout || '').toString().slice(-6000)); process.exit(1); }
