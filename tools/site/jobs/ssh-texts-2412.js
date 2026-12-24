@@ -15,7 +15,10 @@ const php = `<?php
 while (ob_get_level()) ob_end_flush(); ini_set('display_errors', 'stderr'); error_reporting(E_ALL & ~E_DEPRECATED);
 register_shutdown_function(function () { $e = error_get_last(); fwrite(STDERR, 'SHUTDOWN ' . ($e ? json_encode($e) : 'clean') . "\\n"); });
 fwrite(STDERR, "start\\n");
-$d = json_decode(base64_decode('${Buffer.from(JSON.stringify(data)).toString('base64')}'), true); $bk = array();
+$d = json_decode(<<<'MMJSON'
+${JSON.stringify(data)}
+MMJSON
+, true); fwrite(STDERR, 'data ' . (is_array($d) ? 'ok' : 'BAD') . "\\n"); $bk = array();
 foreach ($d['posts'] as $id) { $p = get_post($id); if (!$p) { echo "post $id NOT FOUND\\n"; continue; }
   $old = $p->post_content; $new = $old; foreach ($d['replace'] as $r) $new = str_replace($r[0], $r[1], $new);
   $bk["post_content_$id"] = $old;
@@ -31,6 +34,6 @@ if (function_exists('wpcode') && isset(wpcode()->cache) && method_exists(wpcode(
 foreach (array_merge($d['posts'], array(28422, 17)) as $id) do_action('litespeed_purge_post', $id);
 foreach (array('https://marmarcandles.com/lv/product-category/ziemassvetku-sveces/', 'https://marmarcandles.com/lv/shop-2/', 'https://marmarcandles.com/lv/') as $u) do_action('litespeed_purge_url', $u);
 echo "purged targeted\\n";
-echo 'BACKUP_JSON ', base64_encode(wp_json_encode($bk)), "\\n";`;
+echo 'BACKUP_JSON ', wp_json_encode($bk), "\\n";`;
 const cmd = `cd ~/public_html; mkdir -p ~/tmp; F=$(mktemp ~/tmp/mmtxt-XXXX.php) || echo 'mktemp failed'; echo ${Buffer.from(php).toString('base64')} | base64 -d > $F || echo 'write failed'; wc -c $F; df -h ~ | tail -1; quota -s 2>/dev/null | tail -2; timeout 270 wp eval-file $F 2>&1 | grep -v -E '^(Deprecated|PHP Deprecated)' | tail -60; echo "done-marker"; rm -f $F`;
 try { console.log(ssh(cmd, 300000)); } catch (e) { console.log('SSH ERROR', e.message.split('\n')[0], (e.stdout || '').toString().slice(-6000)); process.exit(1); }
