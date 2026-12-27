@@ -7,10 +7,10 @@ const dir = path.join(__dirname, '../../../site-content/blog');
   console.log('future:', fut.map(x => x.date).join(', ') || 'none');
   const pub = (await api('wp/v2/posts?status=publish,future&per_page=100&_fields=id,title,slug')).data || [];
   const clash = re => pub.filter(x => re.test(x.title.rendered + ' ' + x.slug)).map(x => x.id + ' ' + x.title.rendered);
-  for (const s of ['garas-galda-sveces-svetku-galdam', 'saderinasanas-kazu-planosana-pirmie-soli', 'davanas-kazu-viesiem-personalizetas-sveces'])
+  for (const s of ['svecites-keksiniem-un-mafiniem', 'garas-galda-sveces-svetku-galdam', 'saderinasanas-kazu-planosana-pirmie-soli', 'davanas-kazu-viesiem-personalizetas-sveces'])
     console.log('link post', s, pub.some(x => x.slug === s) ? 'ok' : 'MISSING');
   const prods = {};
-  for (const id of [15442, 15441, 15443, 25078, 19481, 22274, 24559, 26097, 28359]) { const r = await api(`wc/v3/products/${id}?_fields=id,status,name,images`); console.log('product', id, r.status, r.data && r.data.status, r.data && r.data.name); if (r.data && r.data.status === 'publish') prods[id] = r.data; }
+  for (const id of [15442, 15441, 15443, 25078, 22782]) { const r = await api(`wc/v3/products/${id}?_fields=id,status,name,images`); console.log('product', id, r.status, r.data && r.data.status, r.data && r.data.name); if (r.data && r.data.status === 'publish') prods[id] = r.data; }
   const grid = ids => { const ok = ids.filter(i => prods[i]); return ok.length ? `<!-- wp:shortcode -->\n[products ids="${ok.join(',')}" orderby="post__in" columns="${Math.min(4, ok.length)}" class="mm-post-grid"]\n<!-- /wp:shortcode -->\n\n` : ''; };
   const img = (...ids) => { for (const i of ids) if (prods[i] && prods[i].images[0]) return prods[i].images[0].id; return 0; };
   const posts = [
@@ -21,16 +21,16 @@ const dir = path.join(__dirname, '../../../site-content/blog');
       kw: 'kāzu galda noformējums,kāzu galds,sveces kāzām,kāzu dekorācijas',
       seoTitle: 'Kāzu galda noformējums ar svecēm: idejas un padomi | MarMar Candles',
       seoDesc: 'Idejas kāzu galda noformējumam ar svecēm: garās sveces, ziedi un svecītes viesiem, krāsu izvēle, cik sveču vajag un kā tās lietot droši.' },
-    { file: '2027-01-01-dzimsanas-dienas-dekoracijas-maja.html', slug: 'dzimsanas-dienas-dekoracijas-maja', date: '2027-01-01T10:00:00', cat: null,
-      clash: /dekorācij|dekoracij/i, grid: [19481, 22274, 24559, 26097], media: img(19481, 26097, 22274),
-      title: 'Dzimšanas dienas dekorācijas mājās: vienkāršas idejas svētku noskaņai',
-      excerpt: 'Dzimšanas dienas dekorācijas mājās: tēma un krāsas, baloni, foto stūrītis, svētku galds, torte ar svecītēm un dekori, ko pagatavot pašiem.',
-      kw: 'dzimšanas dienas dekorācijas,dzimšanas dienas ballīte mājās,ballītes noformējums,dzimšanas dienas idejas',
-      seoTitle: 'Dzimšanas dienas dekorācijas mājās: idejas | MarMar Candles',
-      seoDesc: 'Vienkāršas dzimšanas dienas dekorācijas mājās bērniem un pieaugušajiem: baloni, foto stūrītis, svētku galds un torte ar svecītēm.' },
+    { file: '2027-01-01-valentindiena-romantisks-vakars.html', slug: 'valentindiena-romantisks-vakars-divata', date: '2027-01-01T10:00:00', cat: null,
+      clash: /valent/i, grid: [22782, 15442, 15441, 15443], media: img(22782, 15442),
+      title: 'Valentīndiena mājās: idejas romantiskam vakaram divatā',
+      excerpt: 'Kā sarīkot romantisku Valentīndienas vakaru mājās: vakariņas, sveču gaisma, maza torte divatā un dāvanu idejas otrai pusītei.',
+      kw: 'valentīndiena,valentīndienas dāvana,romantiskas vakariņas,valentīndienas idejas',
+      seoTitle: 'Valentīndiena mājās: idejas romantiskam vakaram | MarMar Candles',
+      seoDesc: 'Idejas Valentīndienai mājās: romantiskas vakariņas ar svecēm, torte divatā, dāvanas otrai pusītei un ko pasūtīt laikus līdz 14. februārim.' },
   ];
   // category of a recent cake post for the 2nd article
-  const ref = (await api('wp/v2/posts?slug=dzimsanas-dienas-torte-pieaugusajiem&_fields=categories')).data;
+  const ref = (await api('wp/v2/posts?slug=svecites-keksiniem-un-mafiniem&_fields=categories')).data;
   posts[1].cat = (ref && ref[0] && ref[0].categories[0]) || 1;
   for (const p of posts) {
     if (fut.some(x => x.date === p.date)) { console.log('SKIP busy', p.date); continue; }
