@@ -1,0 +1,4 @@
+// Read-only: check 301s for drafted Christmas products and that category 306 / page 23384 respond.
+const urls = ['lv/product/ziemassvetku-bumbas-formas-svece/','lv/product/piparkuku-cilvecina-formas-svece/','lv/product/rievota-ziemassvetku-eglites-svece/','lv/product-category/ziemassvetku-sveces/','lv/tortes-sveces/','lv/product/dekorativa-svece-vintage-kruzite-ar-apakstasiti/'];
+(async () => { for (const u of urls) { try { const r = await fetch('https://marmarcandles.com/' + u, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36' } });
+  const t = r.status === 200 ? await r.text() : ''; console.log(r.status, u, '->', r.headers.get('location') || '', t.includes('atgriezīsies novembrī') ? '[new text]' : '', t.includes('One moment') ? '[imunify]' : ''); } catch (e) { console.log('ERR', u, e.message); } } })();
