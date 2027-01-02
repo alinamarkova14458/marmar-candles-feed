@@ -1,4 +1,8 @@
-// Read-only: check 301s for drafted Christmas products and that category 306 / page 23384 respond.
-const urls = ['lv/product/ziemassvetku-bumbas-formas-svece/','lv/product/piparkuku-cilvecina-formas-svece/','lv/product/rievota-ziemassvetku-eglites-svece/','lv/product-category/ziemassvetku-sveces/','lv/tortes-sveces/','lv/product/dekorativa-svece-vintage-kruzite-ar-apakstasiti/'];
-(async () => { for (const u of urls) { try { const r = await fetch('https://marmarcandles.com/' + u, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36' } });
-  const t = r.status === 200 ? await r.text() : ''; console.log(r.status, u, '->', r.headers.get('location') || '', t.includes('atgriezīsies novembrī') ? '[new text]' : '', t.includes('One moment') ? '[imunify]' : ''); } catch (e) { console.log('ERR', u, e.message); } } })();
+// Read-only: anonymous browser (passes the Imunify JS check), final URL of drafted Christmas products, new text on category 306, fixed links on /lv/tortes-sveces/.
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await (await b.newContext()).newPage();
+  const go = async u => { await p.goto('https://marmarcandles.com/' + u, { waitUntil: 'domcontentloaded', timeout: 60000 }); for (let i = 0; i < 12 && /One moment/i.test(await p.title()); i++) await p.waitForTimeout(5000); };
+  for (const u of ['lv/product/ziemassvetku-bumbas-formas-svece/','lv/product/piparkuku-cilvecina-formas-svece/','lv/product/rievota-ziemassvetku-eglites-svece/','lv/product/dekorativa-svece-vintage-kruzite-ar-apakstasiti/']) { await go(u); console.log(u, '->', p.url().replace('https://marmarcandles.com/', ''), '|', (await p.title()).slice(0, 60)); }
+  await go('lv/product-category/ziemassvetku-sveces/'); const t = await p.content(); console.log('306 new text:', t.includes('atgriezīsies novembrī'), 'products:', await p.$$eval('li.product', x => x.length));
+  await go('lv/tortes-sveces/'); console.log('23384 links:', await p.$$eval('a', a => a.map(x => x.href).filter(h => /ciparu-sve|dzimsanas-dienas/.test(h)).join(' ')));
+  await b.close(); })();
